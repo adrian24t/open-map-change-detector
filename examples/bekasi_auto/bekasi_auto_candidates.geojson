@@ -1,0 +1,1669 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-01",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.995829,
+       -6.222524
+      ],
+      [
+       106.99583,
+       -6.222615
+      ],
+      [
+       106.995559,
+       -6.222616
+      ],
+      [
+       106.995559,
+       -6.222797
+      ],
+      [
+       106.995921,
+       -6.222795
+      ],
+      [
+       106.99592,
+       -6.222705
+      ],
+      [
+       106.996011,
+       -6.222704
+      ],
+      [
+       106.99601,
+       -6.222614
+      ],
+      [
+       106.996281,
+       -6.222613
+      ],
+      [
+       106.996282,
+       -6.222703
+      ],
+      [
+       106.996372,
+       -6.222703
+      ],
+      [
+       106.996372,
+       -6.222793
+      ],
+      [
+       106.996463,
+       -6.222793
+      ],
+      [
+       106.996462,
+       -6.222522
+      ],
+      [
+       106.995829,
+       -6.222524
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 19,
+    "area_m2": 1900.0,
+    "centroid_lon": 106.996003,
+    "centroid_lat": -6.22265,
+    "bbox_px": [
+     85,
+     139,
+     94,
+     141
+    ],
+    "skeleton_m": 434.5,
+    "mean_width_m": 4.4,
+    "pca_elongation": 4.28,
+    "elongation": 4.28,
+    "rect_aspect": 3.33,
+    "solidity": 1.0,
+    "linear": true,
+    "shape_class": "linear_corridor",
+    "d_ndvi": -0.395,
+    "d_ndbi": 0.338,
+    "d_bsi": 0.336,
+    "z_ndvi": -4.87,
+    "z_ndbi": 6.51,
+    "z_bsi": 7.02,
+    "strength": 11.91,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "post_baseline",
+    "kartaview_within_radius": 10,
+    "kartaview_post_baseline": 2,
+    "kartaview_stale": 8,
+    "kartaview_hits": [
+     {
+      "id": "2632394499",
+      "date": "2026-04-17",
+      "dist_m": 46.6,
+      "projection": "SPHERE",
+      "lat": "-6.22262",
+      "lng": "106.995185",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/12/lth/11688867_0d147_6a7bd873d95ea.jpg",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632394490",
+      "date": "2026-04-17",
+      "dist_m": 71.8,
+      "projection": "SPHERE",
+      "lat": "-6.223398",
+      "lng": "106.995828",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/12/lth/11688866_649d7_6a7bd86ca7311.jpg",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "1393413969",
+      "date": "2019-09-19",
+      "dist_m": 87.9,
+      "projection": "SPHERE",
+      "lat": "-6.221864",
+      "lng": "106.995508",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2021/11/25/lth/3963129_d4906_619f65d000e40.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "2621997989",
+      "date": "2024-04-01",
+      "dist_m": 101.0,
+      "projection": "SPHERE",
+      "lat": "-6.221858",
+      "lng": "106.99517",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2025/8/8/lth/11572073_efa67_6895bada42e16.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "2621997988",
+      "date": "2024-04-01",
+      "dist_m": 125.2,
+      "projection": "SPHERE",
+      "lat": "-6.221602",
+      "lng": "106.995205",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2025/8/8/lth/11572072_4d088_6895bad2a2f59.jpg",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 1,
+    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+    "score": 160.15,
+    "rank": 1,
+    "id": "BEKASIAUTO-01",
+    "review_priority": "P1",
+    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+    "street_level_freshness": "fresh_post_baseline_capture",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.996003,
+     -6.22265
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-01",
+    "role": "centroid",
+    "tier": 1,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-02",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.994925,
+       -6.222347
+      ],
+      [
+       106.994926,
+       -6.222437
+      ],
+      [
+       106.994655,
+       -6.222438
+      ],
+      [
+       106.994656,
+       -6.2228
+      ],
+      [
+       106.994837,
+       -6.222799
+      ],
+      [
+       106.994836,
+       -6.222709
+      ],
+      [
+       106.994927,
+       -6.222709
+      ],
+      [
+       106.994926,
+       -6.222618
+      ],
+      [
+       106.995017,
+       -6.222618
+      ],
+      [
+       106.995016,
+       -6.222437
+      ],
+      [
+       106.995106,
+       -6.222437
+      ],
+      [
+       106.995106,
+       -6.222346
+      ],
+      [
+       106.994925,
+       -6.222347
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 15,
+    "area_m2": 1500.0,
+    "centroid_lon": 106.994839,
+    "centroid_lat": -6.222567,
+    "bbox_px": [
+     75,
+     137,
+     79,
+     141
+    ],
+    "skeleton_m": 193.1,
+    "mean_width_m": 7.8,
+    "pca_elongation": 1.93,
+    "elongation": 1.93,
+    "rect_aspect": 1.0,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.363,
+    "d_ndbi": 0.333,
+    "d_bsi": 0.333,
+    "z_ndvi": -4.42,
+    "z_ndbi": 6.42,
+    "z_bsi": 6.97,
+    "strength": 11.39,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "post_baseline",
+    "kartaview_within_radius": 18,
+    "kartaview_post_baseline": 2,
+    "kartaview_stale": 16,
+    "kartaview_hits": [
+     {
+      "id": "2632394499",
+      "date": "2026-04-17",
+      "dist_m": 24.2,
+      "projection": "SPHERE",
+      "lat": "-6.22262",
+      "lng": "106.995185",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/12/lth/11688867_0d147_6a7bd873d95ea.jpg",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632394490",
+      "date": "2026-04-17",
+      "dist_m": 131.6,
+      "projection": "SPHERE",
+      "lat": "-6.223398",
+      "lng": "106.995828",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/12/lth/11688866_649d7_6a7bd86ca7311.jpg",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2621997989",
+      "date": "2024-04-01",
+      "dist_m": 60.2,
+      "projection": "SPHERE",
+      "lat": "-6.221858",
+      "lng": "106.99517",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2025/8/8/lth/11572073_efa67_6895bada42e16.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "1393413969",
+      "date": "2019-09-19",
+      "dist_m": 76.5,
+      "projection": "SPHERE",
+      "lat": "-6.221864",
+      "lng": "106.995508",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2021/11/25/lth/3963129_d4906_619f65d000e40.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "2621997988",
+      "date": "2024-04-01",
+      "dist_m": 88.8,
+      "projection": "SPHERE",
+      "lat": "-6.221602",
+      "lng": "106.995205",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2025/8/8/lth/11572072_4d088_6895bad2a2f59.jpg",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 1,
+    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+    "score": 61.14,
+    "rank": 2,
+    "id": "BEKASIAUTO-02",
+    "review_priority": "P1",
+    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+    "street_level_freshness": "fresh_post_baseline_capture",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.994839,
+     -6.222567
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-02",
+    "role": "centroid",
+    "tier": 1,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-03",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.990858,
+       -6.22182
+      ],
+      [
+       106.990859,
+       -6.222091
+      ],
+      [
+       106.990949,
+       -6.222091
+      ],
+      [
+       106.99095,
+       -6.222181
+      ],
+      [
+       106.991492,
+       -6.222179
+      ],
+      [
+       106.991491,
+       -6.222089
+      ],
+      [
+       106.991401,
+       -6.222089
+      ],
+      [
+       106.991401,
+       -6.221999
+      ],
+      [
+       106.99113,
+       -6.222
+      ],
+      [
+       106.991129,
+       -6.221909
+      ],
+      [
+       106.990949,
+       -6.22191
+      ],
+      [
+       106.990948,
+       -6.221819
+      ],
+      [
+       106.990858,
+       -6.22182
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 16,
+    "area_m2": 1600.0,
+    "centroid_lon": 106.991124,
+    "centroid_lat": -6.22205,
+    "bbox_px": [
+     33,
+     131,
+     39,
+     134
+    ],
+    "skeleton_m": 338.0,
+    "mean_width_m": 4.7,
+    "pca_elongation": 2.78,
+    "elongation": 2.78,
+    "rect_aspect": 2.25,
+    "solidity": 1.0,
+    "linear": true,
+    "shape_class": "linear_corridor",
+    "d_ndvi": -0.503,
+    "d_ndbi": 0.346,
+    "d_bsi": 0.362,
+    "z_ndvi": -6.35,
+    "z_ndbi": 6.67,
+    "z_bsi": 7.55,
+    "strength": 13.9,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 2,
+    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+    "score": 85.81,
+    "rank": 3,
+    "id": "BEKASIAUTO-03",
+    "review_priority": "P2",
+    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.991124,
+     -6.22205
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-03",
+    "role": "centroid",
+    "tier": 2,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-04",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.010996,
+       -6.219754
+      ],
+      [
+       107.010997,
+       -6.219845
+      ],
+      [
+       107.010093,
+       -6.219848
+      ],
+      [
+       107.010094,
+       -6.219939
+      ],
+      [
+       107.010003,
+       -6.219939
+      ],
+      [
+       107.010004,
+       -6.22012
+      ],
+      [
+       107.010094,
+       -6.22012
+      ],
+      [
+       107.010095,
+       -6.2203
+      ],
+      [
+       107.010456,
+       -6.220299
+      ],
+      [
+       107.010457,
+       -6.220389
+      ],
+      [
+       107.010818,
+       -6.220388
+      ],
+      [
+       107.010818,
+       -6.220298
+      ],
+      [
+       107.010998,
+       -6.220297
+      ],
+      [
+       107.010998,
+       -6.220207
+      ],
+      [
+       107.011088,
+       -6.220206
+      ],
+      [
+       107.011088,
+       -6.220116
+      ],
+      [
+       107.01154,
+       -6.220114
+      ],
+      [
+       107.011539,
+       -6.219843
+      ],
+      [
+       107.011358,
+       -6.219844
+      ],
+      [
+       107.011358,
+       -6.219753
+      ],
+      [
+       107.010996,
+       -6.219754
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 79,
+    "area_m2": 7900.0,
+    "centroid_lon": 107.010741,
+    "centroid_lat": -6.220051,
+    "bbox_px": [
+     245,
+     109,
+     261,
+     115
+    ],
+    "skeleton_m": 579.4,
+    "mean_width_m": 13.6,
+    "pca_elongation": 2.96,
+    "elongation": 2.96,
+    "rect_aspect": 2.57,
+    "solidity": 1.0,
+    "linear": true,
+    "shape_class": "linear_corridor",
+    "d_ndvi": -0.333,
+    "d_ndbi": 0.345,
+    "d_bsi": 0.327,
+    "z_ndvi": -4.01,
+    "z_ndbi": 6.64,
+    "z_bsi": 6.84,
+    "strength": 10.88,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": 0.28,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 2,
+    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+    "score": 84.25,
+    "rank": 4,
+    "id": "BEKASIAUTO-04",
+    "review_priority": "P2",
+    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.010741,
+     -6.220051
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-04",
+    "role": "centroid",
+    "tier": 2,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-05",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.991755,
+       -6.220189
+      ],
+      [
+       106.991756,
+       -6.220279
+      ],
+      [
+       106.991665,
+       -6.22028
+      ],
+      [
+       106.991666,
+       -6.22037
+      ],
+      [
+       106.991575,
+       -6.220371
+      ],
+      [
+       106.991576,
+       -6.220461
+      ],
+      [
+       106.991485,
+       -6.220461
+      ],
+      [
+       106.991486,
+       -6.220552
+      ],
+      [
+       106.991395,
+       -6.220552
+      ],
+      [
+       106.991396,
+       -6.220642
+      ],
+      [
+       106.991305,
+       -6.220643
+      ],
+      [
+       106.991306,
+       -6.220733
+      ],
+      [
+       106.991396,
+       -6.220733
+      ],
+      [
+       106.991398,
+       -6.221275
+      ],
+      [
+       106.991579,
+       -6.221275
+      ],
+      [
+       106.99158,
+       -6.221546
+      ],
+      [
+       106.992122,
+       -6.221544
+      ],
+      [
+       106.99212,
+       -6.221092
+      ],
+      [
+       106.992391,
+       -6.221091
+      ],
+      [
+       106.992391,
+       -6.221
+      ],
+      [
+       106.9923,
+       -6.221001
+      ],
+      [
+       106.9923,
+       -6.22091
+      ],
+      [
+       106.99221,
+       -6.220911
+      ],
+      [
+       106.992209,
+       -6.22082
+      ],
+      [
+       106.9923,
+       -6.22082
+      ],
+      [
+       106.992299,
+       -6.220729
+      ],
+      [
+       106.99239,
+       -6.220729
+      ],
+      [
+       106.992389,
+       -6.220639
+      ],
+      [
+       106.992299,
+       -6.220639
+      ],
+      [
+       106.992299,
+       -6.220549
+      ],
+      [
+       106.992208,
+       -6.220549
+      ],
+      [
+       106.992208,
+       -6.220459
+      ],
+      [
+       106.992118,
+       -6.220459
+      ],
+      [
+       106.992117,
+       -6.220368
+      ],
+      [
+       106.992027,
+       -6.220369
+      ],
+      [
+       106.992027,
+       -6.220278
+      ],
+      [
+       106.991936,
+       -6.220279
+      ],
+      [
+       106.991936,
+       -6.220188
+      ],
+      [
+       106.991755,
+       -6.220189
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 116,
+    "area_m2": 11600.0,
+    "centroid_lon": 106.991837,
+    "centroid_lat": -6.220892,
+    "bbox_px": [
+     38,
+     113,
+     49,
+     127
+    ],
+    "skeleton_m": 193.1,
+    "mean_width_m": 60.1,
+    "pca_elongation": 1.42,
+    "elongation": 1.42,
+    "rect_aspect": 1.0,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.79,
+    "d_ndbi": 0.415,
+    "d_bsi": 0.455,
+    "z_ndvi": -10.3,
+    "z_ndbi": 7.97,
+    "z_bsi": 9.46,
+    "strength": 19.78,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "stale_kv_only",
+    "kartaview_within_radius": 2,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 2,
+    "kartaview_hits": [
+     {
+      "id": "2031082537",
+      "date": "2019-05-05",
+      "dist_m": 45.4,
+      "projection": "SPHERE",
+      "lat": "-6.219833",
+      "lng": "106.991981",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2024/8/2/lth/9254681_fabc3_66acb087721c8.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "1983972057",
+      "date": "2024-04-01",
+      "dist_m": 99.8,
+      "projection": "SPHERE",
+      "lat": "-6.22087",
+      "lng": "106.99323",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2024/6/17/lth/9047801_f6efc_667020b82f745.jpg",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 80.39,
+    "rank": 5,
+    "id": "BEKASIAUTO-05",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+    "street_level_freshness": "stale_pre_baseline_only",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.991837,
+     -6.220892
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-05",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-06",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.99004,
+       -6.220648
+      ],
+      [
+       106.990041,
+       -6.220828
+      ],
+      [
+       106.990131,
+       -6.220828
+      ],
+      [
+       106.990132,
+       -6.221099
+      ],
+      [
+       106.990223,
+       -6.221099
+      ],
+      [
+       106.990223,
+       -6.221189
+      ],
+      [
+       106.990404,
+       -6.221189
+      ],
+      [
+       106.990404,
+       -6.221279
+      ],
+      [
+       106.990495,
+       -6.221279
+      ],
+      [
+       106.990494,
+       -6.221098
+      ],
+      [
+       106.990675,
+       -6.221097
+      ],
+      [
+       106.990674,
+       -6.220916
+      ],
+      [
+       106.990945,
+       -6.220915
+      ],
+      [
+       106.990944,
+       -6.220735
+      ],
+      [
+       106.990763,
+       -6.220735
+      ],
+      [
+       106.990763,
+       -6.220645
+      ],
+      [
+       106.99004,
+       -6.220648
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 43,
+    "area_m2": 4300.0,
+    "centroid_lon": 106.99045,
+    "centroid_lat": -6.220883,
+    "bbox_px": [
+     24,
+     118,
+     33,
+     124
+    ],
+    "skeleton_m": 144.8,
+    "mean_width_m": 29.7,
+    "pca_elongation": 1.47,
+    "elongation": 1.47,
+    "rect_aspect": 1.43,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.79,
+    "d_ndbi": 0.353,
+    "d_bsi": 0.37,
+    "z_ndvi": -10.3,
+    "z_ndbi": 6.8,
+    "z_bsi": 7.71,
+    "strength": 18.01,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 65.44,
+    "rank": 6,
+    "id": "BEKASIAUTO-06",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.99045,
+     -6.220883
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-06",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-07",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.005533,
+       -6.232342
+      ],
+      [
+       107.005534,
+       -6.232432
+      ],
+      [
+       107.005443,
+       -6.232433
+      ],
+      [
+       107.005444,
+       -6.232614
+      ],
+      [
+       107.005534,
+       -6.232613
+      ],
+      [
+       107.005535,
+       -6.232704
+      ],
+      [
+       107.005986,
+       -6.232702
+      ],
+      [
+       107.005986,
+       -6.232521
+      ],
+      [
+       107.005895,
+       -6.232521
+      ],
+      [
+       107.005895,
+       -6.232431
+      ],
+      [
+       107.005805,
+       -6.232431
+      ],
+      [
+       107.005805,
+       -6.232522
+      ],
+      [
+       107.005715,
+       -6.232522
+      ],
+      [
+       107.005714,
+       -6.232432
+      ],
+      [
+       107.005624,
+       -6.232432
+      ],
+      [
+       107.005624,
+       -6.232342
+      ],
+      [
+       107.005533,
+       -6.232342
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 16,
+    "area_m2": 1600.0,
+    "centroid_lon": 107.005704,
+    "centroid_lat": -6.232562,
+    "bbox_px": [
+     194,
+     248,
+     199,
+     251
+    ],
+    "skeleton_m": 144.8,
+    "mean_width_m": 11.0,
+    "pca_elongation": 2.03,
+    "elongation": 2.03,
+    "rect_aspect": 1.5,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.489,
+    "d_ndbi": 0.313,
+    "d_bsi": 0.322,
+    "z_ndvi": -6.16,
+    "z_ndbi": 6.04,
+    "z_bsi": 6.73,
+    "strength": 12.89,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 41.3,
+    "rank": 7,
+    "id": "BEKASIAUTO-07",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.005704,
+     -6.232562
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-07",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-08",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.001164,
+       -6.22377
+      ],
+      [
+       107.001165,
+       -6.22386
+      ],
+      [
+       107.000713,
+       -6.223862
+      ],
+      [
+       107.000713,
+       -6.223952
+      ],
+      [
+       107.000623,
+       -6.223953
+      ],
+      [
+       107.000624,
+       -6.224224
+      ],
+      [
+       107.000985,
+       -6.224223
+      ],
+      [
+       107.000985,
+       -6.224132
+      ],
+      [
+       107.001256,
+       -6.224131
+      ],
+      [
+       107.001256,
+       -6.224041
+      ],
+      [
+       107.001436,
+       -6.22404
+      ],
+      [
+       107.001435,
+       -6.223769
+      ],
+      [
+       107.001164,
+       -6.22377
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 31,
+    "area_m2": 3100.0,
+    "centroid_lon": 107.001018,
+    "centroid_lat": -6.223999,
+    "bbox_px": [
+     141,
+     153,
+     149,
+     157
+    ],
+    "skeleton_m": 289.7,
+    "mean_width_m": 10.7,
+    "pca_elongation": 2.71,
+    "elongation": 2.71,
+    "rect_aspect": 2.22,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel_edge",
+    "d_ndvi": -0.405,
+    "d_ndbi": 0.288,
+    "d_bsi": 0.32,
+    "z_ndvi": -5.0,
+    "z_ndbi": 5.56,
+    "z_bsi": 6.69,
+    "strength": 11.68,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": 0.51,
+    "edge_neighbour": null,
+    "kv_status": "stale_kv_only",
+    "kartaview_within_radius": 4,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 4,
+    "kartaview_hits": [
+     {
+      "id": "835728162",
+      "date": "2020-06-20",
+      "dist_m": 59.0,
+      "projection": "PLANE",
+      "lat": "-6.224676",
+      "lng": "107.000476",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/20/lth/2427906_0_93f5a_1.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "658127946",
+      "date": "2020-04-28",
+      "dist_m": 89.1,
+      "projection": "PLANE",
+      "lat": "-6.224752",
+      "lng": "107.001667",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/28/lth/2171806_2_a25dd_46.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "835728174",
+      "date": "2020-06-20",
+      "dist_m": 102.8,
+      "projection": "PLANE",
+      "lat": "-6.224773",
+      "lng": "106.999955",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/20/lth/2427906_0_93f5a_4.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "697190690",
+      "date": "2020-05-13",
+      "dist_m": 108.4,
+      "projection": "PLANE",
+      "lat": "-6.222845",
+      "lng": "107.001533",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/13/lth/2228590_0_59329_1.jpg",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): edge strip of a changed parcel, not a distinct road",
+    "score": 40.78,
+    "rank": 8,
+    "id": "BEKASIAUTO-08",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: edge strip of a changed parcel, unlikely to be a distinct road; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+    "street_level_freshness": "stale_pre_baseline_only",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.001018,
+     -6.223999
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-08",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-09",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.006587,
+       -6.224201
+      ],
+      [
+       107.006588,
+       -6.224472
+      ],
+      [
+       107.006678,
+       -6.224472
+      ],
+      [
+       107.006678,
+       -6.224563
+      ],
+      [
+       107.006949,
+       -6.224562
+      ],
+      [
+       107.006948,
+       -6.2242
+      ],
+      [
+       107.006587,
+       -6.224201
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 15,
+    "area_m2": 1500.0,
+    "centroid_lon": 107.006777,
+    "centroid_lat": -6.224372,
+    "bbox_px": [
+     207,
+     158,
+     210,
+     161
+    ],
+    "skeleton_m": 96.6,
+    "mean_width_m": 15.5,
+    "pca_elongation": 1.15,
+    "elongation": 1.15,
+    "rect_aspect": 1.0,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.426,
+    "d_ndbi": 0.311,
+    "d_bsi": 0.278,
+    "z_ndvi": -5.28,
+    "z_ndbi": 5.99,
+    "z_bsi": 5.83,
+    "strength": 11.38,
+    "dist_to_mapped_road_m": 48.3,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 36.14,
+    "rank": 9,
+    "id": "BEKASIAUTO-09",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.006777,
+     -6.224372
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-09",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "BEKASIAUTO-10",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.993815,
+       -6.21548
+      ],
+      [
+       106.993816,
+       -6.215661
+      ],
+      [
+       106.993997,
+       -6.21566
+      ],
+      [
+       106.993997,
+       -6.215751
+      ],
+      [
+       106.994087,
+       -6.21575
+      ],
+      [
+       106.994088,
+       -6.215841
+      ],
+      [
+       106.994178,
+       -6.21584
+      ],
+      [
+       106.994178,
+       -6.215931
+      ],
+      [
+       106.994088,
+       -6.215931
+      ],
+      [
+       106.994089,
+       -6.216112
+      ],
+      [
+       106.993998,
+       -6.216112
+      ],
+      [
+       106.993999,
+       -6.216203
+      ],
+      [
+       106.993908,
+       -6.216203
+      ],
+      [
+       106.993909,
+       -6.216293
+      ],
+      [
+       106.993999,
+       -6.216293
+      ],
+      [
+       106.993999,
+       -6.216383
+      ],
+      [
+       106.994361,
+       -6.216382
+      ],
+      [
+       106.994359,
+       -6.21602
+      ],
+      [
+       106.994269,
+       -6.216021
+      ],
+      [
+       106.994269,
+       -6.21593
+      ],
+      [
+       106.994359,
+       -6.21593
+      ],
+      [
+       106.994358,
+       -6.215659
+      ],
+      [
+       106.994177,
+       -6.215659
+      ],
+      [
+       106.994177,
+       -6.215479
+      ],
+      [
+       106.993815,
+       -6.21548
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 35,
+    "area_m2": 3500.0,
+    "centroid_lon": 106.994144,
+    "centroid_lat": -6.21594,
+    "bbox_px": [
+     66,
+     61,
+     71,
+     70
+    ],
+    "skeleton_m": 482.8,
+    "mean_width_m": 7.2,
+    "pca_elongation": 2.4,
+    "elongation": 2.4,
+    "rect_aspect": 1.67,
+    "solidity": 0.92,
+    "linear": false,
+    "shape_class": "parcel_edge",
+    "d_ndvi": -0.321,
+    "d_ndbi": 0.202,
+    "d_bsi": 0.219,
+    "z_ndvi": -3.84,
+    "z_ndbi": 3.92,
+    "z_bsi": 4.62,
+    "strength": 8.46,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": 0.66,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): edge strip of a changed parcel, not a distinct road",
+    "score": 29.98,
+    "rank": 10,
+    "id": "BEKASIAUTO-10",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: edge strip of a changed parcel, unlikely to be a distinct road",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-07-12",
+     "by": "2026-07-09",
+     "confirmed_by": "2026-08-08"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "bekasi_auto"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.994144,
+     -6.21594
+    ]
+   },
+   "properties": {
+    "id": "BEKASIAUTO-10",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "bekasi_auto"
+   }
+  }
+ ]
+}

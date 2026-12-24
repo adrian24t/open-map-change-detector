@@ -1,0 +1,67 @@
+# How this tool fits a GrabMaps-style map-making workflow
+
+This note uses only **public** descriptions of how GrabMaps builds maps, plus open data. It contains no internal Grab information.
+
+## Publicly documented GrabMaps map-making stack
+
+| Public source | What it describes |
+| --- | --- |
+| [How KartaCam powers GrabMaps](https://engineering.grab.com/kartacam-powers-grabmaps) (Grab Engineering, Dec 2022) | KartaCam is a low-cost, edge-AI camera deployed with driver-partners. It targets fresher imagery than traditional collection, which "typically takes months or years" to refresh. On-device models drop cloudy, rainy, indoor and blurry frames and blur faces and plates. |
+| [Our Approach](https://grabmaps.grab.com/our-approach) (GrabMaps) | Community-based collection, including two-wheel partners who reach side streets and alleys. Automated image processing at scale, with AI models tuned to national differences across Southeast Asia. |
+| [Mapmaking meets AI](https://www.techinasia.com/mapmaking-meets-ai-grabmaps-mapping-sea) (Tech in Asia, Jan 2025) | GrabMaps has been self-sufficient in mapping since 2022. Computer-vision models extract road markings, traffic signs, street names and signboards. KartaCam 2 captures 360-degree footage. User and driver feedback helps keep maps fresh. |
+| [Mapping SEA: MapOps teams](https://grabmaps.grab.com/resources/the-unseen-heroes-of-grabmaps-meet-our-mapops-teams-across-southeast-asia) (GrabMaps) | Local MapOps teams handle hyperlocal work. Examples include mapping new Indonesian residential estates, with 39.1 km of road geometry added in one POI programme, and OSM mapathons. |
+| [Road localisation in GrabMaps](https://engineering.grab.com/road-localisation-grabmaps) (Grab Engineering, Nov 2023) | Grab moved to an internally developed map delivered at high cadence, about 30 million road segments in Southeast Asia. |
+| [KartaView](https://kartaview.org/landing/open-imagery) | Grab's open street-level imagery platform, CC BY-SA 4.0. This is the street-level source used here. |
+
+## Where this CLI sits
+
+~~~mermaid
+flowchart LR
+  S[Sentinel-2 change detection<br/>where did the ground change?] --> G[OSM / base-map gap check<br/>is it already mapped?]
+  G --> Q[Review queue<br/>P1 / P2 / P3]
+  K[KartaView street-level freshness<br/>seen after the baseline?] --> Q
+  Q --> V[Human or AI feature extraction<br/>verify road / sign / POI]
+  V --> M[Base-map conflation<br/>add or update geometry]
+~~~
+
+1. **Freshness and change detection.** Sentinel-2 flags *where* the surface changed between the baseline and target years. It covers whole peri-urban growth areas before any vehicle has driven the new streets.
+2. **Base-map gap check.** The OSM road buffer plays the role of conflation against the current base map. Every candidate is absent from mapped roads, and dist_to_mapped_road_m shows how far it is from the network.
+3. **Street-level verification.** KartaView plays the role of street-level evidence. The temporal check makes sure the evidence is newer than the baseline, so an old photo cannot "confirm" a change that happened later.
+4. **Review queue.** Tiers map to review priorities:
+   - **P1**: changed, unmapped, and seen in post-baseline street-level imagery. Verify and conflate.
+   - **P2**: linear unmapped-road candidate with no fresh street-level imagery. Request a capture or check higher-resolution imagery.
+   - **P3**: parcel clearing, earthwork or parcel edge. Watch, and re-check on the next pass.
+5. **Feature extraction.** The GeoJSON polygons are areas of interest. A street-level or overhead feature-extraction step can then classify road, surface, signs and POIs inside them.
+
+## Output fields for review queues
+
+| Field | Use |
+| --- | --- |
+| review_priority | P1 / P2 / P3 queue ordering |
+| review_action | suggested next step for the reviewer |
+| street_level_freshness | fresh_post_baseline_capture, stale_pre_baseline_only or no_kartaview_within_radius |
+| change_window | baseline, target and persistence dates that bracket the change |
+| shape_class | linear_corridor, parcel_edge or parcel |
+| osm_status | absent_from_osm_roads |
+| kartaview_hits | photo ids, dates, distance and thumbnail URLs for side-by-side review |
+
+## Southeast Asian dense-urban edge cases handled
+
+- **Tropical cloud cover.** Scene-level cloud cover is not enough, so candidates are screened by local SCL cloud, shadow and cirrus over the AOI. A second, later pass must confirm the change.
+- **Water and tides.** NDWI/MNDWI plus SCL water masks, dilated. SCL class 6 counts as water only when the pixel is not vegetation-like, because it over-flags dark vegetation in dense tropical cities.
+- **Rapid peri-urban expansion.** New subdivisions and cleared parcels show up as parcel candidates. New graded corridors show up as linear_corridor. Parcel rims are separated out as parcel_edge so they don't flood the road queue.
+- **Stale street imagery.** Photos older than the baseline are reported but never raise priority.
+
+## Suggested PM workflow
+
+1. Pick a growth corridor bbox and run: open-map-change run --name AOI --bbox ... --baseline-year 2024 --target-year 2026 --out-dir outputs/AOI
+2. Load the candidates GeoJSON into QGIS or any GeoJSON viewer and sort by review_priority.
+3. For P1, open the linked KartaView thumbnails and confirm the change. For P2, decide whether to request a street-level capture.
+4. Track queue metrics over time: candidates per km2, the P1 share, the share with fresh street-level imagery, and reviewer precision on a sampled subset.
+5. Re-run quarterly. The persistence pass and change_window show whether a candidate is stable.
+
+## Caveats
+
+- 10 m Sentinel-2 pixels miss narrow alleys, which matter for two-wheel routing.
+- KartaView coverage and freshness vary by city. In the Cluj-Napoca test, the newest photo predates the baseline, so no candidate could reach P1.
+- OSM stands in for the base map here. The same buffer logic applies to any road network exported as OSM-style ways.

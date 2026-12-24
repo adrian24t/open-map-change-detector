@@ -1,0 +1,1090 @@
+{
+ "generated": "2026-12-25 01:52",
+ "name": "pik2",
+ "params": {
+  "road_buffer": 20.0,
+  "min_area": 1500.0,
+  "z_thr": 2.5,
+  "kv_radius": 150.0,
+  "water_dilate": 2,
+  "persist": true,
+  "linear_elong": 2.4,
+  "linear_max_width": 45.0,
+  "edge_gap_m": 30.0,
+  "edge_area_ratio": 1.5,
+  "edge_contact": 0.35,
+  "edge_surround": 0.45,
+  "edge_keep_elong": 4.0
+ },
+ "scenes": {
+  "baseline": "S2A_48MXU_20240528_0_L2A",
+  "target": "S2A_48MXU_20260619_0_L2A",
+  "persistence": "S2C_48MXU_20260727_0_L2A"
+ },
+ "dates": {
+  "baseline": "2024-05-28",
+  "target": "2026-06-19",
+  "persistence": "2026-07-27"
+ },
+ "osm_highway_ways": 1419,
+ "kartaview_photos_total": 345,
+ "normalisation_median_mad": {
+  "ndvi": [
+   0.0161,
+   0.0622
+  ],
+  "ndbi": [
+   -0.0003,
+   0.0646
+  ],
+  "bsi": [
+   0.0147,
+   0.0502
+  ]
+ },
+ "counts": {
+  "candidates": 11,
+  "tiers": {
+   "tier1": 1,
+   "tier2": 4,
+   "tier3": 6
+  },
+  "shape_classes": {
+   "linear_corridor": 4,
+   "parcel_edge": 0,
+   "parcel": 7
+  },
+  "kv_status": {
+   "post_baseline": 1,
+   "stale_kv_only": 2,
+   "none": 8
+  }
+ },
+ "ablation": {
+  "a_raw": {
+   "components": 216,
+   "flagged_px": 62398,
+   "components_on_water_or_cloud": 83,
+   "components_mostly_on_mapped_roads": 123,
+   "component_reduction_vs_raw_pct": 0.0
+  },
+  "a2_raw_directional": {
+   "components": 84,
+   "flagged_px": 14390,
+   "components_on_water_or_cloud": 65,
+   "components_mostly_on_mapped_roads": 23,
+   "component_reduction_vs_raw_pct": 61.1
+  },
+  "b_masked": {
+   "components": 16,
+   "flagged_px": 1180,
+   "components_on_water_or_cloud": 0,
+   "components_mostly_on_mapped_roads": 4,
+   "component_reduction_vs_raw_pct": 92.6
+  },
+  "c_unmapped": {
+   "components": 13,
+   "flagged_px": 838,
+   "components_on_water_or_cloud": 0,
+   "components_mostly_on_mapped_roads": 0,
+   "component_reduction_vs_raw_pct": 94.0
+  }
+ },
+ "candidates": [
+  {
+   "pixels": 97,
+   "area_m2": 9700.0,
+   "centroid_lon": 106.71848,
+   "centroid_lat": -6.086986,
+   "bbox_px": [
+    152,
+    118,
+    167,
+    127
+   ],
+   "skeleton_m": 820.8,
+   "mean_width_m": 11.8,
+   "pca_elongation": 2.02,
+   "elongation": 2.02,
+   "rect_aspect": 1.6,
+   "solidity": 0.89,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.337,
+   "d_ndbi": 0.224,
+   "d_bsi": 0.245,
+   "z_ndvi": -5.67,
+   "z_ndbi": 3.47,
+   "z_bsi": 4.6,
+   "strength": 10.26,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "post_baseline",
+   "kartaview_within_radius": 1,
+   "kartaview_post_baseline": 1,
+   "kartaview_stale": 0,
+   "kartaview_hits": [
+    {
+     "id": "2566507881",
+     "date": "2025-04-16",
+     "dist_m": 78.9,
+     "projection": "SPHERE",
+     "lat": "-6.088148",
+     "lng": "106.718517",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2025/5/8/lth/11172521_e45c8_681ca17565a3e.jpg",
+     "temporal": "post_baseline"
+    }
+   ],
+   "tier": 1,
+   "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+   "score": 61.15,
+   "rank": 1,
+   "id": "PIK2-01",
+   "review_priority": "P1",
+   "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+   "street_level_freshness": "fresh_post_baseline_capture",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 135,
+   "area_m2": 13500.0,
+   "centroid_lon": 106.711232,
+   "centroid_lat": -6.083648,
+   "bbox_px": [
+    66,
+    75,
+    94,
+    95
+   ],
+   "skeleton_m": 1545.0,
+   "mean_width_m": 8.7,
+   "pca_elongation": 7.57,
+   "elongation": 7.57,
+   "rect_aspect": 6.29,
+   "solidity": 1.0,
+   "linear": true,
+   "shape_class": "linear_corridor",
+   "d_ndvi": -0.413,
+   "d_ndbi": 0.303,
+   "d_bsi": 0.334,
+   "z_ndvi": -6.9,
+   "z_ndbi": 4.69,
+   "z_bsi": 6.37,
+   "strength": 13.27,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": 0.08,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 2,
+   "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+   "score": 164.43,
+   "rank": 2,
+   "id": "PIK2-02",
+   "review_priority": "P2",
+   "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 49,
+   "area_m2": 4900.0,
+   "centroid_lon": 106.732526,
+   "centroid_lat": -6.089946,
+   "bbox_px": [
+    307,
+    147,
+    325,
+    164
+   ],
+   "skeleton_m": 1207.0,
+   "mean_width_m": 4.1,
+   "pca_elongation": 11.33,
+   "elongation": 11.33,
+   "rect_aspect": 8.02,
+   "solidity": 1.0,
+   "linear": true,
+   "shape_class": "linear_corridor",
+   "d_ndvi": -0.263,
+   "d_ndbi": 0.253,
+   "d_bsi": 0.253,
+   "z_ndvi": -4.49,
+   "z_ndbi": 3.93,
+   "z_bsi": 4.74,
+   "strength": 9.23,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": 0.73,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 2,
+   "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+   "score": 102.18,
+   "rank": 3,
+   "id": "PIK2-03",
+   "review_priority": "P2",
+   "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 18,
+   "area_m2": 1800.0,
+   "centroid_lon": 106.734769,
+   "centroid_lat": -6.092179,
+   "bbox_px": [
+    337,
+    177,
+    344,
+    183
+   ],
+   "skeleton_m": 386.2,
+   "mean_width_m": 4.7,
+   "pca_elongation": 5.1,
+   "elongation": 5.1,
+   "rect_aspect": 4.22,
+   "solidity": 1.0,
+   "linear": true,
+   "shape_class": "linear_corridor",
+   "d_ndvi": -0.269,
+   "d_ndbi": 0.261,
+   "d_bsi": 0.259,
+   "z_ndvi": -4.58,
+   "z_ndbi": 4.05,
+   "z_bsi": 4.88,
+   "strength": 9.46,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": 0.39,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 2,
+   "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+   "score": 83.15,
+   "rank": 4,
+   "id": "PIK2-04",
+   "review_priority": "P2",
+   "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 34,
+   "area_m2": 3400.0,
+   "centroid_lon": 106.720946,
+   "centroid_lat": -6.092158,
+   "bbox_px": [
+    183,
+    176,
+    192,
+    182
+   ],
+   "skeleton_m": 241.4,
+   "mean_width_m": 14.1,
+   "pca_elongation": 2.59,
+   "elongation": 2.59,
+   "rect_aspect": 2.11,
+   "solidity": 1.0,
+   "linear": true,
+   "shape_class": "linear_corridor",
+   "d_ndvi": -0.298,
+   "d_ndbi": 0.264,
+   "d_bsi": 0.287,
+   "z_ndvi": -5.04,
+   "z_ndbi": 4.1,
+   "z_bsi": 5.44,
+   "strength": 10.48,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": 0.16,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 2,
+   "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+   "score": 68.96,
+   "rank": 5,
+   "id": "PIK2-05",
+   "review_priority": "P2",
+   "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 255,
+   "area_m2": 25500.0,
+   "centroid_lon": 106.735069,
+   "centroid_lat": -6.082589,
+   "bbox_px": [
+    333,
+    65,
+    354,
+    83
+   ],
+   "skeleton_m": 1545.0,
+   "mean_width_m": 16.5,
+   "pca_elongation": 1.24,
+   "elongation": 1.24,
+   "rect_aspect": 1.14,
+   "solidity": 0.89,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.448,
+   "d_ndbi": 0.238,
+   "d_bsi": 0.257,
+   "z_ndvi": -7.45,
+   "z_ndbi": 3.69,
+   "z_bsi": 4.82,
+   "strength": 12.27,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 3,
+   "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+   "score": 54.07,
+   "rank": 6,
+   "id": "PIK2-06",
+   "review_priority": "P3",
+   "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 39,
+   "area_m2": 3900.0,
+   "centroid_lon": 106.72197,
+   "centroid_lat": -6.105771,
+   "bbox_px": [
+    195,
+    327,
+    202,
+    332
+   ],
+   "skeleton_m": 96.6,
+   "mean_width_m": 40.4,
+   "pca_elongation": 1.33,
+   "elongation": 1.33,
+   "rect_aspect": 1.33,
+   "solidity": 1.0,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.483,
+   "d_ndbi": 0.414,
+   "d_bsi": 0.318,
+   "z_ndvi": -8.02,
+   "z_ndbi": 6.42,
+   "z_bsi": 6.05,
+   "strength": 14.5,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "stale_kv_only",
+   "kartaview_within_radius": 9,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 9,
+   "kartaview_hits": [
+    {
+     "id": "617163266",
+     "date": "2020-04-08",
+     "dist_m": 131.1,
+     "projection": "PLANE",
+     "lat": "-6.105541",
+     "lng": "106.723452",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/8/lth/2104250_22_39935_14.jpg",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "1025184986",
+     "date": "2020-07-31",
+     "dist_m": 137.1,
+     "projection": "PLANE",
+     "lat": "-6.105408",
+     "lng": "106.723481",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/8/1/lth/2845898_df008ca83457f819bf0b5531a238bf1f.jpg",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "837248046",
+     "date": "2020-06-21",
+     "dist_m": 138.2,
+     "projection": "PLANE",
+     "lat": "-6.105338",
+     "lng": "106.723472",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/21/lth/2432042_36_35270_44.jpg",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "627407998",
+     "date": "2020-04-14",
+     "dist_m": 138.6,
+     "projection": "PLANE",
+     "lat": "-6.105453",
+     "lng": "106.723505",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/14/lth/2122606_9_99e83_12.jpg",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "834413686",
+     "date": "2020-06-20",
+     "dist_m": 139.2,
+     "projection": "PLANE",
+     "lat": "-6.104598",
+     "lng": "106.722942",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/20/lth/2425934_cdc67_5eee0db1666ad.jpg",
+     "temporal": "stale_pre_baseline"
+    }
+   ],
+   "tier": 3,
+   "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+   "score": 52.07,
+   "rank": 7,
+   "id": "PIK2-07",
+   "review_priority": "P3",
+   "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+   "street_level_freshness": "stale_pre_baseline_only",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 62,
+   "area_m2": 6200.0,
+   "centroid_lon": 106.704465,
+   "centroid_lat": -6.076931,
+   "bbox_px": [
+    1,
+    4,
+    10,
+    14
+   ],
+   "skeleton_m": 338.0,
+   "mean_width_m": 18.3,
+   "pca_elongation": 1.73,
+   "elongation": 1.73,
+   "rect_aspect": 1.63,
+   "solidity": 1.0,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.292,
+   "d_ndbi": 0.332,
+   "d_bsi": 0.346,
+   "z_ndvi": -4.95,
+   "z_ndbi": 5.15,
+   "z_bsi": 6.62,
+   "strength": 11.57,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 3,
+   "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+   "score": 43.88,
+   "rank": 8,
+   "id": "PIK2-08",
+   "review_priority": "P3",
+   "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 16,
+   "area_m2": 1600.0,
+   "centroid_lon": 106.712106,
+   "centroid_lat": -6.100263,
+   "bbox_px": [
+    88,
+    267,
+    92,
+    270
+   ],
+   "skeleton_m": 96.6,
+   "mean_width_m": 16.6,
+   "pca_elongation": 1.25,
+   "elongation": 1.25,
+   "rect_aspect": 1.25,
+   "solidity": 1.0,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.356,
+   "d_ndbi": 0.308,
+   "d_bsi": 0.246,
+   "z_ndvi": -5.98,
+   "z_ndbi": 4.77,
+   "z_bsi": 4.61,
+   "strength": 10.88,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "stale_kv_only",
+   "kartaview_within_radius": 4,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 4,
+   "kartaview_hits": [
+    {
+     "id": "807416350",
+     "date": "2020-06-13",
+     "dist_m": 54.4,
+     "projection": "PLANE",
+     "lat": "-6.100751",
+     "lng": "106.7125",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/13/lth/2385330_1_aa646_36.jpg",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "723618002",
+     "date": "2020-05-22",
+     "dist_m": 56.0,
+     "projection": "PLANE",
+     "lat": "-6.100762",
+     "lng": "106.712509",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/22/lth/2264562_5_4189b_39.jpg",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "643565954",
+     "date": "2020-04-22",
+     "dist_m": 56.7,
+     "projection": "PLANE",
+     "lat": "-6.100762",
+     "lng": "106.712518",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/22/lth/2148674_7_fc6e7_25.jpg",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "699370358",
+     "date": "2020-05-14",
+     "dist_m": 57.6,
+     "projection": "PLANE",
+     "lat": "-6.10076",
+     "lng": "106.712531",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/14/lth/2231426_7_a11e6_39.jpg",
+     "temporal": "stale_pre_baseline"
+    }
+   ],
+   "tier": 3,
+   "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+   "score": 34.86,
+   "rank": 9,
+   "id": "PIK2-09",
+   "review_priority": "P3",
+   "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+   "street_level_freshness": "stale_pre_baseline_only",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 29,
+   "area_m2": 2900.0,
+   "centroid_lon": 106.733553,
+   "centroid_lat": -6.084209,
+   "bbox_px": [
+    325,
+    89,
+    330,
+    94
+   ],
+   "skeleton_m": 96.6,
+   "mean_width_m": 30.0,
+   "pca_elongation": 1.06,
+   "elongation": 1.06,
+   "rect_aspect": 1.0,
+   "solidity": 1.0,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.339,
+   "d_ndbi": 0.144,
+   "d_bsi": 0.205,
+   "z_ndvi": -5.7,
+   "z_ndbi": 2.24,
+   "z_bsi": 3.79,
+   "strength": 9.49,
+   "dist_to_mapped_road_m": 70.0,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 3,
+   "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+   "score": 32.86,
+   "rank": 10,
+   "id": "PIK2-10",
+   "review_priority": "P3",
+   "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 17,
+   "area_m2": 1700.0,
+   "centroid_lon": 106.732572,
+   "centroid_lat": -6.085286,
+   "bbox_px": [
+    314,
+    102,
+    319,
+    105
+   ],
+   "skeleton_m": 144.8,
+   "mean_width_m": 11.7,
+   "pca_elongation": 2.27,
+   "elongation": 2.27,
+   "rect_aspect": 1.9,
+   "solidity": 1.0,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.261,
+   "d_ndbi": 0.13,
+   "d_bsi": 0.188,
+   "z_ndvi": -4.45,
+   "z_ndbi": 2.02,
+   "z_bsi": 3.45,
+   "strength": 7.9,
+   "dist_to_mapped_road_m": 24.1,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 3,
+   "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+   "score": 25.52,
+   "rank": 11,
+   "id": "PIK2-11",
+   "review_priority": "P3",
+   "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-05-28",
+    "by": "2026-06-19",
+    "confirmed_by": "2026-07-27"
+   },
+   "osm_status": "absent_from_osm_roads"
+  }
+ ],
+ "bbox": [
+  106.704,
+  -6.106,
+  106.736,
+  -6.076
+ ],
+ "scene_selection": {
+  "mode": "auto",
+  "tile": "MGRS-48MXU",
+  "baseline": {
+   "id": "S2A_48MXU_20240528_0_L2A",
+   "date": "2024-05-28",
+   "tile": "MGRS-48MXU",
+   "cloud_cover": 5.445473,
+   "bbox": [
+    105.90266710563137,
+    -6.420706526351698,
+    106.89688171041368,
+    -5.4252685066355335
+   ],
+   "local_bad_frac": 6.767330710992683e-05,
+   "epsg": 32748
+  },
+  "target": {
+   "id": "S2A_48MXU_20260619_0_L2A",
+   "date": "2026-06-19",
+   "tile": "MGRS-48MXU",
+   "cloud_cover": 0.888567,
+   "bbox": [
+    105.902667,
+    -6.420707,
+    106.896882,
+    -5.425269
+   ],
+   "local_bad_frac": 0.0,
+   "epsg": 32748
+  },
+  "persistence": {
+   "id": "S2C_48MXU_20260727_0_L2A",
+   "date": "2026-07-27",
+   "tile": "MGRS-48MXU",
+   "cloud_cover": 4.471654,
+   "bbox": [
+    105.902667,
+    -6.420707,
+    106.896882,
+    -5.425269
+   ],
+   "local_bad_frac": 0.0,
+   "epsg": 32748
+  },
+  "candidates_considered": {
+   "baseline": [
+    {
+     "id": "S2A_48MXU_20240727_0_L2A",
+     "date": "2024-07-27",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 1.623024,
+     "bbox": [
+      105.90266710563137,
+      -6.420706526351698,
+      106.89688171041368,
+      -5.4252685066355335
+     ],
+     "local_bad_frac": 3.3836653554963416e-05,
+     "epsg": 32748
+    },
+    {
+     "id": "S2A_48MXU_20240528_0_L2A",
+     "date": "2024-05-28",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 5.445473,
+     "bbox": [
+      105.90266710563137,
+      -6.420706526351698,
+      106.89688171041368,
+      -5.4252685066355335
+     ],
+     "local_bad_frac": 6.767330710992683e-05,
+     "epsg": 32748
+    },
+    {
+     "id": "S2B_48MXU_20240811_1_L2A",
+     "date": "2024-08-11",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 6.621415,
+     "bbox": [
+      105.90266710563137,
+      -6.12339536115469,
+      106.8958169892478,
+      -5.4252685066355335
+     ],
+     "local_bad_frac": 0.6548830520661506,
+     "epsg": 32748
+    },
+    {
+     "id": "S2B_48MXU_20240821_0_L2A",
+     "date": "2024-08-21",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 8.559494,
+     "bbox": [
+      105.90266710563137,
+      -6.420706526351698,
+      106.89688171041368,
+      -5.4252685066355335
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    },
+    {
+     "id": "S2A_48MXU_20240826_0_L2A",
+     "date": "2024-08-26",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 9.012395,
+     "bbox": [
+      105.90266710563137,
+      -6.420706526351698,
+      106.89688171041368,
+      -5.4252685066355335
+     ],
+     "local_bad_frac": 0.44102694243539314,
+     "epsg": 32748
+    },
+    {
+     "id": "S2B_48MXU_20240712_0_L2A",
+     "date": "2024-07-12",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 9.347706,
+     "bbox": [
+      105.90266710563137,
+      -6.420706526351698,
+      106.89688171041368,
+      -5.4252685066355335
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    }
+   ],
+   "target": [
+    {
+     "id": "S2A_48MXU_20260619_0_L2A",
+     "date": "2026-06-19",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 0.888567,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    },
+    {
+     "id": "S2A_48MXU_20260808_0_L2A",
+     "date": "2026-08-08",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 1.289724,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.135270481749355,
+     "epsg": 32748
+    },
+    {
+     "id": "S2C_48MXU_20260528_0_L2A",
+     "date": "2026-05-28",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 1.949662,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    },
+    {
+     "id": "S2A_48MXU_20260709_0_L2A",
+     "date": "2026-07-09",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 4.459298,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.004364928308590281,
+     "epsg": 32748
+    },
+    {
+     "id": "S2C_48MXU_20260727_0_L2A",
+     "date": "2026-07-27",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 4.471654,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    },
+    {
+     "id": "S2B_48MXU_20260403_0_L2A",
+     "date": "2026-04-03",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 4.532453,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.00027069322843970733,
+     "epsg": 32748
+    }
+   ],
+   "persistence": [
+    {
+     "id": "S2A_48MXU_20260808_0_L2A",
+     "date": "2026-08-08",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 1.289724,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.135270481749355,
+     "epsg": 32748
+    },
+    {
+     "id": "S2A_48MXU_20260709_0_L2A",
+     "date": "2026-07-09",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 4.459298,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.004364928308590281,
+     "epsg": 32748
+    },
+    {
+     "id": "S2C_48MXU_20260727_0_L2A",
+     "date": "2026-07-27",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 4.471654,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    },
+    {
+     "id": "S2C_48MXU_20260905_0_L2A",
+     "date": "2026-09-05",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 4.834918,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    },
+    {
+     "id": "S2A_48MXU_20260917_0_L2A",
+     "date": "2026-09-17",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 10.786975,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    },
+    {
+     "id": "S2B_48MXU_20260910_0_L2A",
+     "date": "2026-09-10",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 11.459982,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.0,
+     "epsg": 32748
+    },
+    {
+     "id": "S2C_48MXU_20260707_0_L2A",
+     "date": "2026-07-07",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 12.73165,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.6633422154548915,
+     "epsg": 32748
+    },
+    {
+     "id": "S2B_48MXU_20260831_0_L2A",
+     "date": "2026-08-31",
+     "tile": "MGRS-48MXU",
+     "cloud_cover": 15.383303,
+     "bbox": [
+      105.902667,
+      -6.420707,
+      106.896882,
+      -5.425269
+     ],
+     "local_bad_frac": 0.14973565114410184,
+     "epsg": 32748
+    }
+   ]
+  }
+ },
+ "osm_source": "https://overpass-api.de/api/interpreter",
+ "runtime_s": 5.8
+}

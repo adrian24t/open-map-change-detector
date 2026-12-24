@@ -1,0 +1,772 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "CLUJFLORESTIBACIU-01",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        23.512697,
+        46.762607
+       ],
+       [
+        23.512693,
+        46.762517
+       ],
+       [
+        23.512431,
+        46.762522
+       ],
+       [
+        23.512427,
+        46.762433
+       ],
+       [
+        23.512035,
+        46.762441
+       ],
+       [
+        23.51203,
+        46.762351
+       ],
+       [
+        23.511769,
+        46.762357
+       ],
+       [
+        23.511765,
+        46.762267
+       ],
+       [
+        23.512157,
+        46.762259
+       ],
+       [
+        23.512161,
+        46.762348
+       ],
+       [
+        23.512554,
+        46.76234
+       ],
+       [
+        23.512558,
+        46.76243
+       ],
+       [
+        23.51282,
+        46.762424
+       ],
+       [
+        23.512824,
+        46.762514
+       ],
+       [
+        23.513085,
+        46.762508
+       ],
+       [
+        23.51309,
+        46.762598
+       ],
+       [
+        23.512697,
+        46.762607
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        23.511503,
+        46.762273
+       ],
+       [
+        23.511499,
+        46.762183
+       ],
+       [
+        23.51176,
+        46.762177
+       ],
+       [
+        23.511765,
+        46.762267
+       ],
+       [
+        23.511503,
+        46.762273
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 15,
+    "area_m2": 1500.0,
+    "centroid_lon": 23.512325,
+    "centroid_lat": 46.762402,
+    "bbox_px": [
+     244,
+     89,
+     255,
+     93
+    ],
+    "skeleton_m": 724.2,
+    "mean_width_m": 2.1,
+    "pca_elongation": 10.5,
+    "elongation": 10.5,
+    "rect_aspect": 6.01,
+    "solidity": 1.0,
+    "linear": true,
+    "shape_class": "linear_corridor",
+    "d_ndvi": -0.284,
+    "d_ndbi": 0.238,
+    "d_bsi": 0.275,
+    "z_ndvi": -3.37,
+    "z_ndbi": 3.3,
+    "z_bsi": 3.76,
+    "strength": 7.14,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": 0.07,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 2,
+    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+    "score": 68.03,
+    "rank": 1,
+    "id": "CLUJFLORESTIBACIU-01",
+    "review_priority": "P2",
+    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-08-15",
+     "by": "2026-09-09",
+     "confirmed_by": "2026-10-04"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.512325,
+     46.762402
+    ]
+   },
+   "properties": {
+    "id": "CLUJFLORESTIBACIU-01",
+    "role": "centroid",
+    "tier": 2,
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CLUJFLORESTIBACIU-02",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       23.531151,
+       46.731601
+      ],
+      [
+       23.531142,
+       46.731421
+      ],
+      [
+       23.531012,
+       46.731424
+      ],
+      [
+       23.531007,
+       46.731334
+      ],
+      [
+       23.530877,
+       46.731337
+      ],
+      [
+       23.53086,
+       46.730977
+      ],
+      [
+       23.530991,
+       46.730974
+      ],
+      [
+       23.530995,
+       46.731064
+      ],
+      [
+       23.531256,
+       46.731058
+      ],
+      [
+       23.531261,
+       46.731148
+      ],
+      [
+       23.531391,
+       46.731145
+      ],
+      [
+       23.531396,
+       46.731235
+      ],
+      [
+       23.531526,
+       46.731232
+      ],
+      [
+       23.53153,
+       46.731322
+      ],
+      [
+       23.531792,
+       46.731317
+      ],
+      [
+       23.531796,
+       46.731406
+      ],
+      [
+       23.531927,
+       46.731404
+      ],
+      [
+       23.531931,
+       46.731494
+      ],
+      [
+       23.532062,
+       46.731491
+      ],
+      [
+       23.532066,
+       46.731581
+      ],
+      [
+       23.531151,
+       46.731601
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 32,
+    "area_m2": 3200.0,
+    "centroid_lon": 23.53136,
+    "centroid_lat": 46.731354,
+    "bbox_px": [
+     403,
+     429,
+     411,
+     435
+    ],
+    "skeleton_m": 386.2,
+    "mean_width_m": 8.3,
+    "pca_elongation": 2.44,
+    "elongation": 2.44,
+    "rect_aspect": 2.2,
+    "solidity": 1.0,
+    "linear": true,
+    "shape_class": "linear_corridor",
+    "d_ndvi": -0.337,
+    "d_ndbi": 0.264,
+    "d_bsi": 0.286,
+    "z_ndvi": -3.99,
+    "z_ndbi": 3.65,
+    "z_bsi": 3.92,
+    "strength": 7.91,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": 0.04,
+    "edge_neighbour": null,
+    "kv_status": "stale_kv_only",
+    "kartaview_within_radius": 6,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 6,
+    "kartaview_hits": [
+     {
+      "id": "1830778",
+      "date": "2016-05-30",
+      "dist_m": 59.8,
+      "projection": "PLANE",
+      "lat": "46.73199",
+      "lng": "23.53242",
+      "thumb": "https://storage1.openstreetcam.org/files/photo/2016/5/31/lth/6974_d10cf_574d8f1f5b678.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "1819780",
+      "date": "2016-05-30",
+      "dist_m": 91.1,
+      "projection": "PLANE",
+      "lat": "46.732221",
+      "lng": "23.532654",
+      "thumb": "https://storage1.openstreetcam.org/files/photo/2016/5/30/lth/6944_75541_574c8f6be690a.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "458415401",
+      "date": "2019-07-07",
+      "dist_m": 103.8,
+      "projection": "PLANE",
+      "lat": "46.732332",
+      "lng": "23.53271",
+      "thumb": "https://storage12.openstreetcam.org/files/photo/2019/7/12/lth/1584117_b6f7b_3540.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "36438355",
+      "date": "2017-05-19",
+      "dist_m": 114.5,
+      "projection": "PLANE",
+      "lat": "46.73242",
+      "lng": "23.532771",
+      "thumb": "https://storage3.openstreetcam.org/files/photo/2017/5/21/lth/331535_ffff1_59212a17cf5e5.jpg",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "1452377",
+      "date": "2016-05-13",
+      "dist_m": 139.2,
+      "projection": "PLANE",
+      "lat": "46.732749",
+      "lng": "23.532456",
+      "thumb": "https://storage1.openstreetcam.org/files/photo/2016/5/13/lth/5304_cbc7c_57365b54ee703.jpg",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 2,
+    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+    "score": 50.28,
+    "rank": 2,
+    "id": "CLUJFLORESTIBACIU-02",
+    "review_priority": "P2",
+    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+    "street_level_freshness": "stale_pre_baseline_only",
+    "change_window": {
+     "after": "2024-08-15",
+     "by": "2026-09-09",
+     "confirmed_by": "2026-10-04"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.53136,
+     46.731354
+    ]
+   },
+   "properties": {
+    "id": "CLUJFLORESTIBACIU-02",
+    "role": "centroid",
+    "tier": 2,
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CLUJFLORESTIBACIU-03",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       23.538718,
+       46.739443
+      ],
+      [
+       23.538697,
+       46.738993
+      ],
+      [
+       23.53922,
+       46.738982
+      ],
+      [
+       23.539224,
+       46.739072
+      ],
+      [
+       23.539355,
+       46.739069
+      ],
+      [
+       23.539372,
+       46.739428
+      ],
+      [
+       23.538718,
+       46.739443
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 24,
+    "area_m2": 2400.0,
+    "centroid_lon": 23.539024,
+    "centroid_lat": 46.739219,
+    "bbox_px": [
+     460,
+     340,
+     464,
+     344
+    ],
+    "skeleton_m": 48.3,
+    "mean_width_m": 49.7,
+    "pca_elongation": 1.1,
+    "elongation": 1.1,
+    "rect_aspect": 1.0,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.538,
+    "d_ndbi": 0.261,
+    "d_bsi": 0.285,
+    "z_ndvi": -6.31,
+    "z_ndbi": 3.62,
+    "z_bsi": 3.9,
+    "strength": 10.23,
+    "dist_to_mapped_road_m": 48.3,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 34.58,
+    "rank": 3,
+    "id": "CLUJFLORESTIBACIU-03",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-08-15",
+     "by": "2026-09-09",
+     "confirmed_by": "2026-10-04"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.539024,
+     46.739219
+    ]
+   },
+   "properties": {
+    "id": "CLUJFLORESTIBACIU-03",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CLUJFLORESTIBACIU-04",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       23.487843,
+       46.734801
+      ],
+      [
+       23.487827,
+       46.734441
+      ],
+      [
+       23.48835,
+       46.73443
+      ],
+      [
+       23.488354,
+       46.73452
+      ],
+      [
+       23.488485,
+       46.734517
+      ],
+      [
+       23.488497,
+       46.734787
+      ],
+      [
+       23.487843,
+       46.734801
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 19,
+    "area_m2": 1900.0,
+    "centroid_lon": 23.488148,
+    "centroid_lat": 46.734621,
+    "bbox_px": [
+     73,
+     404,
+     77,
+     407
+    ],
+    "skeleton_m": 96.6,
+    "mean_width_m": 19.7,
+    "pca_elongation": 1.29,
+    "elongation": 1.29,
+    "rect_aspect": 1.25,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.565,
+    "d_ndbi": 0.264,
+    "d_bsi": 0.265,
+    "z_ndvi": -6.62,
+    "z_ndbi": 3.66,
+    "z_bsi": 3.61,
+    "strength": 10.36,
+    "dist_to_mapped_road_m": 30.0,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 33.97,
+    "rank": 4,
+    "id": "CLUJFLORESTIBACIU-04",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-08-15",
+     "by": "2026-09-09",
+     "confirmed_by": "2026-10-04"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.488148,
+     46.734621
+    ]
+   },
+   "properties": {
+    "id": "CLUJFLORESTIBACIU-04",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "CLUJFLORESTIBACIU-05",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       23.53292,
+       46.76936
+      ],
+      [
+       23.532916,
+       46.76927
+      ],
+      [
+       23.532785,
+       46.769273
+      ],
+      [
+       23.532773,
+       46.769004
+      ],
+      [
+       23.533165,
+       46.768995
+      ],
+      [
+       23.533161,
+       46.768905
+      ],
+      [
+       23.534208,
+       46.768882
+      ],
+      [
+       23.534203,
+       46.768792
+      ],
+      [
+       23.534465,
+       46.768786
+      ],
+      [
+       23.534461,
+       46.768696
+      ],
+      [
+       23.534984,
+       46.768685
+      ],
+      [
+       23.534997,
+       46.768954
+      ],
+      [
+       23.534866,
+       46.768957
+      ],
+      [
+       23.53487,
+       46.769047
+      ],
+      [
+       23.534478,
+       46.769056
+      ],
+      [
+       23.534482,
+       46.769146
+      ],
+      [
+       23.53422,
+       46.769151
+      ],
+      [
+       23.534229,
+       46.769331
+      ],
+      [
+       23.533575,
+       46.769346
+      ],
+      [
+       23.53357,
+       46.769256
+      ],
+      [
+       23.533439,
+       46.769259
+      ],
+      [
+       23.533444,
+       46.769349
+      ],
+      [
+       23.53292,
+       46.76936
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 73,
+    "area_m2": 7300.0,
+    "centroid_lon": 23.533872,
+    "centroid_lat": 46.769054,
+    "bbox_px": [
+     404,
+     9,
+     420,
+     15
+    ],
+    "skeleton_m": 627.6,
+    "mean_width_m": 11.6,
+    "pca_elongation": 3.51,
+    "elongation": 3.51,
+    "rect_aspect": 2.81,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel_edge",
+    "d_ndvi": -0.258,
+    "d_ndbi": 0.27,
+    "d_bsi": 0.258,
+    "z_ndvi": -3.07,
+    "z_ndbi": 3.74,
+    "z_bsi": 3.5,
+    "strength": 6.81,
+    "dist_to_mapped_road_m": 30.0,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": 0.82,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): edge strip of a changed parcel, not a distinct road",
+    "score": 26.31,
+    "rank": 5,
+    "id": "CLUJFLORESTIBACIU-05",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: edge strip of a changed parcel, unlikely to be a distinct road",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-08-15",
+     "by": "2026-09-09",
+     "confirmed_by": "2026-10-04"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "cluj_floresti_baciu"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.533872,
+     46.769054
+    ]
+   },
+   "properties": {
+    "id": "CLUJFLORESTIBACIU-05",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "cluj_floresti_baciu"
+   }
+  }
+ ]
+}
