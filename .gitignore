@@ -1,0 +1,19 @@
+# download caches and large rasters
+cache/
+**/cache/
+*.npz
+*.tif
+*.tiff
+*.jp2
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# local run outputs (samples live in examples/)
+outputs/

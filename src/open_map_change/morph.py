@@ -1,0 +1,179 @@
+"""Pure-numpy morphology / geometry helpers (no scipy dependency)."""
+from __future__ import annotations
+
+import numpy as np
+
+NB8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+
+def shift(a, dy, dx, fill=False):
+    out = np.full_like(a, fill)
+    H, W = a.shape
+    ys0, ys1 = max(0, dy), H + min(0, dy)
+    xs0, xs1 = max(0, dx), W + min(0, dx)
+    out[ys0:ys1, xs0:xs1] = a[ys0 - dy:ys1 - dy, xs0 - dx:xs1 - dx]
+    return out
+
+
+def dilate(m, it=1):
+    m = m.astype(bool)
+    for _ in range(it):
+        m = m | np.logical_or.reduce([shift(m, dy, dx) for dy, dx in NB8])
+    return m
+
+
+def erode(m, it=1):
+    m = m.astype(bool)
+    for _ in range(it):
+        m = m & np.logical_and.reduce([shift(m, dy, dx, True) for dy, dx in NB8])
+    return m
+
+
+def opening(m, it=1):
+    return dilate(erode(m, it), it)
+
+
+def edt(mask):
+    """Chamfer distance (pixels) to the nearest True pixel."""
+    INF = 1e6
+    d = np.where(mask, 0.0, INF).astype(np.float64)
+    H, W = d.shape
+    for y in range(H):
+        for x in range(W):
+            v = d[y, x]
+            if y > 0:
+                v = min(v, d[y - 1, x] + 1)
+                if x > 0:
+                    v = min(v, d[y - 1, x - 1] + 1.414)
+                if x < W - 1:
+                    v = min(v, d[y - 1, x + 1] + 1.414)
+            if x > 0:
+                v = min(v, d[y, x - 1] + 1)
+            d[y, x] = v
+    for y in range(H - 1, -1, -1):
+        for x in range(W - 1, -1, -1):
+            v = d[y, x]
+            if y < H - 1:
+                v = min(v, d[y + 1, x] + 1)
+                if x > 0:
+                    v = min(v, d[y + 1, x - 1] + 1.414)
+                if x < W - 1:
+                    v = min(v, d[y + 1, x + 1] + 1.414)
+            if x < W - 1:
+                v = min(v, d[y, x + 1] + 1)
+            d[y, x] = v
+    return d
+
+
+def label(m):
+    """8-connected components -> list of (ys, xs) arrays."""
+    H, W = m.shape
+    seen = np.zeros((H, W), bool)
+    comps = []
+    ys, xs = np.nonzero(m)
+    for y0, x0 in zip(ys, xs):
+        if seen[y0, x0]:
+            continue
+        stack = [(y0, x0)]
+        seen[y0, x0] = True
+        pts = []
+        while stack:
+            y, x = stack.pop()
+            pts.append((y, x))
+            for dy, dx in NB8:
+                yy, xx = y + dy, x + dx
+                if 0 <= yy < H and 0 <= xx < W and m[yy, xx] and not seen[yy, xx]:
+                    seen[yy, xx] = True
+                    stack.append((yy, xx))
+        p = np.array(pts)
+        comps.append((p[:, 0], p[:, 1]))
+    return comps
+
+
+def zhang_suen(img):
+    """Morphological thinning -> skeleton."""
+    img = np.pad(img.copy().astype(np.uint8), 1)
+    changed = True
+    while changed:
+        changed = False
+        for step in (0, 1):
+            P = [shift(img, -1, 0), shift(img, -1, 1), shift(img, 0, 1), shift(img, 1, 1),
+                 shift(img, 1, 0), shift(img, 1, -1), shift(img, 0, -1), shift(img, -1, -1)]
+            B = sum(p.astype(int) for p in P)
+            seq = P + [P[0]]
+            A = sum(((seq[i] == 0) & (seq[i + 1] == 1)).astype(int) for i in range(8))
+            if step == 0:
+                c = (P[0] * P[2] * P[4] == 0) & (P[2] * P[4] * P[6] == 0)
+            else:
+                c = (P[0] * P[2] * P[6] == 0) & (P[0] * P[4] * P[6] == 0)
+            rm = (img == 1) & (B >= 2) & (B <= 6) & (A == 1) & c
+            if rm.any():
+                img[rm] = 0
+                changed = True
+    return img[1:-1, 1:-1].astype(bool)
+
+
+def rect_aspect_ratio(xs, ys):
+    """Aspect ratio of the minimum-area rotated bounding rectangle (rotating calipers)."""
+    pts = np.unique(np.stack([xs, ys], 1).astype(float), axis=0)
+    if len(pts) < 3:
+        return 1.0
+    pts = pts[np.lexsort((pts[:, 1], pts[:, 0]))]
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in pts[::-1]:
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    hull = np.array(lower[:-1] + upper[:-1])
+    best = None
+    for i in range(len(hull)):
+        e = hull[(i + 1) % len(hull)] - hull[i]
+        L = np.hypot(*e)
+        if L == 0:
+            continue
+        u = e / L
+        v = np.array([-u[1], u[0]])
+        pu = hull @ u
+        pv = hull @ v
+        w = pu.max() - pu.min() + 1
+        h = pv.max() - pv.min() + 1
+        if best is None or w * h < best[0]:
+            best = (w * h, max(w, h) / max(min(w, h), 1e-6))
+    return float(best[1]) if best else 1.0
+
+
+def skeleton_length_px(sk):
+    if sk.sum() == 0:
+        return 0.0
+    ortho = sum(shift(sk, dy, dx).astype(int) for dy, dx in [(-1, 0), (1, 0), (0, -1), (0, 1)])
+    diag = sum(shift(sk, dy, dx).astype(int) for dy, dx in [(-1, -1), (-1, 1), (1, -1), (1, 1)])
+    return float((ortho.sum() + 1.414 * diag.sum()) / 2.0) or float(sk.sum())
+
+
+def convex_hull(xs, ys):
+    pts = np.unique(np.stack([xs, ys], 1).astype(float), axis=0)
+    if len(pts) < 3:
+        return pts
+    pts = pts[np.lexsort((pts[:, 1], pts[:, 0]))]
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in pts[::-1]:
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return np.array(lower[:-1] + upper[:-1])

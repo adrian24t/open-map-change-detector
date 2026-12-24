@@ -1,0 +1,125 @@
+"""Command-line interface: open-map-change run ..."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+
+from . import __version__, kartaview, osm, stac
+from .detector import DEFAULTS, add_review_fields, detect, write_outputs
+
+
+def build_parser():
+    ap = argparse.ArgumentParser(prog="open-map-change",
+                                 description="Detect road / land-surface changes missing from OpenStreetMap "
+                                             "using open Sentinel-2, OSM and KartaView data.")
+    ap.add_argument("--version", action="version", version=__version__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="run the detector on a bounding box")
+    r.add_argument("--name", required=True, help="short AOI name used in output file names")
+    r.add_argument("--bbox", required=True, help="min_lon,min_lat,max_lon,max_lat (WGS84)")
+    r.add_argument("--baseline-year", type=int, default=2024)
+    r.add_argument("--target-year", type=int, default=2026)
+    r.add_argument("--months", default=None, help="optional season window MM-MM applied to both years, e.g. 6-9")
+    r.add_argument("--baseline-scene", default=None, help="pin a baseline scene id instead of auto-selection")
+    r.add_argument("--target-scene", default=None, help="pin a target scene id")
+    r.add_argument("--persistence-scene", default=None, help="pin a persistence scene id ('none' disables)")
+    r.add_argument("--road-buffer", type=float, default=DEFAULTS["road_buffer"], help="OSM road buffer in m")
+    r.add_argument("--min-area", type=float, default=DEFAULTS["min_area"], help="minimum candidate area in m2")
+    r.add_argument("--z-thr", type=float, default=DEFAULTS["z_thr"])
+    r.add_argument("--kv-radius", type=float, default=DEFAULTS["kv_radius"], help="KartaView match radius in m")
+    r.add_argument("--no-persist", action="store_true", help="disable the second-pass persistence check")
+    r.add_argument("--no-kartaview", action="store_true", help="skip KartaView fusion")
+    r.add_argument("--refresh", action="store_true", help="ignore cached OSM / KartaView downloads")
+    r.add_argument("--out-dir", default="outputs")
+    r.add_argument("--cache-dir", default=None, help="download cache (default <out-dir>/cache)")
+    return ap
+
+
+def _months(text):
+    if not text:
+        return None
+    a, b = text.split("-")
+    return int(a), int(b)
+
+
+def run(a) -> int:
+    t0 = time.time()
+    bbox = stac.parse_bbox(a.bbox)
+    name = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in a.name)
+    out_dir = a.out_dir
+    cache_dir = a.cache_dir or os.path.join(out_dir, "cache")
+    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(cache_dir, exist_ok=True)
+
+    pinned = any([a.baseline_scene, a.target_scene, a.persistence_scene])
+    if pinned:
+        if not (a.baseline_scene and a.target_scene):
+            raise SystemExit("--baseline-scene and --target-scene must be given together")
+        base = stac.scene_from_id(a.baseline_scene, bbox)
+        tgt = stac.scene_from_id(a.target_scene, bbox)
+        pers = None if a.persistence_scene in (None, "none") else stac.scene_from_id(a.persistence_scene, bbox)
+        sel_info = {"mode": "pinned", "baseline": base.to_dict(), "target": tgt.to_dict(),
+                    "persistence": pers.to_dict() if pers else None}
+    else:
+        sel = stac.select_scenes(bbox, a.baseline_year, a.target_year, cache_dir, name, months=_months(a.months))
+        base, tgt, pers = sel.baseline, sel.target, sel.persistence
+        sel_info = {"mode": "auto"} | sel.to_dict()
+
+    A = stac.read_scene(base, bbox, cache_dir, name)
+    grid = {"crs": A[1]["crs"], "transform": A[1]["transform"], "shape": A[1]["shape"]}
+    B = stac.read_scene(tgt, bbox, cache_dir, name, grid=grid)
+    C = stac.read_scene(pers, bbox, cache_dir, name, grid=grid) if pers else None
+    scenes = {"baseline": A, "target": B, "persistence": C}
+    dates = {"baseline": A[1]["date"], "target": B[1]["date"], "persistence": C[1]["date"] if C else None}
+
+    roads = osm.fetch_roads(bbox, cache_dir, name, refresh=a.refresh)
+    photos = []
+    if not a.no_kartaview:
+        try:
+            photos = kartaview.fetch_photos(bbox, cache_dir, name, refresh=a.refresh)["photos"]
+        except Exception as e:
+            print(f"[kartaview] unavailable ({e}); continuing without street-level fusion")
+
+    params = dict(road_buffer=a.road_buffer, min_area=a.min_area, z_thr=a.z_thr, kv_radius=a.kv_radius,
+                  persist=not a.no_persist)
+    R, cands = detect(scenes, roads.get("elements", []), photos, dates["baseline"], params, name=name)
+    for c in cands:
+        add_review_fields(c, dates)
+    summary = write_outputs(R, cands, name, out_dir, dates,
+                            {"baseline": base.id, "target": tgt.id, "persistence": pers.id if pers else None},
+                            extra_summary={"bbox": list(bbox), "scene_selection": sel_info,
+                                           "osm_source": roads.get("_source", "cache"),
+                                           "runtime_s": None})
+    summary["runtime_s"] = round(time.time() - t0, 1)
+    with open(os.path.join(out_dir, f"{name}_summary.json"), "w") as fh:
+        json.dump(summary, fh, indent=1)
+
+    c = summary["counts"]
+    print(f"[{name}] scenes baseline {base.id} | target {tgt.id} | persistence {pers.id if pers else '-'}")
+    print(f"[{name}] OSM ways {R['n_roads']} | KartaView photos {len(photos)} | candidates {c['candidates']} "
+          f"| tiers {c['tiers']} | shapes {c['shape_classes']} | kv {c['kv_status']}")
+    ab = summary["ablation"]
+    print(f"[{name}] ablation components raw {ab['a_raw']['components']} -> directional {ab['a2_raw_directional']['components']}"
+          f" -> masked+persist {ab['b_masked']['components']} -> unmapped {ab['c_unmapped']['components']}"
+          f" ({ab['c_unmapped']['component_reduction_vs_raw_pct']}% fewer than raw)")
+    for x in cands[:12]:
+        print(f"  {x['id']} T{x['tier']} {x['shape_class']:15s} {x['area_m2']:7.0f} m2 elong {x['elongation']:.2f} "
+              f"({x['centroid_lat']}, {x['centroid_lon']}) kv {x['kv_status']} "
+              f"post {x['kartaview_post_baseline']} stale {x['kartaview_stale']} score {x['score']}")
+    print(f"[{name}] wrote {out_dir}/{name}_candidates.geojson, {name}_summary.json, {name}_diagnostic.png "
+          f"({summary['runtime_s']}s)")
+    return 0
+
+
+def main(argv=None):
+    a = build_parser().parse_args(argv)
+    if a.cmd == "run":
+        return run(a)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
