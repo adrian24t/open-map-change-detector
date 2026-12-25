@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 01:59",
+ "generated": "2026-12-25 04:40",
  "name": "cluj_floresti_baciu",
  "params": {
   "road_buffer": 20.0,
@@ -8,6 +8,7 @@
   "kv_radius": 150.0,
   "water_dilate": 2,
   "persist": true,
+  "merge_radius": 20.0,
   "linear_elong": 2.4,
   "linear_max_width": 45.0,
   "edge_gap_m": 30.0,
@@ -27,7 +28,7 @@
   "persistence": "2026-10-04"
  },
  "osm_highway_ways": 2002,
- "kartaview_photos_total": 2972,
+ "kartaview_photos_total": 2970,
  "normalisation_median_mad": {
   "ndvi": [
    0.0075,
@@ -58,7 +59,19 @@
    "post_baseline": 0,
    "stale_kv_only": 1,
    "none": 4
+  },
+  "review_lanes": {
+   "road_candidate": 2,
+   "unmapped_area_change": 3,
+   "mapped_construction_churn": 0,
+   "mapped_building_churn": 0
   }
+ },
+ "merge": {
+  "radius_m": 20.0,
+  "components_before": 5,
+  "candidates_after": 5,
+  "merged_candidates": 0
  },
  "ablation": {
   "a_raw": {
@@ -94,6 +107,7 @@
   {
    "pixels": 15,
    "area_m2": 1500.0,
+   "merged_component_count": 1,
    "centroid_lon": 23.512325,
    "centroid_lat": 46.762402,
    "bbox_px": [
@@ -132,8 +146,12 @@
    "kv_coverage": "complete",
    "rank": 1,
    "id": "CLUJFLORESTIBACIU-01",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "road_candidate",
    "review_priority": "P2",
-   "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+   "review_action": "Road candidate. Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
    "street_level_freshness": "no_kartaview_within_radius",
    "change_window": {
     "after": "2024-08-15",
@@ -145,6 +163,7 @@
   {
    "pixels": 32,
    "area_m2": 3200.0,
+   "merged_component_count": 1,
    "centroid_lon": 23.53136,
    "centroid_lat": 46.731354,
    "bbox_px": [
@@ -226,15 +245,15 @@
      "temporal": "stale_pre_baseline"
     },
     {
-     "id": "36438353",
+     "id": "36438352",
      "date": "2017-05-19",
-     "dist_m": 111.2,
+     "dist_m": 113.3,
      "projection": "PLANE",
-     "lat": "46.732443",
-     "lng": "23.532615",
-     "thumb": "https://storage3.openstreetcam.org/files/photo/2017/5/21/lth/331535_7967e_59212a15df0c8.jpg",
+     "lat": "46.732464",
+     "lng": "23.532616",
+     "thumb": "https://storage3.openstreetcam.org/files/photo/2017/5/21/lth/331535_47b84_59212a14cf03b.jpg",
      "sequence_id": "331535",
-     "sequence_index": "1157",
+     "sequence_index": "1156",
      "temporal": "stale_pre_baseline"
     }
    ],
@@ -244,8 +263,12 @@
    "kv_coverage": "complete",
    "rank": 2,
    "id": "CLUJFLORESTIBACIU-02",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "road_candidate",
    "review_priority": "P2",
-   "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+   "review_action": "Road candidate. Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
    "street_level_freshness": "stale_pre_baseline_only",
    "change_window": {
     "after": "2024-08-15",
@@ -257,6 +280,7 @@
   {
    "pixels": 24,
    "area_m2": 2400.0,
+   "merged_component_count": 1,
    "centroid_lon": 23.539024,
    "centroid_lat": 46.739219,
    "bbox_px": [
@@ -295,6 +319,10 @@
    "kv_coverage": "complete",
    "rank": 3,
    "id": "CLUJFLORESTIBACIU-03",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
    "street_level_freshness": "no_kartaview_within_radius",
@@ -308,6 +336,7 @@
   {
    "pixels": 19,
    "area_m2": 1900.0,
+   "merged_component_count": 1,
    "centroid_lon": 23.488148,
    "centroid_lat": 46.734621,
    "bbox_px": [
@@ -346,6 +375,10 @@
    "kv_coverage": "complete",
    "rank": 4,
    "id": "CLUJFLORESTIBACIU-04",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
    "street_level_freshness": "no_kartaview_within_radius",
@@ -359,6 +392,7 @@
   {
    "pixels": 73,
    "area_m2": 7300.0,
+   "merged_component_count": 1,
    "centroid_lon": 23.533872,
    "centroid_lat": 46.769054,
    "bbox_px": [
@@ -397,6 +431,10 @@
    "kv_coverage": "complete",
    "rank": 5,
    "id": "CLUJFLORESTIBACIU-05",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: edge strip of a changed parcel, unlikely to be a distinct road",
    "street_level_freshness": "no_kartaview_within_radius",
@@ -415,8 +453,7 @@
   46.77
  ],
  "scene_selection": {
-  "mode": "auto",
-  "tile": "MGRS-34TFS",
+  "mode": "pinned",
   "baseline": {
    "id": "S2B_34TFS_20240815_0_L2A",
    "date": "2024-08-15",
@@ -428,7 +465,7 @@
     23.755571336057688,
     46.93821713490392
    ],
-   "local_bad_frac": 0.0,
+   "local_bad_frac": null,
    "epsg": 32634
   },
   "target": {
@@ -442,7 +479,7 @@
     23.755571,
     46.938265
    ],
-   "local_bad_frac": 0.0,
+   "local_bad_frac": null,
    "epsg": 32634
   },
   "persistence": {
@@ -456,296 +493,8 @@
     23.755571,
     46.946159
    ],
-   "local_bad_frac": 0.0,
+   "local_bad_frac": null,
    "epsg": 32634
-  },
-  "candidates_considered": {
-   "baseline": [
-    {
-     "id": "S2B_34TFS_20241106_0_L2A",
-     "date": "2024-11-06",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.002621,
-     "bbox": [
-      22.29049717916755,
-      45.933505800162294,
-      23.755571336057688,
-      46.94615910623302
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2B_34TFS_20240131_0_L2A",
-     "date": "2024-01-31",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.006198,
-     "bbox": [
-      22.29049717916755,
-      45.933505800162294,
-      23.755571336057688,
-      46.94615910623302
-     ],
-     "local_bad_frac": 0.014761271740334552,
-     "epsg": 32634
-    },
-    {
-     "id": "S2A_34TFS_20240215_0_L2A",
-     "date": "2024-02-15",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.00705,
-     "bbox": [
-      22.29049717916755,
-      45.933505800162294,
-      23.755571336057688,
-      46.94615910623302
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2B_34TFS_20240217_0_L2A",
-     "date": "2024-02-17",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.013656,
-     "bbox": [
-      22.53603024142563,
-      45.933505800162294,
-      23.755571336057688,
-      46.93819333070414
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2A_34TFS_20240731_0_L2A",
-     "date": "2024-07-31",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.014286,
-     "bbox": [
-      22.539513598092448,
-      45.933505800162294,
-      23.755571336057688,
-      46.9381392404244
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2B_34TFS_20240815_0_L2A",
-     "date": "2024-08-15",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.044421,
-     "bbox": [
-      22.82037541082244,
-      46.62106073270917,
-      23.755571336057688,
-      46.93821713490392
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    }
-   ],
-   "target": [
-    {
-     "id": "S2C_34TFS_20260909_0_L2A",
-     "date": "2026-09-09",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.000222,
-     "bbox": [
-      22.532289,
-      45.933506,
-      23.755571,
-      46.938265
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2C_34TFS_20261108_0_L2A",
-     "date": "2026-11-08",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.000638,
-     "bbox": [
-      22.556153,
-      45.933506,
-      23.755571,
-      46.937859
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2B_34TFS_20260311_0_L2A",
-     "date": "2026-03-11",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.020474,
-     "bbox": [
-      22.290497,
-      45.933506,
-      23.755571,
-      46.946159
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2C_34TFS_20260505_0_L2A",
-     "date": "2026-05-05",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.206735,
-     "bbox": [
-      22.290497,
-      45.933506,
-      23.755571,
-      46.946159
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2C_34TFS_20260313_0_L2A",
-     "date": "2026-03-13",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.351432,
-     "bbox": [
-      22.529452,
-      45.933506,
-      23.755571,
-      46.938306
-     ],
-     "local_bad_frac": 0.00016616816218012627,
-     "epsg": 32634
-    },
-    {
-     "id": "S2B_34TFS_20260907_0_L2A",
-     "date": "2026-09-07",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.405138,
-     "bbox": [
-      22.290497,
-      45.933506,
-      23.755571,
-      46.946159
-     ],
-     "local_bad_frac": 0.00022155754957350172,
-     "epsg": 32634
-    }
-   ],
-   "persistence": [
-    {
-     "id": "S2C_34TFS_20261108_0_L2A",
-     "date": "2026-11-08",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.000638,
-     "bbox": [
-      22.556153,
-      45.933506,
-      23.755571,
-      46.937859
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2A_34TFS_20261004_1_L2A",
-     "date": "2026-10-04",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 0.618651,
-     "bbox": [
-      22.290497,
-      45.933506,
-      23.755571,
-      46.946159
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2B_34TFS_20260917_0_L2A",
-     "date": "2026-09-17",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 1.633983,
-     "bbox": [
-      22.290497,
-      45.933506,
-      23.755571,
-      46.946159
-     ],
-     "local_bad_frac": 0.00015693659761456373,
-     "epsg": 32634
-    },
-    {
-     "id": "S2B_34TFS_20261004_0_L2A",
-     "date": "2026-10-04",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 1.676336,
-     "bbox": [
-      22.537449,
-      45.933506,
-      23.755571,
-      46.93818
-     ],
-     "local_bad_frac": 0.00022155754957350172,
-     "epsg": 32634
-    },
-    {
-     "id": "S2C_34TFS_20261019_0_L2A",
-     "date": "2026-10-19",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 6.018009,
-     "bbox": [
-      22.53203,
-      45.933506,
-      23.755571,
-      46.938265
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2C_34TFS_20260929_0_L2A",
-     "date": "2026-09-29",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 6.976178,
-     "bbox": [
-      22.530483,
-      45.933506,
-      23.755571,
-      46.938297
-     ],
-     "local_bad_frac": 0.00018463129131125142,
-     "epsg": 32634
-    },
-    {
-     "id": "S2B_34TFS_20261014_0_L2A",
-     "date": "2026-10-14",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 7.92232,
-     "bbox": [
-      22.540674,
-      45.933506,
-      23.755571,
-      46.938111
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    },
-    {
-     "id": "S2A_34TFS_20261014_1_L2A",
-     "date": "2026-10-14",
-     "tile": "MGRS-34TFS",
-     "cloud_cover": 11.252683,
-     "bbox": [
-      22.290497,
-      45.933506,
-      23.755571,
-      46.946159
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32634
-    }
-   ]
   }
  },
  "osm_source": "https://overpass-api.de/api/interpreter",
@@ -762,5 +511,28 @@
   "elapsed_s": 23.4,
   "fetched": "2026-12-25 01:59"
  },
- "runtime_s": 39.2
+ "composite": null,
+ "coverage": {
+  "aoi_area_km2": 20.378,
+  "osm_road_length_km": 270.25,
+  "osm_drivable_length_km": 158.04,
+  "drivable_road_density_km_per_km2": 7.76,
+  "valid_pixel_pct": 95.1,
+  "drivable_road_post_baseline_kv_pct": 0.0,
+  "kv_match_m": 30.0,
+  "kv_complete": true
+ },
+ "osm_context": {
+  "status": "ok",
+  "building_polygons": 4479,
+  "construction_polygons": 9,
+  "skipped_features": 1,
+  "aoi_building_cover_pct": 5.77,
+  "aoi_construction_cover_pct": 0.73,
+  "building_overlap_threshold_pct": 30.0,
+  "construction_zone_threshold_pct": 50.0,
+  "source": "https://overpass-api.de/api/interpreter",
+  "fetched": "2026-12-25"
+ },
+ "runtime_s": 11.4
 }

@@ -23,3 +23,4 @@ jobs:
       - run: pip install -e ".[test]"
       - run: pytest -q
       - run: open-map-change report examples/pik2/pik2_candidates.geojson -o /tmp/triage.html
+      - run: open-map-change summary examples/pik2_pinned examples/bekasi examples/cluj_floresti_baciu examples/hcmc_thuduc

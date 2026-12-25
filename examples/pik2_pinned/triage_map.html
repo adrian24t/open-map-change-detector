@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIK 2 triage</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+html,body{height:100%;margin:0;font:14px/1.4 system-ui,sans-serif}
+#app{display:flex;height:100%}
+aside{width:320px;overflow:auto;border-right:1px solid #ddd;padding:12px;box-sizing:border-box}
+#map{flex:1}
+h1{font-size:16px;margin:0 0 4px}
+fieldset{border:0;padding:0;margin:8px 0}
+legend{font-weight:600}
+label{display:inline-block;margin-right:8px}
+.item{display:block;width:100%;text-align:left;border:1px solid #ddd;border-left-width:6px;background:#fff;
+      border-radius:4px;padding:6px 8px;margin:4px 0;cursor:pointer;font:inherit}
+.note{color:#666;font-size:12px}
+.pop a{display:inline-block;margin-right:10px}
+@media (max-width:700px){#app{flex-direction:column-reverse}aside{width:100%;height:45%;border-right:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+  <h1>PIK 2 triage</h1>
+  <div class="note">Unverified satellite signals. Check before editing any map.</div>
+  <div id="filters"></div>
+  <div id="count" class="note"></div>
+  <div id="list"></div>
+</aside>
+<div id="map"></div>
+</div>
+<script id="data" type="application/json">[{"id":"PIK2PINNED-01","aoi":"pik2_pinned","tier":1,"shape_class":"parcel","area_m2":7800.0,"elongation":1.3,"strength":8.38,"score":48.76,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","review_lane":"unmapped_area_change","osm_building_overlap_pct":0.0,"in_osm_construction_zone":false,"rank":1,"priority":"P1","change_after":"2024-07-27","change_by":"2026-06-19","lat":-6.087164,"lon":106.718665,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/-6.087164/106.718665","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.717479\u0026right=106.719648\u0026top=-6.086150\u0026bottom=-6.088134","kartaview":"https://kartaview.org/details/11172521/0/track-info","geometry":{"type":"Polygon","coordinates":[[[106.718561,-6.08669],[106.718561,-6.08678],[106.718471,-6.086781],[106.718472,-6.086962],[106.718291,-6.086962],[106.718292,-6.087143],[106.718111,-6.087144],[106.718111,-6.087234],[106.718021,-6.087234],[106.718021,-6.087325],[106.718112,-6.087324],[106.718112,-6.087505],[106.718202,-6.087505],[106.718203,-6.087595],[106.718383,-6.087595],[106.718382,-6.087233],[106.718563,-6.087233],[106.718563,-6.087413],[106.718654,-6.087413],[106.718654,-6.087594],[106.718925,-6.087593],[106.718925,-6.087503],[106.719106,-6.087502],[106.719104,-6.086869],[106.719013,-6.086869],[106.719013,-6.086779],[106.718923,-6.086779],[106.718923,-6.086689],[106.718561,-6.08669]]]}},{"id":"PIK2PINNED-02","aoi":"pik2_pinned","tier":1,"shape_class":"parcel","area_m2":1500.0,"elongation":1.15,"strength":6.64,"score":31.53,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","review_lane":"unmapped_area_change","osm_building_overlap_pct":0.0,"in_osm_construction_zone":false,"rank":2,"priority":"P1","change_after":"2024-07-27","change_by":"2026-06-19","lat":-6.086882,"lon":106.717938,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/-6.086882/106.717938","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.717206\u0026right=106.718653\u0026top=-6.086152\u0026bottom=-6.087593","kartaview":"https://kartaview.org/details/11172521/0/track-info","geometry":{"type":"Polygon","coordinates":[[[106.717839,-6.086692],[106.717839,-6.086783],[106.717748,-6.086783],[106.717749,-6.087054],[106.718111,-6.087053],[106.71811,-6.086691],[106.717839,-6.086692]]]}},{"id":"PIK2PINNED-03","aoi":"pik2_pinned","tier":2,"shape_class":"linear_corridor","area_m2":12100.0,"elongation":6.93,"strength":11.11,"score":136.08,"kv_status":"none","kv_coverage":"complete","review_action":"Road candidate. Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery","review_lane":"road_candidate","osm_building_overlap_pct":0.0,"in_osm_construction_zone":false,"rank":3,"priority":"P2","change_after":"2024-07-27","change_by":"2026-06-19","lat":-6.08363,"lon":106.711275,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/-6.083630/106.711275","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.709430\u0026right=106.713039\u0026top=-6.082373\u0026bottom=-6.085177","kartaview":"https://kartaview.org/map/@-6.083630,106.711275,17z","geometry":{"type":"Polygon","coordinates":[[[106.711955,-6.082913],[106.711955,-6.083004],[106.711774,-6.083004],[106.711775,-6.083095],[106.711684,-6.083095],[106.711685,-6.083185],[106.711504,-6.083186],[106.711504,-6.083276],[106.711324,-6.083277],[106.711324,-6.083367],[106.711234,-6.083368],[106.711234,-6.083458],[106.711053,-6.083459],[106.711054,-6.083549],[106.710963,-6.083549],[106.710964,-6.08364],[106.710783,-6.08364],[106.710783,-6.083731],[106.710693,-6.083731],[106.710693,-6.083822],[106.710512,-6.083822],[106.710513,-6.083913],[106.710422,-6.083913],[106.710423,-6.084003],[106.710332,-6.084004],[106.710333,-6.084184],[106.710243,-6.084185],[106.710243,-6.084365],[106.709972,-6.084366],[106.709973,-6.084638],[106.710063,-6.084637],[106.710063,-6.084547],[106.710153,-6.084547],[106.710153,-6.084456],[106.710334,-6.084456],[106.710333,-6.084365],[106.710514,-6.084365],[106.710514,-6.084274],[106.710604,-6.084274],[106.710604,-6.084183],[106.710785,-6.084183],[106.710784,-6.084092],[106.710965,-6.084092],[106.710965,-6.084001],[106.711055,-6.084001],[106.711055,-6.083911],[106.711235,-6.08391],[106.711235,-6.08382],[106.711416,-6.083819],[106.711415,-6.083729],[106.711506,-6.083729],[106.711505,-6.083638],[106.711686,-6.083638],[106.711686,-6.083547],[106.711867,-6.083547],[106.711866,-6.083456],[106.711957,-6.083456],[106.711956,-6.083365],[106.712137,-6.083365],[106.712137,-6.083274],[106.712317,-6.083274],[106.712317,-6.083183],[106.712407,-6.083183],[106.712407,-6.083093],[106.712497,-6.083092],[106.712497,-6.083002],[106.712407,-6.083002],[106.712407,-6.082912],[106.711955,-6.082913]]]}},{"id":"PIK2PINNED-05","aoi":"pik2_pinned","tier":3,"shape_class":"parcel","area_m2":1500.0,"elongation":1.73,"strength":13.0,"score":41.29,"kv_status":"stale_kv_only","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture","review_lane":"unmapped_area_change","osm_building_overlap_pct":0.0,"in_osm_construction_zone":false,"rank":4,"priority":"P3","change_after":"2024-07-27","change_by":"2026-06-19","lat":-6.105894,"lon":106.72201,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/-6.105894/106.722010","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.721242\u0026right=106.722778\u0026top=-6.105219\u0026bottom=-6.106569","kartaview":"https://kartaview.org/details/2104250/1116/track-info","geometry":{"type":"Polygon","coordinates":[[[106.721784,-6.105759],[106.721785,-6.10603],[106.722236,-6.106029],[106.722235,-6.105758],[106.721784,-6.105759]]]}},{"id":"PIK2PINNED-06","aoi":"pik2_pinned","tier":3,"shape_class":"parcel","area_m2":2400.0,"elongation":2.26,"strength":8.35,"score":28.22,"kv_status":"none","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass","review_lane":"unmapped_area_change","osm_building_overlap_pct":0.0,"in_osm_construction_zone":false,"rank":5,"priority":"P3","change_after":"2024-07-27","change_by":"2026-06-19","lat":-6.092195,"lon":106.720882,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/-6.092195/106.720882","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.720024\u0026right=106.721740\u0026top=-6.091387\u0026bottom=-6.093009","kartaview":"https://kartaview.org/map/@-6.092195,106.720882,17z","geometry":{"type":"Polygon","coordinates":[[[106.720927,-6.091927],[106.720927,-6.092017],[106.720836,-6.092018],[106.720837,-6.092108],[106.720656,-6.092109],[106.720656,-6.092199],[106.720566,-6.092199],[106.720567,-6.09238],[106.720657,-6.09238],[106.720657,-6.09247],[106.720928,-6.09247],[106.720927,-6.092198],[106.721198,-6.092197],[106.721198,-6.091926],[106.720927,-6.091927]]]}},{"id":"PIK2PINNED-04","aoi":"pik2_pinned","tier":3,"shape_class":"parcel","area_m2":12900.0,"elongation":1.73,"strength":10.67,"score":43.86,"kv_status":"none","kv_coverage":"complete","review_action":"Batch review: change inside a mapped OSM construction zone. Check whether the site is finished and now needs buildings, roads or a new landuse","review_lane":"mapped_construction_churn","osm_building_overlap_pct":0.0,"in_osm_construction_zone":true,"rank":6,"priority":"P3","change_after":"2024-07-27","change_by":"2026-06-19","lat":-6.082459,"lon":106.735018,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/-6.082459/106.735018","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.733723\u0026right=106.736344\u0026top=-6.081306\u0026bottom=-6.083468","kartaview":"https://kartaview.org/map/@-6.082459,106.735018,17z","geometry":{"type":"Polygon","coordinates":[[[106.734806,-6.081846],[106.734806,-6.082027],[106.734716,-6.082027],[106.734716,-6.082117],[106.734626,-6.082118],[106.734626,-6.082208],[106.734265,-6.082209],[106.734265,-6.0823],[106.734355,-6.082299],[106.734356,-6.08239],[106.734265,-6.08239],[106.734267,-6.082752],[106.734357,-6.082751],[106.734357,-6.082842],[106.734809,-6.08284],[106.734809,-6.08275],[106.73526,-6.082748],[106.73526,-6.082839],[106.735441,-6.082838],[106.735441,-6.082929],[106.735712,-6.082928],[106.735712,-6.082837],[106.735802,-6.082837],[106.735802,-6.082566],[106.735711,-6.082566],[106.73571,-6.082295],[106.73553,-6.082295],[106.735529,-6.082205],[106.735439,-6.082205],[106.735439,-6.082115],[106.735168,-6.082116],[106.735168,-6.082025],[106.735077,-6.082026],[106.735077,-6.081845],[106.734806,-6.081846]]]}}]</script>
+<script>
+(function () {
+  "use strict";
+  var items = JSON.parse(document.getElementById("data").textContent);
+  var COLORS = {P1: "#d7191c", P2: "#fd8d00", P3: "#2c7bb6"};
+  var satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics"});
+  var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"});
+  var map = L.map("map", {layers: [satellite]}).setView([0, 0], 2);
+  L.control.layers({"Satellite": satellite, "OpenStreetMap": osm}).addTo(map);
+
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text !== undefined) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function link(label, href) {
+    var a = el("a", label);
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    return a;
+  }
+  function popup(c) {
+    var box = el("div", undefined, "pop");
+    box.appendChild(el("strong", c.priority + " · " + c.id));
+    [c.shape_class + ", " + Math.round(c.area_m2) + " m²",
+     "Change window: " + (c.change_after || "?") + " to " + (c.change_by || "?"),
+     "Street level: " + c.kv_status + (c.kv_coverage === "partial" ? " (coverage incomplete)" : ""),
+     c.review_action || ""].forEach(function (t) { box.appendChild(el("div", t)); });
+    var links = el("div");
+    links.appendChild(link("iD editor", c.osm_id_editor));
+    links.appendChild(link("JOSM", c.josm_remote));
+    links.appendChild(link("KartaView", c.kartaview));
+    box.appendChild(links);
+    return box;
+  }
+
+  items.forEach(function (c) {
+    var style = {color: COLORS[c.priority] || "#666", weight: 3, fillOpacity: 0.25};
+    c.layer = L.featureGroup([
+      L.geoJSON(c.geometry, {style: style}),
+      L.circleMarker([c.lat, c.lon], Object.assign({radius: 6}, style))
+    ]).bindPopup(popup(c));
+  });
+
+  var FIELDS = [["priority", "Priority"], ["shape_class", "Type"], ["kv_status", "Street-level freshness"], ["aoi", "Area"]];
+  if (items.some(function (c) { return c.review_lane; })) FIELDS.push(["review_lane", "Review lane"]);
+  var active = {};
+  FIELDS.forEach(function (f) {
+    var values = items.map(function (c) { return String(c[f[0]]); })
+      .filter(function (v, i, all) { return all.indexOf(v) === i; }).sort();
+    active[f[0]] = new Set(values);
+    var set = el("fieldset");
+    set.appendChild(el("legend", f[1]));
+    values.forEach(function (v) {
+      var lab = el("label"), box = el("input");
+      box.type = "checkbox"; box.checked = true; box.dataset.field = f[0]; box.value = v;
+      box.addEventListener("change", function () {
+        if (box.checked) active[f[0]].add(v); else active[f[0]].delete(v);
+        render(false);
+      });
+      lab.appendChild(box); lab.appendChild(document.createTextNode(" " + v));
+      set.appendChild(lab);
+    });
+    document.getElementById("filters").appendChild(set);
+  });
+
+  function render(fit) {
+    var list = document.getElementById("list"), bounds = L.latLngBounds([]), shown = 0;
+    list.textContent = "";
+    items.forEach(function (c) {
+      var on = FIELDS.every(function (f) { return active[f[0]].has(String(c[f[0]])); });
+      if (!on) { map.removeLayer(c.layer); return; }
+      shown += 1;
+      c.layer.addTo(map);
+      bounds.extend(c.layer.getBounds());
+      var b = el("button", c.rank + ". " + c.priority + " " + c.id + " · " + c.shape_class + " · " +
+                 Math.round(c.area_m2) + " m²", "item");
+      b.style.borderLeftColor = COLORS[c.priority] || "#666";
+      b.addEventListener("click", function () {
+        map.setView([c.lat, c.lon], 17);
+        c.layer.openPopup([c.lat, c.lon]);
+      });
+      list.appendChild(b);
+    });
+    document.getElementById("count").textContent = shown + " of " + items.length + " candidates";
+    if (fit && bounds.isValid()) map.fitBounds(bounds.pad(0.1));
+  }
+  render(true);
+})();
+</script>
+</body>
+</html>

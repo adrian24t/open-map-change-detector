@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 
 TIMEOUT = float(os.environ.get("OMC_HTTP_TIMEOUT", "18"))  # seconds, kept within 15-20 s
-USER_AGENT = "open-map-change-detector/0.2 (open-data map change research)"
+USER_AGENT = "open-map-change-detector/0.4 (open-data map change research)"
 
 
 class HttpError(RuntimeError):

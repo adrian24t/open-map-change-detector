@@ -5,7 +5,7 @@ Find road and land-surface changes that are **missing from OpenStreetMap**, for 
 | Source | Role | Licence |
 | --- | --- | --- |
 | Copernicus Sentinel-2 L2A, via Element84 Earth Search STAC + sentinel-cogs | multi-temporal overhead change | Copernicus Sentinel data, free and open |
-| OpenStreetMap via Overpass (mirror fallback + cache) | baseline road network to diff against | ODbL |
+| OpenStreetMap via Overpass (mirror fallback + cache) | road network to diff against; optional building and construction-site context | ODbL |
 | KartaView 2.0 API | street-level freshness check | CC BY-SA 4.0 |
 
 No API keys, no proprietary data. Every HTTP call has a hard timeout of 20 s or less, and Overpass falls back across mirrors.
@@ -87,6 +87,49 @@ It fills gaps. It does not guarantee better detections: see the measured results
 ## Fragmented blobs: --merge-radius-m
 
 Candidate blobs (each already at least --min-area) whose nearest pixel centres are within the radius are merged; 20 m bridges a one-pixel gap on the 10 m grid, 0 disables. A clearly road-like strip (elongation >= 4) is only merged with another such strip, so a new road is not absorbed by the parcel beside it. Every candidate polygon carries merged_component_count. Merging is chain-like, so large radii can join separate features.
+
+## OSM building and construction context (v0.4.0)
+
+~~~bash
+open-map-change run --name bekasi --bbox 106.988,-6.234,107.014,-6.21 --fetch-buildings --out-dir outputs/bekasi
+~~~
+
+`--fetch-buildings` (alias `--osm-context`) also queries OSM `building=*` and `landuse=construction` (ways and multipolygon relations). Each candidate gets `osm_building_overlap_pct`, `osm_construction_overlap_pct`, `in_osm_construction_zone` (at least 50% inside) and a `review_lane` that rewrites `review_action`:
+
+| review_lane | Rule, first match wins | What to do |
+| --- | --- | --- |
+| `mapped_building_churn` | at least 30% on mapped buildings (`--building-overlap-pct`) | check the existing footprints, not a new road |
+| `road_candidate` | linear corridor, in or out of a construction zone | trace the road if imagery confirms it |
+| `mapped_construction_churn` | not linear, at least 50% in a construction zone | batch review: is the site finished? |
+| `unmapped_area_change` | everything else | same action as before |
+
+A road-shaped change inside a construction zone stays a road candidate: the site is mapped, the road is not. Context never removes a candidate or changes its tier or priority; within a priority, CSV and MapRoulette exports list road candidates first. OSM is read as of today, not as of the baseline. If Overpass cannot serve the query, the run finishes without lanes and records `osm_context.status: unavailable`.
+
+Measured on 37 candidates across the four corridors (PIK 2 pinned, Bekasi, Cluj, HCMC):
+
+- **0 candidates became building churn.** The highest building overlap of any candidate was 0.9%, so no threshold above that changes anything. The road buffer and the vegetation-loss rule already keep most built-up pixels out of the queue.
+- **4 candidates moved to construction churn** (inside a mapped `landuse=construction` polygon, not road-shaped).
+- **5 road candidates**, 28 other unmapped area changes.
+- Candidates, tiers, areas and positions are identical to the runs without context. Context only adds labels.
+- None of the lanes has been checked by a person, so this shows what the split does, not that it is right.
+
+## Comparing corridors: summary
+
+~~~bash
+open-map-change summary examples/pik2_pinned examples/bekasi examples/cluj_floresti_baciu examples/hcmc_thuduc \
+  -o corridors.md --json corridors.json
+~~~
+
+Takes run directories, `*_summary.json` files or a batch output directory. Values a run did not record show as n/a (outputs from 0.3.0 and earlier have no road length or lanes).
+
+| Corridor | AOI km² | Drivable road km/km² | OSM highway ways | OSM building cover % | Road with fresh KartaView % | Candidates | Candidates with fresh KartaView % | P1 | P2 | P3 | Usable land px % | Composite clear % | Lanes road/area/constr/bldg | Baseline to target |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pik2_pinned | 11.829 | 11.25 | 1419 | 17.72 | 2.4 | 6 | 33.3 | 2 | 1 | 3 | 39.3 | n/a | 1/4/1/0 | 2024-07-27 to 2026-06-19 |
+| bekasi | 7.687 | 26.34 | 3019 | 19.41 | 0.1 | 10 | 20.0 | 2 | 2 | 6 | 80.2 | n/a | 2/6/2/0 | 2024-07-22 to 2026-07-09 |
+| cluj_floresti_baciu | 20.378 | 7.76 | 2002 | 5.77 | 0.0 | 5 | 0.0 | 0 | 2 | 3 | 95.1 | n/a | 2/3/0/0 | 2024-08-15 to 2026-09-09 |
+| hcmc_thuduc | 13.632 | 11.88 | 1692 | 1.22 | 5.7 | 16 | 50.0 | 8 | 0 | 8 | 76.4 | n/a | 0/15/1/0 | 2024-01-27 to 2026-01-26 |
+
+Read with care: date pairs differ per row. "Road with fresh KartaView" is the share of drivable OSM road length within 30 m of a public KartaView photo taken after that row's baseline; it says nothing about any company's private imagery. PIK 2's usable land is low mainly because water is excluded.
 
 ## Review queues, triage map and batch runs
 
@@ -213,13 +256,14 @@ pip install -e '.[test]'
 pytest -q
 ~~~
 
-The tests cover temporal KartaView filtering (including stale pre-baseline photos), SCL and water masking, OSM road-buffer masking, linearity and parcel-edge scoring, median compositing (gap filling, all-NaN pixels, coverage), fragment merging, CLI flags, an end-to-end synthetic run, the GeoJSON output schema, the concurrent KartaView fetcher, Overpass failure handling, the exporters, the triage map and the batch runner. CI runs them on Python 3.11 to 3.13.
+The tests cover temporal KartaView filtering (including stale pre-baseline photos), SCL and water masking, OSM road-buffer masking, linearity and parcel-edge scoring, median compositing (gap filling, all-NaN pixels, coverage), fragment merging, CLI flags, an end-to-end synthetic run, the GeoJSON output schema, the concurrent KartaView fetcher, Overpass failure handling, the exporters, the triage map, the batch runner, OSM building and construction context, corridor metrics and the summary command. CI runs them on Python 3.11 to 3.13.
 
 ## Limitations
 
 - Sentinel-2 is 10 m per pixel, so new subdivisions, cleared parcels and wide corridors are detectable, but 3-5 m alleys are not.
 - SCL misses thin haze, and a median only rejects it with three or more observations. A composite can also dilute a change that completed inside its window.
 - KartaView coverage is uneven. Where there is no post-baseline imagery, candidates stay at Tier 2 or 3 and the review action asks for a fresh capture.
+- OSM building coverage varies a lot (1.2% of the HCMC box, 19% of Bekasi), so zero overlap often means "nothing mapped", not "no building".
 - Candidates are review leads, not confirmed map edits.
 
 ## Data attribution

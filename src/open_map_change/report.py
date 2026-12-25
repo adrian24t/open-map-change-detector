@@ -97,6 +97,7 @@ label{display:inline-block;margin-right:8px}
   });
 
   var FIELDS = [["priority", "Priority"], ["shape_class", "Type"], ["kv_status", "Street-level freshness"], ["aoi", "Area"]];
+  if (items.some(function (c) { return c.review_lane; })) FIELDS.push(["review_lane", "Review lane"]);
   var active = {};
   FIELDS.forEach(function (f) {
     var values = items.map(function (c) { return String(c[f[0]]); })

@@ -60,6 +60,15 @@ flowchart LR
 
 A sensible pilot: have reviewers label the HCMC queue, then measure precision by tier and by single versus composite before any of it feeds a production queue.
 
+## What v4 adds
+
+This is a proposal built on public information, not a description of internal systems.
+
+- **Routing by lane.** `review_lane` can feed different queues: road candidates to road editing, construction churn to a periodic batch check, building churn to footprint maintenance.
+- **Pilot selection.** `summary` puts road density, street-level freshness, building coverage and queue size side by side. On public data, fresh KartaView covers 0.0% to 5.7% of drivable road in the four boxes. Internal imagery could look completely different; the same metric run on it would be the useful comparison.
+- **What to swap in.** The context layer takes any building and construction polygons in Overpass JSON shape, so an internal base map could replace public OSM to ask "is this already in our map?".
+- **What it did not show.** Building context moved no candidate in these corridors. Do not budget review-time savings from it without a labelled sample.
+
 ## Suggested PM workflow
 
 1. Pick a growth corridor bbox and run: open-map-change run --name AOI --bbox ... --baseline-year 2024 --target-year 2026 --out-dir outputs/AOI

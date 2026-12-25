@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 02:30",
+ "generated": "2026-12-25 04:40",
  "name": "hcmc_thuduc",
  "params": {
   "road_buffer": 20.0,
@@ -59,6 +59,12 @@
    "post_baseline": 8,
    "stale_kv_only": 2,
    "none": 6
+  },
+  "review_lanes": {
+   "road_candidate": 0,
+   "unmapped_area_change": 15,
+   "mapped_construction_churn": 1,
+   "mapped_building_churn": 0
   }
  },
  "merge": {
@@ -201,6 +207,10 @@
    "kv_coverage": "complete",
    "rank": 1,
    "id": "HCMCTHUDUC-01",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P1",
    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
    "street_level_freshness": "fresh_post_baseline_capture",
@@ -314,6 +324,10 @@
    "kv_coverage": "complete",
    "rank": 2,
    "id": "HCMCTHUDUC-02",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P1",
    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
    "street_level_freshness": "fresh_post_baseline_capture",
@@ -379,6 +393,10 @@
    "kv_coverage": "complete",
    "rank": 3,
    "id": "HCMCTHUDUC-03",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P1",
    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
    "street_level_freshness": "fresh_post_baseline_capture",
@@ -456,6 +474,10 @@
    "kv_coverage": "complete",
    "rank": 4,
    "id": "HCMCTHUDUC-04",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P1",
    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
    "street_level_freshness": "fresh_post_baseline_capture",
@@ -545,6 +567,10 @@
    "kv_coverage": "complete",
    "rank": 5,
    "id": "HCMCTHUDUC-05",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P1",
    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
    "street_level_freshness": "fresh_post_baseline_capture",
@@ -646,6 +672,10 @@
    "kv_coverage": "complete",
    "rank": 6,
    "id": "HCMCTHUDUC-06",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P1",
    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
    "street_level_freshness": "fresh_post_baseline_capture",
@@ -735,6 +765,10 @@
    "kv_coverage": "complete",
    "rank": 7,
    "id": "HCMCTHUDUC-07",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P1",
    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
    "street_level_freshness": "fresh_post_baseline_capture",
@@ -836,6 +870,10 @@
    "kv_coverage": "complete",
    "rank": 8,
    "id": "HCMCTHUDUC-08",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P1",
    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
    "street_level_freshness": "fresh_post_baseline_capture",
@@ -888,6 +926,10 @@
    "kv_coverage": "complete",
    "rank": 9,
    "id": "HCMCTHUDUC-09",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
    "street_level_freshness": "no_kartaview_within_radius",
@@ -965,6 +1007,10 @@
    "kv_coverage": "complete",
    "rank": 10,
    "id": "HCMCTHUDUC-10",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
    "street_level_freshness": "stale_pre_baseline_only",
@@ -1030,6 +1076,10 @@
    "kv_coverage": "complete",
    "rank": 11,
    "id": "HCMCTHUDUC-11",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
    "street_level_freshness": "stale_pre_baseline_only",
@@ -1082,8 +1132,12 @@
    "kv_coverage": "complete",
    "rank": 12,
    "id": "HCMCTHUDUC-12",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 100.0,
+   "in_osm_construction_zone": true,
+   "review_lane": "mapped_construction_churn",
    "review_priority": "P3",
-   "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+   "review_action": "Batch review: change inside a mapped OSM construction zone. Check whether the site is finished and now needs buildings, roads or a new landuse",
    "street_level_freshness": "no_kartaview_within_radius",
    "change_window": {
     "after": "2024-01-27",
@@ -1134,6 +1188,10 @@
    "kv_coverage": "complete",
    "rank": 13,
    "id": "HCMCTHUDUC-13",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
    "street_level_freshness": "no_kartaview_within_radius",
@@ -1186,6 +1244,10 @@
    "kv_coverage": "complete",
    "rank": 14,
    "id": "HCMCTHUDUC-14",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
    "street_level_freshness": "no_kartaview_within_radius",
@@ -1238,6 +1300,10 @@
    "kv_coverage": "complete",
    "rank": 15,
    "id": "HCMCTHUDUC-15",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
    "street_level_freshness": "no_kartaview_within_radius",
@@ -1290,6 +1356,10 @@
    "kv_coverage": "complete",
    "rank": 16,
    "id": "HCMCTHUDUC-16",
+   "osm_building_overlap_pct": 0.0,
+   "osm_construction_overlap_pct": 0.0,
+   "in_osm_construction_zone": false,
+   "review_lane": "unmapped_area_change",
    "review_priority": "P3",
    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
    "street_level_freshness": "no_kartaview_within_radius",
@@ -1308,8 +1378,7 @@
   10.852
  ],
  "scene_selection": {
-  "mode": "auto",
-  "tile": "MGRS-48PXT",
+  "mode": "pinned",
   "baseline": {
    "id": "S2B_48PXT_20240127_0_L2A",
    "date": "2024-01-27",
@@ -1321,7 +1390,7 @@
     106.92518686335073,
     11.754752161831318
    ],
-   "local_bad_frac": 0.0,
+   "local_bad_frac": null,
    "epsg": 32648
   },
   "target": {
@@ -1335,7 +1404,7 @@
     106.925187,
     11.754731
    ],
-   "local_bad_frac": 0.0,
+   "local_bad_frac": null,
    "epsg": 32648
   },
   "persistence": {
@@ -1349,296 +1418,8 @@
     106.925187,
     11.754791
    ],
-   "local_bad_frac": 0.0,
+   "local_bad_frac": null,
    "epsg": 32648
-  },
-  "candidates_considered": {
-   "baseline": [
-    {
-     "id": "S2A_48PXT_20240322_0_L2A",
-     "date": "2024-03-22",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.014026,
-     "bbox": [
-      106.4997337345704,
-      10.761105425348289,
-      106.92518686335073,
-      11.754854375265634
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2B_48PXT_20240127_0_L2A",
-     "date": "2024-01-27",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.02351,
-     "bbox": [
-      106.51664905747502,
-      10.761105425348289,
-      106.92518686335073,
-      11.754752161831318
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2A_48PXT_20240211_0_L2A",
-     "date": "2024-02-11",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.05404,
-     "bbox": [
-      106.51564333931945,
-      10.761105425348289,
-      106.92518686335073,
-      11.754756626332185
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2B_48PXT_20240226_0_L2A",
-     "date": "2024-02-26",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.406872,
-     "bbox": [
-      106.51171162067409,
-      10.761105425348289,
-      106.92518686335073,
-      11.75478226268576
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2B_48PXT_20240416_0_L2A",
-     "date": "2024-04-16",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 1.068337,
-     "bbox": [
-      106.5011966884023,
-      10.761105425348289,
-      106.92518686335073,
-      11.75484552672639
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2B_48PXT_20240317_0_L2A",
-     "date": "2024-03-17",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 1.251455,
-     "bbox": [
-      106.5130831320709,
-      10.761105425348289,
-      106.92518686335073,
-      11.754773909954197
-     ],
-     "local_bad_frac": 0.3761053553188385,
-     "epsg": 32648
-    }
-   ],
-   "target": [
-    {
-     "id": "S2B_48PXT_20260126_0_L2A",
-     "date": "2026-01-26",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.024736,
-     "bbox": [
-      106.520124,
-      10.761105,
-      106.925187,
-      11.754731
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2B_48PXT_20261122_0_L2A",
-     "date": "2026-11-22",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.034978,
-     "bbox": [
-      106.512717,
-      10.761105,
-      106.925187,
-      11.754776
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2C_48PXT_20260401_0_L2A",
-     "date": "2026-04-01",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.113402,
-     "bbox": [
-      106.506134,
-      10.761105,
-      106.925187,
-      11.754816
-     ],
-     "local_bad_frac": 0.04552750620166351,
-     "epsg": 32648
-    },
-    {
-     "id": "S2B_48PXT_20260317_0_L2A",
-     "date": "2026-03-17",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.788511,
-     "bbox": [
-      106.510157,
-      10.761105,
-      106.925187,
-      11.754791
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2C_48PXT_20261217_0_L2A",
-     "date": "2026-12-17",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 2.79435,
-     "bbox": [
-      106.516649,
-      10.761105,
-      106.925187,
-      11.754752
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2A_48PXT_20261109_0_L2A",
-     "date": "2026-11-09",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 6.641707,
-     "bbox": [
-      106.507963,
-      10.761105,
-      106.925187,
-      11.754805
-     ],
-     "local_bad_frac": 0.15210856559171165,
-     "epsg": 32648
-    }
-   ],
-   "persistence": [
-    {
-     "id": "S2B_48PXT_20261122_0_L2A",
-     "date": "2026-11-22",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.034978,
-     "bbox": [
-      106.512717,
-      10.761105,
-      106.925187,
-      11.754776
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2C_48PXT_20260401_0_L2A",
-     "date": "2026-04-01",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.113402,
-     "bbox": [
-      106.506134,
-      10.761105,
-      106.925187,
-      11.754816
-     ],
-     "local_bad_frac": 0.04552750620166351,
-     "epsg": 32648
-    },
-    {
-     "id": "S2B_48PXT_20260317_0_L2A",
-     "date": "2026-03-17",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 0.788511,
-     "bbox": [
-      106.510157,
-      10.761105,
-      106.925187,
-      11.754791
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2C_48PXT_20261217_0_L2A",
-     "date": "2026-12-17",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 2.79435,
-     "bbox": [
-      106.516649,
-      10.761105,
-      106.925187,
-      11.754752
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2A_48PXT_20261109_0_L2A",
-     "date": "2026-11-09",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 6.641707,
-     "bbox": [
-      106.507963,
-      10.761105,
-      106.925187,
-      11.754805
-     ],
-     "local_bad_frac": 0.15210856559171165,
-     "epsg": 32648
-    },
-    {
-     "id": "S2C_48PXT_20260322_0_L2A",
-     "date": "2026-03-22",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 9.894595,
-     "bbox": [
-      106.499642,
-      10.761105,
-      106.925187,
-      11.754855
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    },
-    {
-     "id": "S2A_48PXT_20260403_0_L2A",
-     "date": "2026-04-03",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 10.831634,
-     "bbox": [
-      106.499185,
-      10.761105,
-      106.925187,
-      11.754858
-     ],
-     "local_bad_frac": 0.16462862979716913,
-     "epsg": 32648
-    },
-    {
-     "id": "S2C_48PXT_20260312_0_L2A",
-     "date": "2026-03-12",
-     "tile": "MGRS-48PXT",
-     "cloud_cover": 14.1781,
-     "bbox": [
-      106.50138,
-      10.761105,
-      106.925187,
-      11.754846
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32648
-    }
-   ]
   }
  },
  "osm_source": "https://overpass-api.de/api/interpreter",
@@ -1656,5 +1437,27 @@
   "fetched": "2026-12-25 02:30"
  },
  "composite": null,
- "runtime_s": 89.5
+ "coverage": {
+  "aoi_area_km2": 13.632,
+  "osm_road_length_km": 212.05,
+  "osm_drivable_length_km": 161.88,
+  "drivable_road_density_km_per_km2": 11.88,
+  "valid_pixel_pct": 76.4,
+  "drivable_road_post_baseline_kv_pct": 5.7,
+  "kv_match_m": 30.0,
+  "kv_complete": true
+ },
+ "osm_context": {
+  "status": "ok",
+  "building_polygons": 165,
+  "construction_polygons": 5,
+  "skipped_features": 2,
+  "aoi_building_cover_pct": 1.22,
+  "aoi_construction_cover_pct": 0.63,
+  "building_overlap_threshold_pct": 30.0,
+  "construction_zone_threshold_pct": 50.0,
+  "source": "https://overpass-api.de/api/interpreter",
+  "fetched": "2026-12-25"
+ },
+ "runtime_s": 14.5
 }

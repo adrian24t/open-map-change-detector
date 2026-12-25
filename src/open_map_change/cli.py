@@ -7,8 +7,9 @@ import os
 import sys
 import time
 
-from . import __version__, batch, composite, exporters, kartaview, osm, report, stac
-from .detector import DEFAULTS, add_review_fields, detect, write_outputs
+from . import __version__, batch, composite, coverage, exporters, kartaview, osm, report, stac, summary as summary_mod
+from .detector import (BUILDING_OVERLAP_PCT, DEFAULTS, add_osm_context, add_review_fields, detect,
+                       write_outputs)
 
 
 def _positive_int(text):
@@ -43,6 +44,10 @@ def build_parser():
                    help="merge candidate blobs within this gap in m (0 disables)")
     r.add_argument("--z-thr", type=float, default=DEFAULTS["z_thr"])
     r.add_argument("--kv-radius", type=float, default=DEFAULTS["kv_radius"], help="KartaView match radius in m")
+    r.add_argument("--fetch-buildings", "--osm-context", dest="fetch_buildings", action="store_true",
+                   help="also query OSM building=* and landuse=construction and assign a review lane per candidate")
+    r.add_argument("--building-overlap-pct", type=float, default=BUILDING_OVERLAP_PCT,
+                   help="share of a candidate on mapped buildings that makes it building churn")
     r.add_argument("--no-persist", action="store_true", help="disable the second-pass persistence check")
     r.add_argument("--no-kartaview", action="store_true", help="skip KartaView fusion")
     r.add_argument("--kv-workers", type=int, default=4, help="concurrent KartaView requests (max 4)")
@@ -59,6 +64,10 @@ def build_parser():
     h.add_argument("inputs", nargs="+", help="candidate GeoJSON file(s)")
     h.add_argument("-o", "--output", default="triage_map.html")
     h.add_argument("--title", default="Map change triage")
+    m = sub.add_parser("summary", help="compare several corridor run directories")
+    m.add_argument("run_dirs", nargs="+", help="run output directories or *_summary.json files")
+    m.add_argument("-o", "--output", default=None, help="Markdown file (default stdout)")
+    m.add_argument("--json", dest="json_output", default=None, help="also write the rows as JSON")
     b = sub.add_parser("batch", help="run several corridors from a JSON or YAML config")
     b.add_argument("--config", required=True)
     b.add_argument("--out-dir", default="outputs/batch")
@@ -86,6 +95,10 @@ def run_export(a) -> int:
     else:
         sys.stdout.write(text)
     return 0
+
+
+def run_summary(a) -> int:
+    return summary_mod.run_summary(a.run_dirs, a.output, a.json_output)
 
 
 def _months(text):
@@ -151,15 +164,31 @@ def run(a) -> int:
                   persist=not a.no_persist, merge_radius=a.merge_radius_m)
     R, cands = detect(scenes, roads.get("elements", []), photos, dates["baseline"], params, name=name,
                       kv_probe=probe, kv_failed_tiles=kv_info.get("failed_tiles"))
+    context_info = None
+    if a.fetch_buildings:
+        try:
+            ctx = osm.fetch_context(bbox, cache_dir, name, refresh=a.refresh)
+            context_info = add_osm_context(R, cands, ctx.get("elements", []), a.building_overlap_pct)
+            context_info |= {"source": ctx.get("_source", "cache"), "fetched": ctx.get("_fetched")}
+        except Exception as e:
+            # context only re-labels candidates, so losing it must not lose the run
+            context_info = {"status": "unavailable", "error": str(e)[:300]}
+            print(f"[osm] building context unavailable ({e}); continuing without review lanes")
     for c in cands:
         add_review_fields(c, dates)
+    extra_cover = coverage.metrics(bbox, roads.get("elements", []), R, kv_info if not a.no_kartaview else None,
+                                   dates["baseline"])
     summary = write_outputs(R, cands, name, out_dir, dates,
                             {"baseline": base.id, "target": tgt.id, "persistence": pers.id if pers else None},
                             extra_summary={"bbox": list(bbox), "scene_selection": sel_info,
                                            "osm_source": roads.get("_source", "cache"),
                                            "kartaview_fetch": {k: v for k, v in kv_info.items()
                                                                if k not in ("photos", "bbox")},
-                                           "composite": composite_info, "runtime_s": None})
+                                           "composite": composite_info, "coverage": extra_cover,
+                                           "osm_context": context_info, "runtime_s": None})
+    if context_info and context_info["status"] == "ok":
+        summary["counts"]["review_lanes"] = {lane: sum(x["review_lane"] == lane for x in cands)
+                                             for lane in summary_mod.LANES}
     summary["runtime_s"] = round(time.time() - t0, 1)
     with open(os.path.join(out_dir, f"{name}_summary.json"), "w") as fh:
         json.dump(summary, fh, indent=1)
@@ -175,7 +204,9 @@ def run(a) -> int:
     for x in cands[:12]:
         print(f"  {x['id']} T{x['tier']} {x['shape_class']:15s} {x['area_m2']:7.0f} m2 elong {x['elongation']:.2f} "
               f"({x['centroid_lat']}, {x['centroid_lon']}) kv {x['kv_status']} "
-              f"post {x['kartaview_post_baseline']} stale {x['kartaview_stale']} score {x['score']}")
+              f"post {x['kartaview_post_baseline']} stale {x['kartaview_stale']} score {x['score']}"
+              + (f" | {x['review_lane']} (bldg {x['osm_building_overlap_pct']}%, constr "
+                 f"{x['osm_construction_overlap_pct']}%)" if "review_lane" in x else ""))
     print(f"[{name}] wrote {out_dir}/{name}_candidates.geojson, {name}_summary.json, {name}_diagnostic.png "
           f"({summary['runtime_s']}s)")
     return 0
@@ -186,7 +217,8 @@ def main(argv=None):
     if a.cmd == "run":
         return run(a)
     try:
-        return {"export": run_export, "report": run_report, "batch": run_batch}[a.cmd](a)
+        return {"export": run_export, "report": run_report, "batch": run_batch,
+                "summary": run_summary}[a.cmd](a)
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

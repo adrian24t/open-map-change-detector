@@ -9,6 +9,7 @@ Stages
   3. Persistence: the change must also be visible in a later pass (when one exists).
   4. OSM road-buffer masking: pixels within road_buffer m of any mapped highway=* are removed,
      so every remaining candidate is something missing from OSM.
+  4b. Optional OSM building / construction-site context per candidate (review lane, not a mask).
   5. Connected components, fragmented blobs within merge_radius m merged -> geometry scoring: linear_corridor (unmapped road candidate),
      parcel_edge (thin strip hugging a larger changed parcel) or parcel (clearing / earthwork).
   6. Temporal KartaView fusion -> confidence tier (see kartaview.assign_tier).
@@ -34,6 +35,10 @@ from .morph import (convex_hull, dilate, edt, erode, label, merge_components, op
 DEFAULTS = dict(road_buffer=20.0, min_area=1500.0, z_thr=2.5, kv_radius=150.0, water_dilate=2,
                 persist=True, merge_radius=20.0, linear_elong=2.4, linear_max_width=45.0,
                 edge_gap_m=30.0, edge_area_ratio=1.5, edge_contact=0.35, edge_surround=0.45, edge_keep_elong=4.0)
+
+# OSM context thresholds, in percent of candidate area (used only with --fetch-buildings)
+BUILDING_OVERLAP_PCT = 30.0
+CONSTRUCTION_ZONE_PCT = 50.0
 
 SCL_BAD = {0, 1, 3, 8, 9, 10, 11}
 
@@ -401,11 +406,59 @@ REVIEW_QUEUE = {
 }
 
 
+def add_osm_context(R, cands, elements, building_pct: float = BUILDING_OVERLAP_PCT) -> dict:
+    """Annotate candidates with OSM building / construction-site overlap and pick a review lane.
+
+    Context never removes a candidate or changes its tier. OSM is read as it is today, so a mapped
+    building can be newer than the baseline (already-mapped churn) or already demolished (stale map).
+    """
+    polys = osm.context_polygons(elements)
+    cov_b = osm.rasterize_coverage(polys["building"], R["meta"], lonlat_to_px)
+    cov_c = osm.rasterize_coverage(polys["construction"], R["meta"], lonlat_to_px)
+    for c in cands:
+        b = round(100.0 * float(cov_b[c["_ys"], c["_xs"]].mean()), 1)
+        z = round(100.0 * float(cov_c[c["_ys"], c["_xs"]].mean()), 1)
+        c["osm_building_overlap_pct"] = b
+        c["osm_construction_overlap_pct"] = z
+        c["in_osm_construction_zone"] = z >= CONSTRUCTION_ZONE_PCT
+        if b >= building_pct:
+            c["review_lane"] = "mapped_building_churn"
+        elif c["shape_class"] == "linear_corridor":
+            # a construction site with no roads in it is exactly where new estate roads appear
+            c["review_lane"] = "road_candidate"
+        elif c["in_osm_construction_zone"]:
+            c["review_lane"] = "mapped_construction_churn"
+        else:
+            c["review_lane"] = "unmapped_area_change"
+    return {"status": "ok", "building_polygons": len(polys["building"]),
+            "construction_polygons": len(polys["construction"]), "skipped_features": polys["skipped"],
+            "aoi_building_cover_pct": round(100.0 * float(cov_b.mean()), 2),
+            "aoi_construction_cover_pct": round(100.0 * float(cov_c.mean()), 2),
+            "building_overlap_threshold_pct": building_pct, "construction_zone_threshold_pct": CONSTRUCTION_ZONE_PCT}
+
+
+def _lane_action(c, action):
+    lane = c.get("review_lane")
+    if lane == "road_candidate":
+        if c.get("in_osm_construction_zone"):
+            return ("Road candidate inside a mapped OSM construction zone (the site is mapped, this road is not). "
+                    + action)
+        return "Road candidate. " + action
+    if lane == "mapped_building_churn":
+        return (f"Check existing OSM buildings: {c['osm_building_overlap_pct']:.0f}% of this change lies on mapped "
+                "footprints. Confirm they are still right before adding anything; do not treat it as a new road")
+    if lane == "mapped_construction_churn":
+        return ("Batch review: change inside a mapped OSM construction zone. Check whether the site is finished "
+                "and now needs buildings, roads or a new landuse")
+    return action
+
+
 def add_review_fields(c, dates):
     """MapOps-style review-queue fields derived from tier, shape and street-level freshness."""
     pr, action = REVIEW_QUEUE[c["tier"]]
     if c["shape_class"] == "parcel_edge" and c["tier"] == 3:
         action = "Watch / batch review: edge strip of a changed parcel, unlikely to be a distinct road"
+    action = _lane_action(c, action)
     if c["kv_status"] == "stale_kv_only":
         action += "; nearby KartaView imagery predates the baseline, so schedule a fresh capture"
     c["review_priority"] = pr

@@ -108,6 +108,7 @@
    "properties": {
     "pixels": 15,
     "area_m2": 1500.0,
+    "merged_component_count": 1,
     "centroid_lon": 23.512325,
     "centroid_lat": 46.762402,
     "bbox_px": [
@@ -146,8 +147,12 @@
     "kv_coverage": "complete",
     "rank": 1,
     "id": "CLUJFLORESTIBACIU-01",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "road_candidate",
     "review_priority": "P2",
-    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+    "review_action": "Road candidate. Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
     "street_level_freshness": "no_kartaview_within_radius",
     "change_window": {
      "after": "2024-08-15",
@@ -271,6 +276,7 @@
    "properties": {
     "pixels": 32,
     "area_m2": 3200.0,
+    "merged_component_count": 1,
     "centroid_lon": 23.53136,
     "centroid_lat": 46.731354,
     "bbox_px": [
@@ -352,15 +358,15 @@
       "temporal": "stale_pre_baseline"
      },
      {
-      "id": "36438353",
+      "id": "36438352",
       "date": "2017-05-19",
-      "dist_m": 111.2,
+      "dist_m": 113.3,
       "projection": "PLANE",
-      "lat": "46.732443",
-      "lng": "23.532615",
-      "thumb": "https://storage3.openstreetcam.org/files/photo/2017/5/21/lth/331535_7967e_59212a15df0c8.jpg",
+      "lat": "46.732464",
+      "lng": "23.532616",
+      "thumb": "https://storage3.openstreetcam.org/files/photo/2017/5/21/lth/331535_47b84_59212a14cf03b.jpg",
       "sequence_id": "331535",
-      "sequence_index": "1157",
+      "sequence_index": "1156",
       "temporal": "stale_pre_baseline"
      }
     ],
@@ -370,8 +376,12 @@
     "kv_coverage": "complete",
     "rank": 2,
     "id": "CLUJFLORESTIBACIU-02",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "road_candidate",
     "review_priority": "P2",
-    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+    "review_action": "Road candidate. Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
     "street_level_freshness": "stale_pre_baseline_only",
     "change_window": {
      "after": "2024-08-15",
@@ -439,6 +449,7 @@
    "properties": {
     "pixels": 24,
     "area_m2": 2400.0,
+    "merged_component_count": 1,
     "centroid_lon": 23.539024,
     "centroid_lat": 46.739219,
     "bbox_px": [
@@ -477,6 +488,10 @@
     "kv_coverage": "complete",
     "rank": 3,
     "id": "CLUJFLORESTIBACIU-03",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P3",
     "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
     "street_level_freshness": "no_kartaview_within_radius",
@@ -546,6 +561,7 @@
    "properties": {
     "pixels": 19,
     "area_m2": 1900.0,
+    "merged_component_count": 1,
     "centroid_lon": 23.488148,
     "centroid_lat": 46.734621,
     "bbox_px": [
@@ -584,6 +600,10 @@
     "kv_coverage": "complete",
     "rank": 4,
     "id": "CLUJFLORESTIBACIU-04",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P3",
     "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
     "street_level_freshness": "no_kartaview_within_radius",
@@ -717,6 +737,7 @@
    "properties": {
     "pixels": 73,
     "area_m2": 7300.0,
+    "merged_component_count": 1,
     "centroid_lon": 23.533872,
     "centroid_lat": 46.769054,
     "bbox_px": [
@@ -755,6 +776,10 @@
     "kv_coverage": "complete",
     "rank": 5,
     "id": "CLUJFLORESTIBACIU-05",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P3",
     "review_action": "Watch / batch review: edge strip of a changed parcel, unlikely to be a distinct road",
     "street_level_freshness": "no_kartaview_within_radius",

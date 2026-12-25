@@ -10,13 +10,16 @@ import json
 import math
 
 KV_RANK = {"post_baseline": 0, "stale_kv_only": 1, "none": 2}
+LANE_RANK = {"road_candidate": 0, "unmapped_area_change": 1, "mapped_construction_churn": 2,
+             "mapped_building_churn": 3}
+CONTEXT_KEYS = ["review_lane", "osm_building_overlap_pct", "in_osm_construction_zone"]
 SHAPE_RANK = {"linear_corridor": 0, "parcel": 1, "parcel_edge": 2}
 KV_TEXT = {"post_baseline": "street-level imagery captured after the baseline exists nearby",
            "stale_kv_only": "nearby street-level imagery predates the change window",
            "none": "no KartaView imagery within the match radius"}
 CSV_COLUMNS = ["rank", "id", "aoi", "priority", "tier", "shape_class", "area_m2", "elongation", "strength",
                "score", "kv_status", "kv_coverage", "change_after", "change_by", "lat", "lon",
-               "osm_id_editor", "josm_remote", "kartaview", "review_action"]
+               "osm_id_editor", "josm_remote", "kartaview", "review_action"] + CONTEXT_KEYS
 
 
 def load_candidates(path: str) -> list:
@@ -55,10 +58,10 @@ def priority(p) -> str:
 
 
 def rank(features) -> list:
-    """Priority, then fresh imagery, then linear shapes, then larger area."""
+    """Priority, then review lane (runs with OSM context), fresh imagery, linear shapes, larger area."""
     def key(f):
         p = f["properties"]
-        return (priority(p), KV_RANK.get(p.get("kv_status"), 3), SHAPE_RANK.get(p.get("shape_class"), 3),
+        return (priority(p), LANE_RANK.get(p.get("review_lane"), 1), KV_RANK.get(p.get("kv_status"), 3), SHAPE_RANK.get(p.get("shape_class"), 3),
                 -float(p.get("area_m2") or 0), str(p.get("aoi")), str(p["id"]))
     return sorted(features, key=key)
 
@@ -102,7 +105,7 @@ def _row(i, f) -> dict:
     p = f["properties"]
     window = p.get("change_window") or {}
     row = {k: p.get(k) for k in ("id", "aoi", "tier", "shape_class", "area_m2", "elongation", "strength",
-                                 "score", "kv_status", "kv_coverage", "review_action")}
+                                 "score", "kv_status", "kv_coverage", "review_action", *CONTEXT_KEYS)}
     row.update(rank=i, priority=priority(p), change_after=window.get("after"), change_by=window.get("by"),
                lat=p["centroid_lat"], lon=p["centroid_lon"], **links(f))
     return row
@@ -129,9 +132,17 @@ INSTRUCTION = (
     "on Sentinel-2.\n\nStreet level: {kv}.\n\n"
     "1. Check imagery you are allowed to trace from. This is a 10 m satellite signal and may be wrong.\n"
     "2. Add a `highway=*` way only if a road or track is clearly there; use `highway=construction` if unfinished.\n"
-    "3. Otherwise mark the task as *Not an issue*.\n\n"
+    "3. Otherwise mark the task as *Not an issue*.\n\n{context}"
     "[Open in iD]({id_url}) · [Load in JOSM]({josm}) · [KartaView]({kv_url})"
 )
+
+
+def _context_text(p) -> str:
+    if not p.get("review_lane"):
+        return ""
+    zone = "inside" if p.get("in_osm_construction_zone") else "not inside"
+    return (f"OSM context: {float(p.get('osm_building_overlap_pct') or 0):.0f}% on mapped buildings, {zone} a "
+            f"mapped construction zone (lane: {p['review_lane'].replace('_', ' ')}).\n\n")
 
 
 def to_maproulette(features) -> dict:
@@ -147,13 +158,15 @@ def to_maproulette(features) -> dict:
             "shape_class": p.get("shape_class"),
             "area_m2": p.get("area_m2"),
             "kv_status": p.get("kv_status"),
+            **{k: p[k] for k in CONTEXT_KEYS if k in p},
             "osm_id_editor": ln["osm_id_editor"],
             "kartaview": ln["kartaview"],
             "instruction": INSTRUCTION.format(
                 priority=priority(p), shape=str(p.get("shape_class", "change")).replace("_", " "),
                 area=float(p.get("area_m2") or 0), after=window.get("after") or "the baseline",
                 by=window.get("by") or "the latest pass", kv=KV_TEXT.get(p.get("kv_status"), "unknown"),
-                id_url=ln["osm_id_editor"], josm=ln["josm_remote"], kv_url=ln["kartaview"]),
+                id_url=ln["osm_id_editor"], josm=ln["josm_remote"], kv_url=ln["kartaview"],
+                context=_context_text(p)),
         }
         out.append({"type": "Feature", "id": props["task_id"], "geometry": f["geometry"], "properties": props})
     return {"type": "FeatureCollection", "features": out}

@@ -74,6 +74,7 @@
    "properties": {
     "pixels": 16,
     "area_m2": 1600.0,
+    "merged_component_count": 1,
     "centroid_lon": 106.994824,
     "centroid_lat": -6.222562,
     "bbox_px": [
@@ -173,6 +174,10 @@
     "kv_coverage": "complete",
     "rank": 1,
     "id": "BEKASI-01",
+    "osm_building_overlap_pct": 0.2,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P1",
     "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
     "street_level_freshness": "fresh_post_baseline_capture",
@@ -258,6 +263,7 @@
    "properties": {
     "pixels": 28,
     "area_m2": 2800.0,
+    "merged_component_count": 1,
     "centroid_lon": 106.994788,
     "centroid_lat": -6.223632,
     "bbox_px": [
@@ -321,6 +327,10 @@
     "kv_coverage": "complete",
     "rank": 2,
     "id": "BEKASI-02",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P1",
     "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
     "street_level_freshness": "fresh_post_baseline_capture",
@@ -414,6 +424,7 @@
    "properties": {
     "pixels": 16,
     "area_m2": 1600.0,
+    "merged_component_count": 1,
     "centroid_lon": 106.991124,
     "centroid_lat": -6.22205,
     "bbox_px": [
@@ -452,8 +463,12 @@
     "kv_coverage": "complete",
     "rank": 3,
     "id": "BEKASI-03",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 100.0,
+    "in_osm_construction_zone": true,
+    "review_lane": "road_candidate",
     "review_priority": "P2",
-    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+    "review_action": "Road candidate inside a mapped OSM construction zone (the site is mapped, this road is not). Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
     "street_level_freshness": "no_kartaview_within_radius",
     "change_window": {
      "after": "2024-07-22",
@@ -553,6 +568,7 @@
    "properties": {
     "pixels": 64,
     "area_m2": 6400.0,
+    "merged_component_count": 1,
     "centroid_lon": 107.010848,
     "centroid_lat": -6.220018,
     "bbox_px": [
@@ -591,8 +607,12 @@
     "kv_coverage": "complete",
     "rank": 4,
     "id": "BEKASI-04",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "road_candidate",
     "review_priority": "P2",
-    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+    "review_action": "Road candidate. Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
     "street_level_freshness": "no_kartaview_within_radius",
     "change_window": {
      "after": "2024-07-22",
@@ -788,6 +808,7 @@
    "properties": {
     "pixels": 116,
     "area_m2": 11600.0,
+    "merged_component_count": 1,
     "centroid_lon": 106.991837,
     "centroid_lat": -6.220892,
     "bbox_px": [
@@ -851,8 +872,12 @@
     "kv_coverage": "complete",
     "rank": 5,
     "id": "BEKASI-05",
+    "osm_building_overlap_pct": 0.9,
+    "osm_construction_overlap_pct": 96.5,
+    "in_osm_construction_zone": true,
+    "review_lane": "mapped_construction_churn",
     "review_priority": "P3",
-    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+    "review_action": "Batch review: change inside a mapped OSM construction zone. Check whether the site is finished and now needs buildings, roads or a new landuse; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
     "street_level_freshness": "stale_pre_baseline_only",
     "change_window": {
      "after": "2024-07-22",
@@ -960,6 +985,7 @@
    "properties": {
     "pixels": 43,
     "area_m2": 4300.0,
+    "merged_component_count": 1,
     "centroid_lon": 106.99045,
     "centroid_lat": -6.220883,
     "bbox_px": [
@@ -998,8 +1024,12 @@
     "kv_coverage": "complete",
     "rank": 6,
     "id": "BEKASI-06",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 100.0,
+    "in_osm_construction_zone": true,
+    "review_lane": "mapped_construction_churn",
     "review_priority": "P3",
-    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "review_action": "Batch review: change inside a mapped OSM construction zone. Check whether the site is finished and now needs buildings, roads or a new landuse",
     "street_level_freshness": "no_kartaview_within_radius",
     "change_window": {
      "after": "2024-07-22",
@@ -1083,6 +1113,7 @@
    "properties": {
     "pixels": 33,
     "area_m2": 3300.0,
+    "merged_component_count": 1,
     "centroid_lon": 107.00101,
     "centroid_lat": -6.223991,
     "bbox_px": [
@@ -1182,6 +1213,10 @@
     "kv_coverage": "complete",
     "rank": 7,
     "id": "BEKASI-07",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P3",
     "review_action": "Watch / batch review: edge strip of a changed parcel, unlikely to be a distinct road; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
     "street_level_freshness": "stale_pre_baseline_only",
@@ -1307,6 +1342,7 @@
    "properties": {
     "pixels": 18,
     "area_m2": 1800.0,
+    "merged_component_count": 1,
     "centroid_lon": 107.005735,
     "centroid_lat": -6.232582,
     "bbox_px": [
@@ -1345,6 +1381,10 @@
     "kv_coverage": "complete",
     "rank": 8,
     "id": "BEKASI-08",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P3",
     "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
     "street_level_freshness": "no_kartaview_within_radius",
@@ -1534,6 +1574,7 @@
    "properties": {
     "pixels": 55,
     "area_m2": 5500.0,
+    "merged_component_count": 1,
     "centroid_lon": 106.994156,
     "centroid_lat": -6.215754,
     "bbox_px": [
@@ -1572,6 +1613,10 @@
     "kv_coverage": "complete",
     "rank": 9,
     "id": "BEKASI-09",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P3",
     "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
     "street_level_freshness": "no_kartaview_within_radius",
@@ -1649,6 +1694,7 @@
    "properties": {
     "pixels": 22,
     "area_m2": 2200.0,
+    "merged_component_count": 1,
     "centroid_lon": 106.998978,
     "centroid_lat": -6.218986,
     "bbox_px": [
@@ -1687,6 +1733,10 @@
     "kv_coverage": "complete",
     "rank": 10,
     "id": "BEKASI-10",
+    "osm_building_overlap_pct": 0.0,
+    "osm_construction_overlap_pct": 0.0,
+    "in_osm_construction_zone": false,
+    "review_lane": "unmapped_area_change",
     "review_priority": "P3",
     "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
     "street_level_freshness": "no_kartaview_within_radius",

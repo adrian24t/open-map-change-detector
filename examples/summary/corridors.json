@@ -1,0 +1,109 @@
+{
+ "schema": "open-map-change/summary@1",
+ "corridors": [
+  {
+   "corridor": "pik2_pinned",
+   "source": "examples/pik2_pinned/pik2_pinned_summary.json",
+   "baseline": "2024-07-27",
+   "target": "2026-06-19",
+   "aoi_km2": 11.829,
+   "osm_highway_ways": 1419,
+   "drivable_road_km": 133.08,
+   "drivable_road_density": 11.25,
+   "building_cover_pct": 17.72,
+   "road_post_baseline_kv_pct": 2.4,
+   "kv_complete": true,
+   "candidates": 6,
+   "candidates_post_baseline_kv_pct": 33.3,
+   "p1": 2,
+   "p2": 1,
+   "p3": 3,
+   "scene_clear_pct": 39.3,
+   "composite_clear_pct": null,
+   "review_lanes": {
+    "road_candidate": 1,
+    "unmapped_area_change": 4,
+    "mapped_construction_churn": 1,
+    "mapped_building_churn": 0
+   }
+  },
+  {
+   "corridor": "bekasi",
+   "source": "examples/bekasi/bekasi_summary.json",
+   "baseline": "2024-07-22",
+   "target": "2026-07-09",
+   "aoi_km2": 7.687,
+   "osm_highway_ways": 3019,
+   "drivable_road_km": 202.48,
+   "drivable_road_density": 26.34,
+   "building_cover_pct": 19.41,
+   "road_post_baseline_kv_pct": 0.1,
+   "kv_complete": true,
+   "candidates": 10,
+   "candidates_post_baseline_kv_pct": 20.0,
+   "p1": 2,
+   "p2": 2,
+   "p3": 6,
+   "scene_clear_pct": 80.2,
+   "composite_clear_pct": null,
+   "review_lanes": {
+    "road_candidate": 2,
+    "unmapped_area_change": 6,
+    "mapped_construction_churn": 2,
+    "mapped_building_churn": 0
+   }
+  },
+  {
+   "corridor": "cluj_floresti_baciu",
+   "source": "examples/cluj_floresti_baciu/cluj_floresti_baciu_summary.json",
+   "baseline": "2024-08-15",
+   "target": "2026-09-09",
+   "aoi_km2": 20.378,
+   "osm_highway_ways": 2002,
+   "drivable_road_km": 158.04,
+   "drivable_road_density": 7.76,
+   "building_cover_pct": 5.77,
+   "road_post_baseline_kv_pct": 0.0,
+   "kv_complete": true,
+   "candidates": 5,
+   "candidates_post_baseline_kv_pct": 0.0,
+   "p1": 0,
+   "p2": 2,
+   "p3": 3,
+   "scene_clear_pct": 95.1,
+   "composite_clear_pct": null,
+   "review_lanes": {
+    "road_candidate": 2,
+    "unmapped_area_change": 3,
+    "mapped_construction_churn": 0,
+    "mapped_building_churn": 0
+   }
+  },
+  {
+   "corridor": "hcmc_thuduc",
+   "source": "examples/hcmc_thuduc/hcmc_thuduc_summary.json",
+   "baseline": "2024-01-27",
+   "target": "2026-01-26",
+   "aoi_km2": 13.632,
+   "osm_highway_ways": 1692,
+   "drivable_road_km": 161.88,
+   "drivable_road_density": 11.88,
+   "building_cover_pct": 1.22,
+   "road_post_baseline_kv_pct": 5.7,
+   "kv_complete": true,
+   "candidates": 16,
+   "candidates_post_baseline_kv_pct": 50.0,
+   "p1": 8,
+   "p2": 0,
+   "p3": 8,
+   "scene_clear_pct": 76.4,
+   "composite_clear_pct": null,
+   "review_lanes": {
+    "road_candidate": 0,
+    "unmapped_area_change": 15,
+    "mapped_construction_churn": 1,
+    "mapped_building_churn": 0
+   }
+  }
+ ]
+}

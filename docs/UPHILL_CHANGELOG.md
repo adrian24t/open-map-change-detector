@@ -49,3 +49,28 @@ Each entry: what changed, what was measured, and why it matters to a map-making 
 ## Still not done
 - No human-verified ground truth, for HCMC or anywhere else.
 - No haze or cloud model beyond SCL.
+
+# v3 to v4 (0.4.0)
+
+## 1. OSM building and construction context (`--fetch-buildings`)
+- Per candidate: building overlap, construction overlap, `in_osm_construction_zone`, `review_lane`, lane-aware `review_action`. Carried into CSV (three columns appended at the end), MapRoulette and the triage map.
+- Coverage is sampled at 2 m inside each 10 m pixel; multipolygon holes are respected; unclosed shapes are skipped and counted.
+- Design choice: a linear change inside a construction zone stays a road candidate, because new estate roads appear exactly there.
+Measured on 37 candidates across the four corridors (PIK 2 pinned, Bekasi, Cluj, HCMC):
+
+- **0 candidates became building churn.** The highest building overlap of any candidate was 0.9%, so no threshold above that changes anything. The road buffer and the vegetation-loss rule already keep most built-up pixels out of the queue.
+- **4 candidates moved to construction churn** (inside a mapped `landuse=construction` polygon, not road-shaped).
+- **5 road candidates**, 28 other unmapped area changes.
+- Candidates, tiers, areas and positions are identical to the runs without context. Context only adds labels.
+- None of the lanes has been checked by a person, so this shows what the split does, not that it is right.
+- Overpass was overloaded on the first Bekasi attempt (all mirrors failed twice). The run completed without lanes as designed, and a retry succeeded.
+
+## 2. `summary` command
+- Markdown and JSON comparison across run directories. New runs record AOI area, clipped OSM road length, drivable road density, usable land pixels and the share of drivable road with a post-baseline KartaView photo within 30 m.
+- That last figure is low everywhere (0.0% to 5.7%). Candidate-level freshness can look much better (up to 50%) because candidates match photos within 150 m.
+- **Why it matters:** it separates "few changes" from "little to check them with" before picking a pilot corridor.
+
+## Still not done
+- No human-verified ground truth, so neither detection nor lane accuracy is measured.
+- OSM context is today's state; no historical snapshot at the baseline date.
+- The sample runs pin the scenes of the earlier runs; PIK 2 uses the `pik2_pinned` set, the one in the README's earlier comparison.
