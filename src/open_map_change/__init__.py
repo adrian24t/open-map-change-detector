@@ -4,4 +4,4 @@ Open data only: Copernicus Sentinel-2 L2A (via Element84 Earth Search), OpenStre
 and KartaView street-level imagery (CC BY-SA 4.0).
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

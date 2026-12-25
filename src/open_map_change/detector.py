@@ -296,7 +296,8 @@ def fuse_kv(R, cand, photos, baseline_date):
         if dm <= P["kv_radius"]:
             hits.append({"id": p.get("id"), "date": kv.shot_day(p), "dist_m": round(dm, 1),
                          "projection": p.get("projection"), "lat": p.get("lat"), "lng": p.get("lng"),
-                         "thumb": p.get("fileurlLTh")})
+                         "thumb": p.get("fileurlLTh"), "sequence_id": p.get("sequenceId"),
+                         "sequence_index": p.get("sequenceIndex")})
     hits.sort(key=lambda h: h["dist_m"])
     cls = kv.classify_hits(hits, baseline_date)
     for h in cls["post_baseline_hits"]:
@@ -316,19 +317,40 @@ def fuse_kv(R, cand, photos, baseline_date):
                           * (1.3 if tier == 1 else 1.0), 2)
 
 
-def detect(scenes, osm_elements, kv_photos, baseline_date, params=None, name="aoi"):
+def detect(scenes, osm_elements, kv_photos, baseline_date, params=None, name="aoi",
+           kv_probe=None, kv_failed_tiles=None):
     R = analyse(scenes, osm_elements, params)
     P = R["params"]
     photos = list(kv_photos or [])
+    cands = describe_components(R, R["masks"]["c_unmapped"], P["min_area"])
+    classify_parcel_edges(cands, R["masks"]["c_unmapped"].shape, R["px_m"], P, R=R)
+    if kv_probe:
+        # Early date cutoff can skip old imagery; look once around candidates that have none nearby.
+        seen = {str(p.get("id")) for p in photos}
+        for c in cands:
+            if any(kv.haversine_m(c["centroid_lat"], c["centroid_lon"], float(p["lat"]), float(p["lng"]))
+                   <= P["kv_radius"] for p in photos):
+                continue
+            radius = P["kv_radius"] + max(c.get("skeleton_m", 0) / 2, math.sqrt(c["area_m2"]))
+            try:
+                for p in kv_probe(c["centroid_lat"], c["centroid_lon"], radius):
+                    if str(p.get("id")) not in seen and p.get("lat") and p.get("lng"):
+                        seen.add(str(p.get("id")))
+                        photos.append(p)
+            except Exception as e:
+                c["_kv_probe_failed"] = str(e)
     if photos:
         R["kv_cols"], R["kv_rows"] = lonlat_to_px(R["meta"], [float(p["lng"]) for p in photos],
                                                   [float(p["lat"]) for p in photos])
     else:
         R["kv_cols"], R["kv_rows"] = np.array([]), np.array([])
-    cands = describe_components(R, R["masks"]["c_unmapped"], P["min_area"])
-    classify_parcel_edges(cands, R["masks"]["c_unmapped"].shape, R["px_m"], P, R=R)
     for c in cands:
         fuse_kv(R, c, photos, baseline_date)
+        # "none" only means "no imagery" when the tiles around the candidate were actually fetched.
+        near_gap = any(kv.haversine_m(c["centroid_lat"], c["centroid_lon"], la, lo) <= 500 + P["kv_radius"]
+                       for la, lo in (kv_failed_tiles or []))
+        c["kv_coverage"] = "partial" if near_gap or c.pop("_kv_probe_failed", None) else "complete"
+
     cands.sort(key=lambda c: (c["tier"], -c["score"]))
     prefix = "".join(ch for ch in name.upper() if ch.isalnum()) or "AOI"
     for i, c in enumerate(cands, 1):

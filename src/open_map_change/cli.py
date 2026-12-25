@@ -32,6 +32,8 @@ def build_parser():
     r.add_argument("--kv-radius", type=float, default=DEFAULTS["kv_radius"], help="KartaView match radius in m")
     r.add_argument("--no-persist", action="store_true", help="disable the second-pass persistence check")
     r.add_argument("--no-kartaview", action="store_true", help="skip KartaView fusion")
+    r.add_argument("--kv-workers", type=int, default=4, help="concurrent KartaView requests (max 4)")
+    r.add_argument("--kv-budget", type=float, default=240.0, help="KartaView time budget in seconds")
     r.add_argument("--refresh", action="store_true", help="ignore cached OSM / KartaView downloads")
     r.add_argument("--out-dir", default="outputs")
     r.add_argument("--cache-dir", default=None, help="download cache (default <out-dir>/cache)")
@@ -76,22 +78,31 @@ def run(a) -> int:
     dates = {"baseline": A[1]["date"], "target": B[1]["date"], "persistence": C[1]["date"] if C else None}
 
     roads = osm.fetch_roads(bbox, cache_dir, name, refresh=a.refresh)
-    photos = []
+    photos, kv_info, probe = [], {}, None
     if not a.no_kartaview:
+        probe = kartaview.probe
         try:
-            photos = kartaview.fetch_photos(bbox, cache_dir, name, refresh=a.refresh)["photos"]
+            kv_info = kartaview.fetch_photos(bbox, cache_dir, name, refresh=a.refresh, since=dates["baseline"],
+                                             workers=a.kv_workers, budget_s=a.kv_budget)
+            photos = kv_info["photos"]
         except Exception as e:
+            kv_info = {"complete": False, "errors": [str(e)],
+                       "failed_tiles": [list(p) for p in kartaview.tile_grid(bbox)]}
+            probe = None
             print(f"[kartaview] unavailable ({e}); continuing without street-level fusion")
 
     params = dict(road_buffer=a.road_buffer, min_area=a.min_area, z_thr=a.z_thr, kv_radius=a.kv_radius,
                   persist=not a.no_persist)
-    R, cands = detect(scenes, roads.get("elements", []), photos, dates["baseline"], params, name=name)
+    R, cands = detect(scenes, roads.get("elements", []), photos, dates["baseline"], params, name=name,
+                      kv_probe=probe, kv_failed_tiles=kv_info.get("failed_tiles"))
     for c in cands:
         add_review_fields(c, dates)
     summary = write_outputs(R, cands, name, out_dir, dates,
                             {"baseline": base.id, "target": tgt.id, "persistence": pers.id if pers else None},
                             extra_summary={"bbox": list(bbox), "scene_selection": sel_info,
                                            "osm_source": roads.get("_source", "cache"),
+                                           "kartaview_fetch": {k: v for k, v in kv_info.items()
+                                                               if k not in ("photos", "bbox")},
                                            "runtime_s": None})
     summary["runtime_s"] = round(time.time() - t0, 1)
     with open(os.path.join(out_dir, f"{name}_summary.json"), "w") as fh:

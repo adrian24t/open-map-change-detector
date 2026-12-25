@@ -11,66 +11,166 @@ import json
 import math
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from .http import get_json
 
 API = "https://api.kartaview.org/2.0/photo/"
-KEEP = ["id", "sequenceId", "shotDate", "dateAdded", "lat", "lng", "heading", "projection", "fileurlLTh"]
+PAGE_SIZE = 100  # larger values make the API silently return nothing
+MAX_WORKERS = 4
+KEEP = ["id", "sequenceId", "sequenceIndex", "shotDate", "dateAdded", "lat", "lng", "heading", "projection", "fileurlLTh"]
 
 
-def _circle(lat, lng, radius=500, max_pages=40):
+class KartaViewError(RuntimeError):
+    pass
+
+
+def _page(lat, lng, radius, page, getter, retries=2, backoff=1.0, sleep=time.sleep):
+    """One API page, newest upload first, with polite retry and exponential backoff."""
+    params = {"lat": f"{lat:.6f}", "lng": f"{lng:.6f}", "radius": int(radius), "page": page,
+              "itemsPerPage": PAGE_SIZE, "orderBy": "id", "orderDirection": "desc"}
+    for attempt in range(retries + 1):
+        try:
+            d = getter(API, params)
+            status = d.get("status") or {}
+            if int(status.get("apiCode", 600)) != 600:
+                raise KartaViewError(f"apiCode {status.get('apiCode')}: {status.get('apiMessage')}")
+            res = d.get("result") or {}
+            return res.get("data") or [], bool(res.get("hasMoreData"))
+        except Exception:
+            if attempt == retries:
+                raise
+            sleep(backoff * 2 ** attempt)
+
+
+def _added_day(p) -> str:
+    return (p.get("dateAdded") or "")[:10]
+
+
+def _circle(lat, lng, radius=500, max_pages=200, since=None, getter=None, deadline=None, sleep=time.sleep):
+    """All photos in one circle. Returns (photos, pages, complete).
+
+    Pages arrive newest upload first. A photo cannot be shot after it was uploaded, so once a whole
+    page was uploaded on or before `since`, no later page can hold a post-`since` capture and
+    paging stops. The photos already fetched (including older ones) are kept as stale evidence.
+    """
+    getter = getter or get_json
     out, page = [], 1
     while page <= max_pages:
-        d = get_json(API, {"lat": f"{lat:.6f}", "lng": f"{lng:.6f}", "radius": radius,
-                           "page": page, "itemsPerPage": 100})
-        res = d.get("result") or {}
-        data = res.get("data") or []
+        if deadline is not None and time.time() > deadline:
+            return out, page - 1, False
+        data, more = _page(lat, lng, radius, page, getter, sleep=sleep)
         out += data
-        if not res.get("hasMoreData") or not data:
-            break
+        if not more or not data:
+            return out, page, True
+        if since and all(_added_day(p) and _added_day(p) <= since for p in data):
+            return out, page, True
         page += 1
-    return out
+    return out, max_pages, False
 
 
-def fetch_photos(bbox, cache_dir: str, name: str = "aoi", refresh: bool = False, log=print,
-                 budget_s: float = 240.0) -> dict:
-    """All public KartaView photos in bbox (grid of 500 m radius queries). Cached."""
-    os.makedirs(cache_dir, exist_ok=True)
-    h = hashlib.sha1(",".join(f"{v:.6f}" for v in bbox).encode()).hexdigest()[:8]
-    path = os.path.join(cache_dir, f"kartaview_{h}.json")
-    if os.path.exists(path) and not refresh:
-        d = json.load(open(path))
-        log(f"[kartaview] cached {len(d['photos'])} photos")
-        return d
+def tile_grid(bbox, side_m: float = 700.0):
+    """Circle centres whose 500 m radius covers the bbox (700 m squares, half-diagonal 495 m)."""
     lo0, la0, lo1, la1 = bbox
-    step = 0.0063  # ~700 m
-    pts, lat = [], la0
-    while lat <= la1 + step:
-        lon = lo0
-        while lon <= lo1 + step:
-            pts.append((lat, lon)); lon += step
-        lat += step
-    photos, errors, t0 = {}, [], time.time()
-    for la_c, lo_c in pts:
-        if time.time() - t0 > budget_s:
-            errors.append("time budget exceeded; partial coverage")
-            break
+    dlat = side_m / 111_320.0
+    widest = 0.0 if la0 <= 0 <= la1 else min(abs(la0), abs(la1))
+    dlon = side_m / (111_320.0 * max(math.cos(math.radians(widest)), 0.01))
+    rows = max(1, math.ceil((la1 - la0) / dlat))
+    cols = max(1, math.ceil((lo1 - lo0) / dlon))
+    slat, slon = (la1 - la0) / rows, (lo1 - lo0) / cols
+    return [(la0 + (i + 0.5) * slat, lo0 + (j + 0.5) * slon) for i in range(rows) for j in range(cols)]
+
+
+def _slim(p):
+    return {k: p.get(k) for k in KEEP}
+
+
+def _write_json(path, obj):
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "w") as fh:
+        json.dump(obj, fh)
+    os.replace(tmp, path)
+
+
+def _read_json(path):
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def fetch_photos(bbox, cache_dir: str | None, name: str = "aoi", refresh: bool = False, log=print,
+                 budget_s: float = 240.0, since: str | None = None, workers: int = 4,
+                 getter=None, sleep=time.sleep) -> dict:
+    """Public KartaView photos in bbox: concurrent tiles, early date cutoff, resumable disk cache.
+
+    `since` (YYYY-MM-DD) limits paging to what is needed to see every capture after that date.
+    Each finished tile is cached on its own, so a run that hits the budget or a network error
+    resumes where it stopped. Failed tiles are listed in `failed_tiles` and `complete` is False;
+    an incomplete result is never cached as the final answer.
+    """
+    workers = max(1, min(int(workers), MAX_WORKERS))
+    key = hashlib.sha1((",".join(f"{v:.6f}" for v in bbox) + f"|{since}|v2").encode()).hexdigest()[:8]
+    path = tile_dir = None
+    if cache_dir:
+        path = os.path.join(cache_dir, f"kartaview_{key}.json")
+        tile_dir = os.path.join(cache_dir, "kv_tiles")
+        os.makedirs(tile_dir, exist_ok=True)
+        cached = None if refresh else _read_json(path)
+        if cached is not None:
+            log(f"[kartaview] cached {len(cached['photos'])} photos")
+            return cached
+    lo0, la0, lo1, la1 = bbox
+    pts = tile_grid(bbox)
+    t0 = time.time()
+    deadline = t0 + budget_s
+
+    def one(pt):
+        tpath = os.path.join(tile_dir, f"{pt[0]:.6f}_{pt[1]:.6f}_{since or 'all'}.json") if tile_dir else None
+        if tpath and not refresh:
+            hit = _read_json(tpath)
+            if hit is not None:
+                return hit["photos"], 0, True, None
         try:
-            for p in _circle(la_c, lo_c):
+            data, pages, complete = _circle(*pt, since=since, getter=getter, deadline=deadline, sleep=sleep)
+        except Exception as e:
+            return [], 0, False, str(e)
+        data = [_slim(p) for p in data]
+        if complete and tpath:
+            _write_json(tpath, {"photos": data})
+        return data, pages, complete, None if complete else "time budget or page cap reached"
+
+    photos, errors, failed, pages = {}, [], [], 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for pt, (data, n, complete, err) in zip(pts, pool.map(one, pts)):
+            pages += n
+            if not complete:
+                failed.append([round(pt[0], 6), round(pt[1], 6)])
+                errors.append(f"{pt[0]:.4f},{pt[1]:.4f}: {err}")
+            for p in data:
                 try:
                     la, ln = float(p["lat"]), float(p["lng"])
                 except (KeyError, TypeError, ValueError):
                     continue
                 if la0 - 0.002 <= la <= la1 + 0.002 and lo0 - 0.002 <= ln <= lo1 + 0.002:
-                    photos[str(p["id"])] = {k: p.get(k) for k in KEEP}
-        except Exception as e:
-            errors.append(f"{la_c:.4f},{lo_c:.4f}: {e}")
-    d = {"source": API, "license": "CC BY-SA 4.0", "bbox": list(bbox), "grid_points": len(pts),
-         "errors": errors, "fetched": time.strftime("%Y-%m-%d %H:%M"), "photos": list(photos.values())}
-    if photos or not errors:
-        json.dump(d, open(path, "w"))
-    log(f"[kartaview] {len(photos)} photos from {len(pts)} grid points, {len(errors)} errors, {time.time() - t0:.1f}s")
+                    photos[str(p["id"])] = p
+    d = {"source": API, "license": "CC BY-SA 4.0", "bbox": list(bbox), "since": since,
+         "grid_points": len(pts), "pages_requested": pages, "workers": workers,
+         "complete": not failed, "failed_tiles": failed, "errors": errors,
+         "elapsed_s": round(time.time() - t0, 1), "fetched": time.strftime("%Y-%m-%d %H:%M"),
+         "photos": sorted(photos.values(), key=lambda p: str(p["id"]))}
+    if path and not failed:
+        _write_json(path, d)
+    log(f"[kartaview] {len(photos)} photos from {len(pts)} tiles / {pages} pages, "
+        f"{len(failed)} incomplete tiles, {d['elapsed_s']}s ({workers} workers)")
     return d
+
+
+def probe(lat, lng, radius, getter=None, sleep=time.sleep) -> list:
+    """Newest page around one point. Used to find stale-only evidence that early cutoff skipped."""
+    data, _ = _page(lat, lng, min(max(int(radius), 1), 500), 1, getter or get_json, sleep=sleep)
+    return [_slim(p) for p in data]
 
 
 def shot_day(p) -> str:
