@@ -7,8 +7,15 @@ import os
 import sys
 import time
 
-from . import __version__, batch, exporters, kartaview, osm, report, stac
+from . import __version__, batch, composite, exporters, kartaview, osm, report, stac
 from .detector import DEFAULTS, add_review_fields, detect, write_outputs
+
+
+def _positive_int(text):
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return value
 
 
 def build_parser():
@@ -26,6 +33,10 @@ def build_parser():
     r.add_argument("--baseline-scene", default=None, help="pin a baseline scene id instead of auto-selection")
     r.add_argument("--target-scene", default=None, help="pin a target scene id")
     r.add_argument("--persistence-scene", default=None, help="pin a persistence scene id ('none' disables)")
+    r.add_argument("--composite-scenes", type=_positive_int, default=1,
+                   help="median-composite up to N scenes per date role (1 = single scene)")
+    r.add_argument("--composite-window-days", type=int, default=60,
+                   help="how far from the anchor scene composite scenes may be")
     r.add_argument("--road-buffer", type=float, default=DEFAULTS["road_buffer"], help="OSM road buffer in m")
     r.add_argument("--min-area", type=float, default=DEFAULTS["min_area"], help="minimum candidate area in m2")
     r.add_argument("--merge-radius-m", type=float, default=DEFAULTS["merge_radius"],
@@ -107,12 +118,20 @@ def run(a) -> int:
         base, tgt, pers = sel.baseline, sel.target, sel.persistence
         sel_info = {"mode": "auto"} | sel.to_dict()
 
-    A = stac.read_scene(base, bbox, cache_dir, name)
-    grid = {"crs": A[1]["crs"], "transform": A[1]["transform"], "shape": A[1]["shape"]}
-    B = stac.read_scene(tgt, bbox, cache_dir, name, grid=grid)
-    C = stac.read_scene(pers, bbox, cache_dir, name, grid=grid) if pers else None
-    scenes = {"baseline": A, "target": B, "persistence": C}
-    dates = {"baseline": A[1]["date"], "target": B[1]["date"], "persistence": C[1]["date"] if C else None}
+    composite_info = None
+    if a.composite_scenes >= 2:
+        scenes, composite_info = composite.build(bbox, base, tgt, pers, a.composite_scenes, cache_dir, name,
+                                                 window_days=a.composite_window_days, months=_months(a.months))
+        # the latest date in each composite: street-level photos must be newer than every baseline pass
+        dates = {r: (composite_info["roles"][r]["last_date"] if r in composite_info["roles"] else None)
+                 for r in ("baseline", "target", "persistence")}
+    else:
+        A = stac.read_scene(base, bbox, cache_dir, name)
+        grid = {"crs": A[1]["crs"], "transform": A[1]["transform"], "shape": A[1]["shape"]}
+        B = stac.read_scene(tgt, bbox, cache_dir, name, grid=grid)
+        C = stac.read_scene(pers, bbox, cache_dir, name, grid=grid) if pers else None
+        scenes = {"baseline": A, "target": B, "persistence": C}
+        dates = {"baseline": A[1]["date"], "target": B[1]["date"], "persistence": C[1]["date"] if C else None}
 
     roads = osm.fetch_roads(bbox, cache_dir, name, refresh=a.refresh)
     photos, kv_info, probe = [], {}, None
@@ -140,7 +159,7 @@ def run(a) -> int:
                                            "osm_source": roads.get("_source", "cache"),
                                            "kartaview_fetch": {k: v for k, v in kv_info.items()
                                                                if k not in ("photos", "bbox")},
-                                           "runtime_s": None})
+                                           "composite": composite_info, "runtime_s": None})
     summary["runtime_s"] = round(time.time() - t0, 1)
     with open(os.path.join(out_dir, f"{name}_summary.json"), "w") as fh:
         json.dump(summary, fh, indent=1)
