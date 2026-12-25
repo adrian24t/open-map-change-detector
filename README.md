@@ -22,7 +22,7 @@ flowchart LR
   F --> G[2-pass persistence check]
   G --> H[remove pixels within road buffer of mapped OSM roads]
   C --> H
-  H --> I[components + shape scoring<br/>linear_corridor / parcel_edge / parcel]
+  H --> I[components, fragment merge,<br/>shape scoring<br/>linear_corridor / parcel_edge / parcel]
   I --> J[temporal KartaView fusion<br/>post-baseline only to Tier 1]
   D --> J
   J --> K[GeoJSON + JSON summary + PNG diagnostic<br/>review priority P1/P2/P3]
@@ -35,6 +35,8 @@ Pipeline stages:
 3. **Masking**. SCL classes for cloud, shadow, cirrus, snow and nodata, plus water from SCL 6, NDWI and MNDWI, unioned over the dates and dilated.
 4. **Persistence**. The change must also appear in the later pass, which removes transient artefacts.
 5. **OSM gap** (osm.py). Every highway=* way is rasterised and buffered by --road-buffer (default 20 m). Anything inside the buffer counts as already mapped, so every output candidate is absent from OSM roads. Each candidate reports its distance to the nearest mapped road.
+Optional before step 2: with --composite-scenes N, each date role is a per-pixel median of up to N SCL-masked scenes. After step 5, candidate blobs within --merge-radius-m are merged.
+
 6. **Shape scoring**. PCA elongation and the minimum-area rectangle separate linear_corridor (unmapped road candidate) from parcel. A linear strip whose surroundings show the same directional change, or that hugs a larger changed component, is relabelled parcel_edge: the rim of a clearing, not a distinct road. Very elongated corridors (elongation >= 4) are never demoted.
 7. **Temporal street-level fusion** (kartaview.py). KartaView photos within --kv-radius (default 150 m) are split into **post-baseline** (captured strictly after the baseline scene date) and **stale**. Only post-baseline photos can promote a candidate to Tier 1. Candidates whose only nearby photos predate the baseline are marked stale_kv_only.
 
@@ -63,7 +65,7 @@ open-map-change run --name cluj_floresti_baciu --bbox 23.48,46.73,23.54,46.77 \
   --baseline-year 2024 --target-year 2026 --out-dir outputs/cluj_floresti_baciu
 ~~~
 
-Useful options: --road-buffer 20, --kv-radius 150, --min-area 1500, --z-thr 2.5, --months 6-9 (season window), --no-persist, --no-kartaview, --refresh, --cache-dir. To reproduce a specific scene set, pin scenes with --baseline-scene, --target-scene and --persistence-scene.
+Useful options: --composite-scenes 1, --composite-window-days 60, --merge-radius-m 20, --road-buffer 20, --kv-radius 150, --min-area 1500, --z-thr 2.5, --months 6-9 (season window), --no-persist, --no-kartaview, --refresh, --cache-dir. To reproduce a specific scene set, pin scenes with --baseline-scene, --target-scene and --persistence-scene.
 
 Outputs in --out-dir:
 
@@ -71,6 +73,20 @@ Outputs in --out-dir:
 - <name>_summary.json: scenes and dates, parameters, counts, ablation by stage, and all candidates.
 - <name>_diagnostic.png: baseline RGB, target RGB, and an overlay of OSM roads, unmapped change and candidates coloured by tier.
 
+
+## Cloudy cities: multi-scene median composite
+
+~~~bash
+open-map-change run --name hcmc_thuduc --bbox 106.815,10.820,106.850,10.852 --composite-scenes 6 --out-dir outputs/hcmc
+~~~
+
+--composite-scenes N (default 1, the single-scene behaviour) takes the automatically chosen scene for each role and adds up to N-1 others, at most one per date, within --composite-window-days (default 60; the persistence window is capped at 30). Each scene is masked with SCL, then every band is reduced with a per-pixel nanmedian. Pixels with no clear observation stay masked. The summary's composite.roles block lists the scenes and reports valid_pct, anchor_valid_pct, gap_filled_pct, three_plus_obs_pct and mean_obs.
+
+It fills gaps. It does not guarantee better detections: see the measured results below.
+
+## Fragmented blobs: --merge-radius-m
+
+Candidate blobs (each already at least --min-area) whose nearest pixel centres are within the radius are merged; 20 m bridges a one-pixel gap on the 10 m grid, 0 disables. A clearly road-like strip (elongation >= 4) is only merged with another such strip, so a new road is not absorbed by the parcel beside it. Every candidate polygon carries merged_component_count. Merging is chain-like, so large radii can join separate features.
 
 ## Review queues, triage map and batch runs
 
@@ -144,6 +160,50 @@ The first Cluj run picked a 2026-11-08 persistence pass. Late-autumn phenology h
 
 Cluj candidates have not been visually verified. Treat them as review-queue items.
 
+### 4th area, 2nd SEA metro: Ho Chi Minh City (Thu Duc), bbox 106.815,10.820,106.850,10.852
+
+Run live with automatic scene selection: baseline 2024-01-27, target 2026-01-26, persistence 2026-03-17, all with 0% local cloud or shadow. 1,692 OSM highway ways, 359 KartaView photos fetched. **16 candidates: 8 Tier 1, 0 Tier 2, 8 Tier 3**, all classed as parcel (no unmapped-road corridor). [Triage map](examples/hcmc_thuduc/triage_map.html), [GeoJSON](examples/hcmc_thuduc/hcmc_thuduc_candidates.geojson), [summary](examples/hcmc_thuduc/hcmc_thuduc_summary.json).
+
+**These candidates have not been verified by a person.** Tier 1 means a KartaView photo taken after the baseline is nearby, not that the photo was checked.
+
+### Three geographies compared (single scene, 20 m merge)
+
+| | Jakarta PIK 2 | Jakarta Bekasi | Cluj-Napoca | HCMC Thu Duc |
+| --- | ---: | ---: | ---: | ---: |
+| Area, km2 | 11.7 | 7.6 | 20.2 | 13.5 |
+| OSM road length, km per km2 | 12.5 | 27.2 | 13.3 | 15.6 |
+| KartaView photos in bbox taken after baseline | 46 | 2 | 0 | 137 |
+| Newest KartaView photo seen | 2025-04-16 | 2026-04-17 | 2024-05-31 | 2026-05-07 |
+| Candidates (per km2) | 6 (0.51) | 10 (1.31) | 5 (0.25) | 16 (1.18) |
+| Tier 1 / 2 / 3 | 2 / 1 / 3 | 2 / 2 / 6 | 0 / 2 / 3 | 8 / 0 / 8 |
+
+Date pairs differ per area, so candidate density is not a like-for-like change rate. Photo counts come from a fetch that stops paging shortly before the baseline, so they are not all-time totals.
+
+### What v3's composite and merge did
+
+Merge at the default 20 m changed **nothing** in these four areas: 0 merged candidates. At 30 m, PIK 2 went from 6 to 5 (two nearby Tier 1 blobs became one 9,300 m2 candidate); Bekasi, Cluj and HCMC did not change.
+
+Composite (4 scenes) on clear anchor scenes had little or no gap to fill (0.0-0.44%) and still changed the candidate set:
+
+| Area | Single | Composite | Single candidates matched within 60 m |
+| --- | ---: | ---: | ---: |
+| PIK 2 | 6 | 8 | 5 |
+| Bekasi | 10 | 13 | 10 |
+| Cluj-Napoca | 5 | 4 | 1 |
+| HCMC, dry season | 16 | 15 | 13 |
+
+Cloudy-target stress test in HCMC (target pinned to 2026-09-13, 35.5% of the AOI masked), compared with a clear-target wet-season run (13 candidates, target 2026-10-28):
+
+| Target | Clear pixels | Candidates | Of the 13 reference candidates found |
+| --- | ---: | ---: | ---: |
+| Single cloudy scene | 64.5% | 2 | 1 |
+| 4 scenes, 30-day window | 91.7% | 2 | 1 |
+| 6 scenes, 60-day window | 100% | 15 | 10 |
+
+Read this carefully. The 60-day composite includes the reference's own clear 2026-10-28 scene and later passes, so its recovery cannot be credited to gap filling alone. The 30-day run filled 27% of the AOI and recovered nothing extra. Baseline and persistence composites also differ between rows. Agreement with another run is not accuracy.
+
+Use the composite when the best single scene is cloudy, check that three or more observations cover most of the AOI, and compare both queues. Outputs: [examples/composite/](examples/composite/).
+
 Sample outputs are in [examples/](examples/).
 
 ## Tests
@@ -153,11 +213,12 @@ pip install -e '.[test]'
 pytest -q
 ~~~
 
-The tests cover temporal KartaView filtering (including stale pre-baseline photos), SCL and water masking, OSM road-buffer masking, linearity and parcel-edge scoring, an end-to-end synthetic run, the GeoJSON output schema, the concurrent KartaView fetcher, Overpass failure handling, the exporters, the triage map and the batch runner. CI runs them on Python 3.11 to 3.13.
+The tests cover temporal KartaView filtering (including stale pre-baseline photos), SCL and water masking, OSM road-buffer masking, linearity and parcel-edge scoring, median compositing (gap filling, all-NaN pixels, coverage), fragment merging, CLI flags, an end-to-end synthetic run, the GeoJSON output schema, the concurrent KartaView fetcher, Overpass failure handling, the exporters, the triage map and the batch runner. CI runs them on Python 3.11 to 3.13.
 
 ## Limitations
 
 - Sentinel-2 is 10 m per pixel, so new subdivisions, cleared parcels and wide corridors are detectable, but 3-5 m alleys are not.
+- SCL misses thin haze, and a median only rejects it with three or more observations. A composite can also dilute a change that completed inside its window.
 - KartaView coverage is uneven. Where there is no post-baseline imagery, candidates stay at Tier 2 or 3 and the review action asks for a fresh capture.
 - Candidates are review leads, not confirmed map edits.
 

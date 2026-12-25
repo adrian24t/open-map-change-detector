@@ -1,0 +1,414 @@
+{
+ "generated": "2026-12-25 02:36",
+ "name": "hcmc_thuduc",
+ "params": {
+  "road_buffer": 20.0,
+  "min_area": 1500.0,
+  "z_thr": 2.5,
+  "kv_radius": 150.0,
+  "water_dilate": 2,
+  "persist": true,
+  "merge_radius": 20.0,
+  "linear_elong": 2.4,
+  "linear_max_width": 45.0,
+  "edge_gap_m": 30.0,
+  "edge_area_ratio": 1.5,
+  "edge_contact": 0.35,
+  "edge_surround": 0.45,
+  "edge_keep_elong": 4.0
+ },
+ "scenes": {
+  "baseline": "S2B_48PXT_20241013_0_L2A",
+  "target": "S2B_48PXT_20260913_0_L2A",
+  "persistence": "S2B_48PXT_20261122_0_L2A"
+ },
+ "dates": {
+  "baseline": "2024-10-13",
+  "target": "2026-10-13",
+  "persistence": "2026-12-22"
+ },
+ "osm_highway_ways": 1692,
+ "kartaview_photos_total": 359,
+ "normalisation_median_mad": {
+  "ndvi": [
+   0.0045,
+   0.1496
+  ],
+  "ndbi": [
+   -0.0259,
+   0.0809
+  ],
+  "bsi": [
+   -0.027,
+   0.0794
+  ]
+ },
+ "counts": {
+  "candidates": 2,
+  "tiers": {
+   "tier1": 1,
+   "tier2": 0,
+   "tier3": 1
+  },
+  "shape_classes": {
+   "linear_corridor": 0,
+   "parcel_edge": 0,
+   "parcel": 2
+  },
+  "kv_status": {
+   "post_baseline": 1,
+   "stale_kv_only": 0,
+   "none": 1
+  }
+ },
+ "merge": {
+  "radius_m": 20.0,
+  "components_before": 2,
+  "candidates_after": 2,
+  "merged_candidates": 0
+ },
+ "ablation": {
+  "a_raw": {
+   "components": 36,
+   "flagged_px": 91152,
+   "components_on_water_or_cloud": 7,
+   "components_mostly_on_mapped_roads": 8,
+   "component_reduction_vs_raw_pct": 0.0
+  },
+  "a2_raw_directional": {
+   "components": 94,
+   "flagged_px": 6626,
+   "components_on_water_or_cloud": 82,
+   "components_mostly_on_mapped_roads": 20,
+   "component_reduction_vs_raw_pct": -161.1
+  },
+  "b_masked": {
+   "components": 4,
+   "flagged_px": 79,
+   "components_on_water_or_cloud": 0,
+   "components_mostly_on_mapped_roads": 0,
+   "component_reduction_vs_raw_pct": 88.9
+  },
+  "c_unmapped": {
+   "components": 4,
+   "flagged_px": 69,
+   "components_on_water_or_cloud": 0,
+   "components_mostly_on_mapped_roads": 0,
+   "component_reduction_vs_raw_pct": 88.9
+  }
+ },
+ "candidates": [
+  {
+   "pixels": 15,
+   "area_m2": 1500.0,
+   "merged_component_count": 1,
+   "centroid_lon": 106.823304,
+   "centroid_lat": 10.82165,
+   "bbox_px": [
+    92,
+    335,
+    94,
+    339
+   ],
+   "skeleton_m": 96.6,
+   "mean_width_m": 15.5,
+   "pca_elongation": 1.73,
+   "elongation": 1.73,
+   "rect_aspect": 1.67,
+   "solidity": 1.0,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.561,
+   "d_ndbi": 0.301,
+   "d_bsi": 0.287,
+   "z_ndvi": -3.78,
+   "z_ndbi": 4.04,
+   "z_bsi": 3.96,
+   "strength": 7.88,
+   "dist_to_mapped_road_m": 38.3,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "post_baseline",
+   "kartaview_within_radius": 3,
+   "kartaview_post_baseline": 2,
+   "kartaview_stale": 1,
+   "kartaview_hits": [
+    {
+     "id": "2634501853",
+     "date": "2025-04-24",
+     "dist_m": 73.9,
+     "projection": "SPHERE",
+     "lat": "10.821687",
+     "lng": "106.822538",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2026/10/14/lth/11717933_329a1_6acf123c2b54f.jpg",
+     "sequence_id": "11717933",
+     "sequence_index": "0",
+     "temporal": "post_baseline"
+    },
+    {
+     "id": "2634501854",
+     "date": "2025-04-24",
+     "dist_m": 131.2,
+     "projection": "SPHERE",
+     "lat": "10.822253",
+     "lng": "106.822092",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2026/10/14/lth/11717934_dfb67_6acf12437f470.jpg",
+     "sequence_id": "11717934",
+     "sequence_index": "0",
+     "temporal": "post_baseline"
+    },
+    {
+     "id": "2543627577",
+     "date": "2024-06-11",
+     "dist_m": 148.5,
+     "projection": "SPHERE",
+     "lat": "10.82295",
+     "lng": "106.824147",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2025/3/6/lth/10561113_3c5e4_67c9648fb2ca4.jpg",
+     "sequence_id": "10561113",
+     "sequence_index": "0",
+     "temporal": "stale_pre_baseline"
+    }
+   ],
+   "tier": 1,
+   "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+   "score": 42.3,
+   "kv_coverage": "complete",
+   "rank": 1,
+   "id": "HCMCTHUDUC-01",
+   "review_priority": "P1",
+   "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+   "street_level_freshness": "fresh_post_baseline_capture",
+   "change_window": {
+    "after": "2024-10-13",
+    "by": "2026-10-13",
+    "confirmed_by": "2026-12-22"
+   },
+   "osm_status": "absent_from_osm_roads"
+  },
+  {
+   "pixels": 19,
+   "area_m2": 1900.0,
+   "merged_component_count": 1,
+   "centroid_lon": 106.839505,
+   "centroid_lat": 10.822782,
+   "bbox_px": [
+    268,
+    322,
+    272,
+    325
+   ],
+   "skeleton_m": 0.0,
+   "mean_width_m": 190.0,
+   "pca_elongation": 1.29,
+   "elongation": 1.29,
+   "rect_aspect": 1.25,
+   "solidity": 1.0,
+   "linear": false,
+   "shape_class": "parcel",
+   "d_ndvi": -0.431,
+   "d_ndbi": 0.334,
+   "d_bsi": 0.303,
+   "z_ndvi": -2.91,
+   "z_ndbi": 4.45,
+   "z_bsi": 4.16,
+   "strength": 7.38,
+   "dist_to_mapped_road_m": 200.0,
+   "edge_contact_frac": 0.0,
+   "surround_change_frac": null,
+   "edge_neighbour": null,
+   "kv_status": "none",
+   "kartaview_within_radius": 0,
+   "kartaview_post_baseline": 0,
+   "kartaview_stale": 0,
+   "kartaview_hits": [],
+   "tier": 3,
+   "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+   "score": 24.2,
+   "kv_coverage": "complete",
+   "rank": 2,
+   "id": "HCMCTHUDUC-02",
+   "review_priority": "P3",
+   "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+   "street_level_freshness": "no_kartaview_within_radius",
+   "change_window": {
+    "after": "2024-10-13",
+    "by": "2026-10-13",
+    "confirmed_by": "2026-12-22"
+   },
+   "osm_status": "absent_from_osm_roads"
+  }
+ ],
+ "bbox": [
+  106.815,
+  10.82,
+  106.85,
+  10.852
+ ],
+ "scene_selection": {
+  "mode": "pinned",
+  "baseline": {
+   "id": "S2B_48PXT_20241013_0_L2A",
+   "date": "2024-10-13",
+   "tile": "MGRS-48PXT",
+   "cloud_cover": 4.821768,
+   "bbox": [
+    106.51034014507316,
+    10.761105425348289,
+    106.92518686335073,
+    11.75478949615514
+   ],
+   "local_bad_frac": null,
+   "epsg": 32648
+  },
+  "target": {
+   "id": "S2B_48PXT_20260913_0_L2A",
+   "date": "2026-09-13",
+   "tile": "MGRS-48PXT",
+   "cloud_cover": 63.270062,
+   "bbox": [
+    106.510614,
+    10.761105,
+    106.925187,
+    11.754789
+   ],
+   "local_bad_frac": null,
+   "epsg": 32648
+  },
+  "persistence": {
+   "id": "S2B_48PXT_20261122_0_L2A",
+   "date": "2026-11-22",
+   "tile": "MGRS-48PXT",
+   "cloud_cover": 0.034978,
+   "bbox": [
+    106.512717,
+    10.761105,
+    106.925187,
+    11.754776
+   ],
+   "local_bad_frac": null,
+   "epsg": 32648
+  }
+ },
+ "osm_source": "https://overpass-api.de/api/interpreter",
+ "kartaview_fetch": {
+  "source": "https://api.kartaview.org/2.0/photo/",
+  "license": "CC BY-SA 4.0",
+  "since": "2024-10-13",
+  "grid_points": 36,
+  "pages_requested": 36,
+  "workers": 4,
+  "complete": true,
+  "failed_tiles": [],
+  "errors": [],
+  "elapsed_s": 11.8,
+  "fetched": "2026-12-25 02:33"
+ },
+ "composite": {
+  "requested_scenes": 6,
+  "window_days": 30,
+  "roles": {
+   "baseline": {
+    "scenes_used": 2,
+    "valid_pct": 100.0,
+    "anchor_valid_pct": 100.0,
+    "gap_filled_pct": 0.0,
+    "multi_obs_pct": 43.54,
+    "three_plus_obs_pct": 0.0,
+    "mean_obs": 1.44,
+    "scenes": [
+     {
+      "id": "S2B_48PXT_20241013_0_L2A",
+      "date": "2024-10-13",
+      "local_bad_frac": null
+     },
+     {
+      "id": "S2B_48PXT_20241003_0_L2A",
+      "date": "2024-10-03",
+      "local_bad_frac": 0.5646
+     }
+    ],
+    "first_date": "2024-10-03",
+    "last_date": "2024-10-13"
+   },
+   "target": {
+    "scenes_used": 4,
+    "valid_pct": 91.65,
+    "anchor_valid_pct": 64.52,
+    "gap_filled_pct": 27.13,
+    "multi_obs_pct": 70.98,
+    "three_plus_obs_pct": 38.27,
+    "mean_obs": 2.12,
+    "scenes": [
+     {
+      "id": "S2B_48PXT_20260913_0_L2A",
+      "date": "2026-09-13",
+      "local_bad_frac": null
+     },
+     {
+      "id": "S2A_48PXT_20260821_0_L2A",
+      "date": "2026-08-21",
+      "local_bad_frac": 0.4332
+     },
+     {
+      "id": "S2B_48PXT_20261013_1_L2A",
+      "date": "2026-10-13",
+      "local_bad_frac": 0.5055
+     },
+     {
+      "id": "S2C_48PXT_20260928_0_L2A",
+      "date": "2026-09-28",
+      "local_bad_frac": 0.5831
+     }
+    ],
+    "first_date": "2026-08-21",
+    "last_date": "2026-10-13"
+   },
+   "persistence": {
+    "scenes_used": 6,
+    "valid_pct": 100.0,
+    "anchor_valid_pct": 100.0,
+    "gap_filled_pct": 0.0,
+    "multi_obs_pct": 100.0,
+    "three_plus_obs_pct": 100.0,
+    "mean_obs": 5.14,
+    "scenes": [
+     {
+      "id": "S2B_48PXT_20261122_0_L2A",
+      "date": "2026-11-22",
+      "local_bad_frac": null
+     },
+     {
+      "id": "S2C_48PXT_20261217_0_L2A",
+      "date": "2026-12-17",
+      "local_bad_frac": 0.0
+     },
+     {
+      "id": "S2B_48PXT_20261212_0_L2A",
+      "date": "2026-12-12",
+      "local_bad_frac": 0.0
+     },
+     {
+      "id": "S2B_48PXT_20261222_0_L2A",
+      "date": "2026-12-22",
+      "local_bad_frac": 0.0014
+     },
+     {
+      "id": "S2C_48PXT_20261207_0_L2A",
+      "date": "2026-12-07",
+      "local_bad_frac": 0.3183
+     },
+     {
+      "id": "S2A_48PXT_20261129_0_L2A",
+      "date": "2026-11-29",
+      "local_bad_frac": 0.5365
+     }
+    ],
+    "first_date": "2026-11-22",
+    "last_date": "2026-12-22"
+   }
+  }
+ },
+ "runtime_s": 16.1
+}

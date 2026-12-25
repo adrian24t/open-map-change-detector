@@ -52,6 +52,14 @@ flowchart LR
 - **Rapid peri-urban expansion.** New subdivisions and cleared parcels show up as parcel candidates. New graded corridors show up as linear_corridor. Parcel rims are separated out as parcel_edge so they don't flood the road queue.
 - **Stale street imagery.** Photos older than the baseline are reported but never raise priority.
 
+## What v3 adds for Southeast Asian cities
+
+- **Cloudy passes.** --composite-scenes fills cloud and shadow gaps from neighbouring dates and reports how much it filled. In one HCMC wet-season stress test a 60-day, 6-scene composite recovered 10 of 13 candidates that a clear-target run found (the single cloudy scene found 1), but the window included that clear scene, and a 30-day composite recovered only 1. Treat it as a coverage tool to A/B test, not a proven accuracy gain.
+- **One task per feature.** --merge-radius-m and merged_component_count aim to stop one site becoming several review tasks. At the 20 m default it merged nothing in the four areas tested.
+- **2nd metro.** HCMC Thu Duc gave 16 candidates, 8 with a post-baseline KartaView photo nearby. None has been verified by a person, and none is a road corridor.
+
+A sensible pilot: have reviewers label the HCMC queue, then measure precision by tier and by single versus composite before any of it feeds a production queue.
+
 ## Suggested PM workflow
 
 1. Pick a growth corridor bbox and run: open-map-change run --name AOI --bbox ... --baseline-year 2024 --target-year 2026 --out-dir outputs/AOI

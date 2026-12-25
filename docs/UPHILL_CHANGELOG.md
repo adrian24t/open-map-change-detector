@@ -30,3 +30,22 @@ Each entry: what changed, what was measured, and why it matters to a map-making 
 - No human-verified ground truth. This is the main gap before quoting precision.
 - 10 m pixels still miss narrow alleys that matter for two-wheel routing.
 - MapRoulette output is a file; no challenge was created and nothing was uploaded to OpenStreetMap.
+
+# v2 to v3
+
+## 1. Multi-scene median composite (--composite-scenes, default 1)
+- Per-scene SCL masking, per-pixel nanmedian, coverage report; target and persistence windows never overlap.
+- Measured: on a 35.5%-masked HCMC target, 6 scenes over 60 days took clear pixels from 64.5% to 100% and candidates from 2 to 15 (10 of 13 from a clear-target run). A 30-day, 4-scene run reached 91.7% clear and stayed at 2 candidates.
+- So: coverage gain is real; detection gain is not proven. The 60-day result includes the reference's clear scene.
+- On clear anchors the candidate set still shifts (Cluj: only 1 of 5 matched), so the default stays single-scene.
+
+## 2. Fragment merge (--merge-radius-m, default 20)
+- Single-linkage on nearest pixel distance, road-like strips protected, merged_component_count on every candidate.
+- Measured: no merges at 20 m in PIK 2, Bekasi, Cluj or HCMC; one at 30 m in PIK 2. Precision was not measured.
+
+## 3. Ho Chi Minh City run and three-geography comparison
+- 16 candidates (8 Tier 1), 137 post-baseline KartaView photos in the bbox. Not verified by a person. Table in the README.
+
+## Still not done
+- No human-verified ground truth, for HCMC or anywhere else.
+- No haze or cloud model beyond SCL.

@@ -60,7 +60,7 @@ def test_all_ok_exits_zero(tmp_path):
 
 def test_shipped_example_config_is_valid():
     path = os.path.join(os.path.dirname(__file__), "..", "examples", "batch.json")
-    assert len(batch.load_config(path)) == 3
+    assert len(batch.load_config(path)) == 4
 
 
 def test_cli_batch_bad_config(tmp_path, capsys):
