@@ -1,0 +1,2433 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-01",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.822068,
+       10.821432
+      ],
+      [
+       106.822068,
+       10.821341
+      ],
+      [
+       106.821976,
+       10.821342
+      ],
+      [
+       106.821975,
+       10.821071
+      ],
+      [
+       106.82234,
+       10.821069
+      ],
+      [
+       106.822341,
+       10.821159
+      ],
+      [
+       106.822432,
+       10.821158
+      ],
+      [
+       106.822434,
+       10.82143
+      ],
+      [
+       106.822068,
+       10.821432
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 18,
+    "area_m2": 1800.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.822204,
+    "centroid_lat": 10.82125,
+    "bbox_px": [
+     79,
+     340,
+     83,
+     343
+    ],
+    "skeleton_m": 96.6,
+    "mean_width_m": 18.6,
+    "pca_elongation": 1.39,
+    "elongation": 1.39,
+    "rect_aspect": 1.25,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.419,
+    "d_ndbi": 0.252,
+    "d_bsi": 0.281,
+    "z_ndvi": -5.13,
+    "z_ndbi": 3.77,
+    "z_bsi": 4.55,
+    "strength": 9.68,
+    "dist_to_mapped_road_m": 38.3,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "post_baseline",
+    "kartaview_within_radius": 8,
+    "kartaview_post_baseline": 4,
+    "kartaview_stale": 4,
+    "kartaview_hits": [
+     {
+      "id": "2634501853",
+      "date": "2025-04-24",
+      "dist_m": 37.2,
+      "projection": "SPHERE",
+      "lat": "10.821687",
+      "lng": "106.822538",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/10/14/lth/11717933_329a1_6acf123c2b54f.jpg",
+      "sequence_id": "11717933",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2634501854",
+      "date": "2025-04-24",
+      "dist_m": 95.9,
+      "projection": "SPHERE",
+      "lat": "10.822253",
+      "lng": "106.822092",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/10/14/lth/11717934_dfb67_6acf12437f470.jpg",
+      "sequence_id": "11717934",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632098556",
+      "date": "2025-05-08",
+      "dist_m": 132.7,
+      "projection": "SPHERE",
+      "lat": "10.822047",
+      "lng": "106.821075",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/4/lth/11682173_34955_6a71dddeed073.jpg",
+      "sequence_id": "11682173",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632098551",
+      "date": "2025-05-08",
+      "dist_m": 139.9,
+      "projection": "SPHERE",
+      "lat": "10.821935",
+      "lng": "106.820918",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/4/lth/11682168_d7c07_6a71ddbf5ceee.jpg",
+      "sequence_id": "11682168",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632098553",
+      "date": "2024-06-11",
+      "dist_m": 72.6,
+      "projection": "SPHERE",
+      "lat": "10.821882",
+      "lng": "106.821678",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/4/lth/11682170_fa49d_6a71ddcc7a73a.jpg",
+      "sequence_id": "11682170",
+      "sequence_index": "0",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 1,
+    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+    "score": 65.54,
+    "kv_coverage": "complete",
+    "rank": 1,
+    "id": "HCMCTHUDUC-01",
+    "review_priority": "P1",
+    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+    "street_level_freshness": "fresh_post_baseline_capture",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.822204,
+     10.82125
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-01",
+    "role": "centroid",
+    "tier": 1,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-02",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.845115,
+       10.837024
+      ],
+      [
+       106.84511,
+       10.83621
+      ],
+      [
+       106.845019,
+       10.836211
+      ],
+      [
+       106.845016,
+       10.835849
+      ],
+      [
+       106.845108,
+       10.835849
+      ],
+      [
+       106.845107,
+       10.835758
+      ],
+      [
+       106.845199,
+       10.835758
+      ],
+      [
+       106.845199,
+       10.835848
+      ],
+      [
+       106.845565,
+       10.835846
+      ],
+      [
+       106.845566,
+       10.835936
+      ],
+      [
+       106.845749,
+       10.835935
+      ],
+      [
+       106.845748,
+       10.835845
+      ],
+      [
+       106.845839,
+       10.835844
+      ],
+      [
+       106.845839,
+       10.835754
+      ],
+      [
+       106.846113,
+       10.835752
+      ],
+      [
+       106.846114,
+       10.835843
+      ],
+      [
+       106.846205,
+       10.835842
+      ],
+      [
+       106.846206,
+       10.836023
+      ],
+      [
+       106.846298,
+       10.836023
+      ],
+      [
+       106.846301,
+       10.836565
+      ],
+      [
+       106.84621,
+       10.836565
+      ],
+      [
+       106.846211,
+       10.836746
+      ],
+      [
+       106.845936,
+       10.836748
+      ],
+      [
+       106.845937,
+       10.836838
+      ],
+      [
+       106.845663,
+       10.83684
+      ],
+      [
+       106.845663,
+       10.83693
+      ],
+      [
+       106.84548,
+       10.836931
+      ],
+      [
+       106.845481,
+       10.837022
+      ],
+      [
+       106.845115,
+       10.837024
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 151,
+    "area_m2": 15100.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.845642,
+    "centroid_lat": 10.836354,
+    "bbox_px": [
+     330,
+     166,
+     343,
+     179
+    ],
+    "skeleton_m": 193.1,
+    "mean_width_m": 78.2,
+    "pca_elongation": 1.16,
+    "elongation": 1.16,
+    "rect_aspect": 1.0,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.452,
+    "d_ndbi": 0.255,
+    "d_bsi": 0.28,
+    "z_ndvi": -5.51,
+    "z_ndbi": 3.82,
+    "z_bsi": 4.53,
+    "strength": 10.04,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "post_baseline",
+    "kartaview_within_radius": 1,
+    "kartaview_post_baseline": 1,
+    "kartaview_stale": 0,
+    "kartaview_hits": [
+     {
+      "id": "2623648760",
+      "date": "2025-04-23",
+      "dist_m": 115.7,
+      "projection": "SPHERE",
+      "lat": "10.834937",
+      "lng": "106.846668",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2025/8/26/lth/11585968_f8702_68ad3f5670130.jpg",
+      "sequence_id": "11585968",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     }
+    ],
+    "tier": 1,
+    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+    "score": 62.73,
+    "kv_coverage": "complete",
+    "rank": 2,
+    "id": "HCMCTHUDUC-02",
+    "review_priority": "P1",
+    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+    "street_level_freshness": "fresh_post_baseline_capture",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.845642,
+     10.836354
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-02",
+    "role": "centroid",
+    "tier": 1,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-03",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.847763,
+       10.836375
+      ],
+      [
+       106.847761,
+       10.836104
+      ],
+      [
+       106.847944,
+       10.836103
+      ],
+      [
+       106.847944,
+       10.836013
+      ],
+      [
+       106.848218,
+       10.836011
+      ],
+      [
+       106.84822,
+       10.836282
+      ],
+      [
+       106.848037,
+       10.836283
+      ],
+      [
+       106.848037,
+       10.836374
+      ],
+      [
+       106.847763,
+       10.836375
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 16,
+    "area_m2": 1600.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.84799,
+    "centroid_lat": 10.836193,
+    "bbox_px": [
+     360,
+     173,
+     364,
+     176
+    ],
+    "skeleton_m": 96.6,
+    "mean_width_m": 16.6,
+    "pca_elongation": 1.72,
+    "elongation": 1.72,
+    "rect_aspect": 1.25,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.39,
+    "d_ndbi": 0.227,
+    "d_bsi": 0.223,
+    "z_ndvi": -4.8,
+    "z_ndbi": 3.39,
+    "z_bsi": 3.61,
+    "strength": 8.47,
+    "dist_to_mapped_road_m": 90.0,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "post_baseline",
+    "kartaview_within_radius": 7,
+    "kartaview_post_baseline": 7,
+    "kartaview_stale": 0,
+    "kartaview_hits": [
+     {
+      "id": "2632139593",
+      "date": "2025-04-23",
+      "dist_m": 92.6,
+      "projection": "SPHERE",
+      "lat": "10.836255",
+      "lng": "106.84902",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/5/lth/11682745_9cd78_6a73052b301eb.jpg",
+      "sequence_id": "11682745",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632139600",
+      "date": "2025-04-23",
+      "dist_m": 95.2,
+      "projection": "SPHERE",
+      "lat": "10.836517",
+      "lng": "106.848997",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/5/lth/11682746_85170_6a7305313afb6.jpg",
+      "sequence_id": "11682746",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632139583",
+      "date": "2025-04-23",
+      "dist_m": 96.2,
+      "projection": "SPHERE",
+      "lat": "10.835992",
+      "lng": "106.84905",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/5/lth/11682744_4289f_6a7305246c38c.jpg",
+      "sequence_id": "11682744",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632139624",
+      "date": "2025-04-23",
+      "dist_m": 98.2,
+      "projection": "SPHERE",
+      "lat": "10.836533",
+      "lng": "106.84902",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/5/lth/11682748_2dcd2_6a73053f539db.jpg",
+      "sequence_id": "11682748",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2632139612",
+      "date": "2025-04-23",
+      "dist_m": 104.6,
+      "projection": "SPHERE",
+      "lat": "10.836428",
+      "lng": "106.84911",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/5/lth/11682747_06fca_6a73053865a38.jpg",
+      "sequence_id": "11682747",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     }
+    ],
+    "tier": 1,
+    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+    "score": 61.74,
+    "kv_coverage": "complete",
+    "rank": 3,
+    "id": "HCMCTHUDUC-03",
+    "review_priority": "P1",
+    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+    "street_level_freshness": "fresh_post_baseline_capture",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.84799,
+     10.836193
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-03",
+    "role": "centroid",
+    "tier": 1,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-04",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.823169,
+       10.821968
+      ],
+      [
+       106.823168,
+       10.821877
+      ],
+      [
+       106.823077,
+       10.821878
+      ],
+      [
+       106.823075,
+       10.821516
+      ],
+      [
+       106.823166,
+       10.821516
+      ],
+      [
+       106.823165,
+       10.821425
+      ],
+      [
+       106.823257,
+       10.821425
+      ],
+      [
+       106.823256,
+       10.821334
+      ],
+      [
+       106.823348,
+       10.821334
+      ],
+      [
+       106.823347,
+       10.821243
+      ],
+      [
+       106.823622,
+       10.821242
+      ],
+      [
+       106.823625,
+       10.821784
+      ],
+      [
+       106.823533,
+       10.821785
+      ],
+      [
+       106.823534,
+       10.821875
+      ],
+      [
+       106.823443,
+       10.821876
+      ],
+      [
+       106.823443,
+       10.821966
+      ],
+      [
+       106.823169,
+       10.821968
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 38,
+    "area_m2": 3800.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.823366,
+    "centroid_lat": 10.821614,
+    "bbox_px": [
+     91,
+     334,
+     96,
+     341
+    ],
+    "skeleton_m": 96.6,
+    "mean_width_m": 39.4,
+    "pca_elongation": 1.56,
+    "elongation": 1.56,
+    "rect_aspect": 1.33,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.49,
+    "d_ndbi": 0.255,
+    "d_bsi": 0.258,
+    "z_ndvi": -5.95,
+    "z_ndbi": 3.82,
+    "z_bsi": 4.17,
+    "strength": 10.18,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "post_baseline",
+    "kartaview_within_radius": 4,
+    "kartaview_post_baseline": 2,
+    "kartaview_stale": 2,
+    "kartaview_hits": [
+     {
+      "id": "2634501853",
+      "date": "2025-04-24",
+      "dist_m": 63.9,
+      "projection": "SPHERE",
+      "lat": "10.821687",
+      "lng": "106.822538",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/10/14/lth/11717933_329a1_6acf123c2b54f.jpg",
+      "sequence_id": "11717933",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2634501854",
+      "date": "2025-04-24",
+      "dist_m": 121.9,
+      "projection": "SPHERE",
+      "lat": "10.822253",
+      "lng": "106.822092",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/10/14/lth/11717934_dfb67_6acf12437f470.jpg",
+      "sequence_id": "11717934",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "2543627577",
+      "date": "2024-06-11",
+      "dist_m": 140.3,
+      "projection": "SPHERE",
+      "lat": "10.82295",
+      "lng": "106.824147",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2025/3/6/lth/10561113_3c5e4_67c9648fb2ca4.jpg",
+      "sequence_id": "10561113",
+      "sequence_index": "0",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "1260917025",
+      "date": "2019-03-18",
+      "dist_m": 148.1,
+      "projection": "SPHERE",
+      "lat": "10.822047",
+      "lng": "106.824897",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2021/3/25/lth/3476065_94963_605cd05704f3c.jpg",
+      "sequence_id": "3476065",
+      "sequence_index": "556",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 1,
+    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+    "score": 61.59,
+    "kv_coverage": "complete",
+    "rank": 4,
+    "id": "HCMCTHUDUC-04",
+    "review_priority": "P1",
+    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+    "street_level_freshness": "fresh_post_baseline_capture",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.823366,
+     10.821614
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-04",
+    "role": "centroid",
+    "tier": 1,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-05",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.827091,
+       10.820408
+      ],
+      [
+       106.827091,
+       10.820317
+      ],
+      [
+       106.826999,
+       10.820318
+      ],
+      [
+       106.826999,
+       10.820227
+      ],
+      [
+       106.826907,
+       10.820228
+      ],
+      [
+       106.826906,
+       10.819957
+      ],
+      [
+       106.82718,
+       10.819955
+      ],
+      [
+       106.82718,
+       10.820046
+      ],
+      [
+       106.827272,
+       10.820045
+      ],
+      [
+       106.827271,
+       10.819955
+      ],
+      [
+       106.827546,
+       10.819953
+      ],
+      [
+       106.827547,
+       10.820224
+      ],
+      [
+       106.827456,
+       10.820225
+      ],
+      [
+       106.827457,
+       10.820406
+      ],
+      [
+       106.827091,
+       10.820408
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 29,
+    "area_m2": 2900.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.827233,
+    "centroid_lat": 10.820162,
+    "bbox_px": [
+     133,
+     351,
+     139,
+     355
+    ],
+    "skeleton_m": 241.4,
+    "mean_width_m": 12.0,
+    "pca_elongation": 1.41,
+    "elongation": 1.41,
+    "rect_aspect": 1.4,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.349,
+    "d_ndbi": 0.281,
+    "d_bsi": 0.295,
+    "z_ndvi": -4.34,
+    "z_ndbi": 4.2,
+    "z_bsi": 4.79,
+    "strength": 9.13,
+    "dist_to_mapped_road_m": 60.0,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "post_baseline",
+    "kartaview_within_radius": 1,
+    "kartaview_post_baseline": 1,
+    "kartaview_stale": 0,
+    "kartaview_hits": [
+     {
+      "id": "2632069297",
+      "date": "2025-04-24",
+      "dist_m": 64.9,
+      "projection": "SPHERE",
+      "lat": "10.819415",
+      "lng": "106.827057",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/8/3/lth/11680726_5f478_6a704839093ab.jpg",
+      "sequence_id": "11680726",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     }
+    ],
+    "tier": 1,
+    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+    "score": 47.26,
+    "kv_coverage": "complete",
+    "rank": 5,
+    "id": "HCMCTHUDUC-05",
+    "review_priority": "P1",
+    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+    "street_level_freshness": "fresh_post_baseline_capture",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.827233,
+     10.820162
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-05",
+    "role": "centroid",
+    "tier": 1,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-06",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        106.82883,
+        10.835765
+       ],
+       [
+        106.828829,
+        10.835494
+       ],
+       [
+        106.82892,
+        10.835493
+       ],
+       [
+        106.828919,
+        10.835313
+       ],
+       [
+        106.829285,
+        10.83531
+       ],
+       [
+        106.829288,
+        10.835762
+       ],
+       [
+        106.82883,
+        10.835765
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        106.828461,
+        10.835225
+       ],
+       [
+        106.828459,
+        10.834773
+       ],
+       [
+        106.828824,
+        10.834771
+       ],
+       [
+        106.828825,
+        10.834861
+       ],
+       [
+        106.829099,
+        10.834859
+       ],
+       [
+        106.829101,
+        10.835221
+       ],
+       [
+        106.828827,
+        10.835223
+       ],
+       [
+        106.828826,
+        10.835132
+       ],
+       [
+        106.828735,
+        10.835133
+       ],
+       [
+        106.828736,
+        10.835223
+       ],
+       [
+        106.828461,
+        10.835225
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 54,
+    "area_m2": 5400.0,
+    "merged_component_count": 2,
+    "centroid_lon": 106.828872,
+    "centroid_lat": 10.835177,
+    "bbox_px": [
+     149,
+     181,
+     157,
+     191
+    ],
+    "skeleton_m": 193.1,
+    "mean_width_m": 28.0,
+    "pca_elongation": 2.29,
+    "elongation": 2.29,
+    "rect_aspect": 1.22,
+    "solidity": 0.91,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.345,
+    "d_ndbi": 0.211,
+    "d_bsi": 0.235,
+    "z_ndvi": -4.29,
+    "z_ndbi": 3.17,
+    "z_bsi": 3.79,
+    "strength": 8.08,
+    "dist_to_mapped_road_m": 40.0,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "post_baseline",
+    "kartaview_within_radius": 2,
+    "kartaview_post_baseline": 1,
+    "kartaview_stale": 1,
+    "kartaview_hits": [
+     {
+      "id": "2634346464",
+      "date": "2025-04-23",
+      "dist_m": 116.4,
+      "projection": "SPHERE",
+      "lat": "10.836512",
+      "lng": "106.82994",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2026/10/8/lth/11715083_4d568_6ac72dd28c2b4.jpg",
+      "sequence_id": "11715083",
+      "sequence_index": "0",
+      "temporal": "post_baseline"
+     },
+     {
+      "id": "1953931673",
+      "date": "2024-05-13",
+      "dist_m": 87.6,
+      "projection": "PLANE",
+      "lat": "10.835295",
+      "lng": "106.830038",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2024/5/13/lth/8925337_86b0b044d5a77e9c3857d96414d3330a.jpg",
+      "sequence_id": "8925337",
+      "sequence_index": "1347",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 1,
+    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
+    "score": 45.09,
+    "kv_coverage": "complete",
+    "rank": 6,
+    "id": "HCMCTHUDUC-06",
+    "review_priority": "P1",
+    "review_action": "Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map",
+    "street_level_freshness": "fresh_post_baseline_capture",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.828872,
+     10.835177
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-06",
+    "role": "centroid",
+    "tier": 1,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-07",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.848323,
+       10.823264
+      ],
+      [
+       106.848322,
+       10.823084
+      ],
+      [
+       106.84823,
+       10.823084
+      ],
+      [
+       106.84823,
+       10.822994
+      ],
+      [
+       106.848138,
+       10.822994
+      ],
+      [
+       106.848137,
+       10.822814
+      ],
+      [
+       106.848046,
+       10.822814
+      ],
+      [
+       106.848043,
+       10.822362
+      ],
+      [
+       106.848134,
+       10.822362
+      ],
+      [
+       106.848133,
+       10.822181
+      ],
+      [
+       106.848316,
+       10.82218
+      ],
+      [
+       106.848314,
+       10.821818
+      ],
+      [
+       106.848588,
+       10.821816
+      ],
+      [
+       106.848589,
+       10.821907
+      ],
+      [
+       106.84868,
+       10.821906
+      ],
+      [
+       106.848682,
+       10.822268
+      ],
+      [
+       106.848499,
+       10.822269
+      ],
+      [
+       106.848502,
+       10.822721
+      ],
+      [
+       106.848594,
+       10.82272
+      ],
+      [
+       106.848594,
+       10.822811
+      ],
+      [
+       106.848686,
+       10.82281
+      ],
+      [
+       106.848688,
+       10.823172
+      ],
+      [
+       106.848596,
+       10.823172
+      ],
+      [
+       106.848597,
+       10.823263
+      ],
+      [
+       106.848323,
+       10.823264
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 75,
+    "area_m2": 7500.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.848387,
+    "centroid_lat": 10.822564,
+    "bbox_px": [
+     364,
+     318,
+     370,
+     333
+    ],
+    "skeleton_m": 531.1,
+    "mean_width_m": 14.1,
+    "pca_elongation": 2.52,
+    "elongation": 2.52,
+    "rect_aspect": 2.29,
+    "solidity": 1.0,
+    "linear": true,
+    "shape_class": "linear_corridor",
+    "d_ndvi": -0.373,
+    "d_ndbi": 0.297,
+    "d_bsi": 0.292,
+    "z_ndvi": -4.6,
+    "z_ndbi": 4.45,
+    "z_bsi": 4.74,
+    "strength": 9.35,
+    "dist_to_mapped_road_m": 70.0,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": 0.15,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 2,
+    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+    "score": 66.67,
+    "kv_coverage": "complete",
+    "rank": 7,
+    "id": "HCMCTHUDUC-07",
+    "review_priority": "P2",
+    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.848387,
+     10.822564
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-07",
+    "role": "centroid",
+    "tier": 2,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-08",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.847184,
+       10.846322
+      ],
+      [
+       106.847183,
+       10.846142
+      ],
+      [
+       106.847274,
+       10.846141
+      ],
+      [
+       106.847274,
+       10.846051
+      ],
+      [
+       106.847548,
+       10.846049
+      ],
+      [
+       106.847546,
+       10.845778
+      ],
+      [
+       106.847821,
+       10.845776
+      ],
+      [
+       106.847823,
+       10.846138
+      ],
+      [
+       106.847549,
+       10.846139
+      ],
+      [
+       106.84755,
+       10.84632
+      ],
+      [
+       106.847184,
+       10.846322
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 23,
+    "area_m2": 2300.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.847538,
+    "centroid_lat": 10.846071,
+    "bbox_px": [
+     353,
+     63,
+     359,
+     68
+    ],
+    "skeleton_m": 241.4,
+    "mean_width_m": 9.5,
+    "pca_elongation": 2.52,
+    "elongation": 2.52,
+    "rect_aspect": 1.94,
+    "solidity": 1.0,
+    "linear": true,
+    "shape_class": "linear_corridor",
+    "d_ndvi": -0.315,
+    "d_ndbi": 0.29,
+    "d_bsi": 0.175,
+    "z_ndvi": -3.94,
+    "z_ndbi": 4.34,
+    "z_bsi": 2.81,
+    "strength": 8.28,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": 0.34,
+    "edge_neighbour": null,
+    "kv_status": "stale_kv_only",
+    "kartaview_within_radius": 1,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 1,
+    "kartaview_hits": [
+     {
+      "id": "1260917305",
+      "date": "2019-03-19",
+      "dist_m": 106.3,
+      "projection": "SPHERE",
+      "lat": "10.844875",
+      "lng": "106.847941",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2021/3/24/lth/3474629_65b88_605cd1b851c78.jpg",
+      "sequence_id": "3474629",
+      "sequence_index": "1813",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 2,
+    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
+    "score": 51.22,
+    "kv_coverage": "complete",
+    "rank": 8,
+    "id": "HCMCTHUDUC-08",
+    "review_priority": "P2",
+    "review_action": "Review next: linear unmapped-road candidate without fresh street-level imagery; request a street-level capture or check high-res imagery; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+    "street_level_freshness": "stale_pre_baseline_only",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.847538,
+     10.846071
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-08",
+    "role": "centroid",
+    "tier": 2,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-09",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.815852,
+       10.82174
+      ],
+      [
+       106.81585,
+       10.821378
+      ],
+      [
+       106.815941,
+       10.821378
+      ],
+      [
+       106.815941,
+       10.821287
+      ],
+      [
+       106.816032,
+       10.821287
+      ],
+      [
+       106.816031,
+       10.821106
+      ],
+      [
+       106.816123,
+       10.821105
+      ],
+      [
+       106.816123,
+       10.821196
+      ],
+      [
+       106.816306,
+       10.821195
+      ],
+      [
+       106.816308,
+       10.821466
+      ],
+      [
+       106.816216,
+       10.821466
+      ],
+      [
+       106.816218,
+       10.821737
+      ],
+      [
+       106.815852,
+       10.82174
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 25,
+    "area_m2": 2500.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.816075,
+    "centroid_lat": 10.821462,
+    "bbox_px": [
+     12,
+     337,
+     16,
+     343
+    ],
+    "skeleton_m": 144.8,
+    "mean_width_m": 17.3,
+    "pca_elongation": 1.66,
+    "elongation": 1.66,
+    "rect_aspect": 1.4,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.42,
+    "d_ndbi": 0.535,
+    "d_bsi": 0.462,
+    "z_ndvi": -5.14,
+    "z_ndbi": 8.01,
+    "z_bsi": 7.52,
+    "strength": 13.22,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 44.92,
+    "kv_coverage": "complete",
+    "rank": 9,
+    "id": "HCMCTHUDUC-09",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.816075,
+     10.821462
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-09",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-10",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        106.844409,
+        10.826271
+       ],
+       [
+        106.844406,
+        10.825819
+       ],
+       [
+        106.844224,
+        10.82582
+       ],
+       [
+        106.844221,
+        10.825458
+       ],
+       [
+        106.844038,
+        10.82546
+       ],
+       [
+        106.844037,
+        10.825279
+       ],
+       [
+        106.844129,
+        10.825278
+       ],
+       [
+        106.844128,
+        10.825097
+       ],
+       [
+        106.844676,
+        10.825094
+       ],
+       [
+        106.844678,
+        10.825456
+       ],
+       [
+        106.844953,
+        10.825454
+       ],
+       [
+        106.844954,
+        10.825725
+       ],
+       [
+        106.845046,
+        10.825725
+       ],
+       [
+        106.845044,
+        10.825454
+       ],
+       [
+        106.845319,
+        10.825452
+       ],
+       [
+        106.845319,
+        10.825542
+       ],
+       [
+        106.845411,
+        10.825542
+       ],
+       [
+        106.845411,
+        10.825632
+       ],
+       [
+        106.845503,
+        10.825632
+       ],
+       [
+        106.845503,
+        10.825722
+       ],
+       [
+        106.845412,
+        10.825723
+       ],
+       [
+        106.845413,
+        10.825903
+       ],
+       [
+        106.845321,
+        10.825904
+       ],
+       [
+        106.845323,
+        10.826175
+       ],
+       [
+        106.84514,
+        10.826176
+       ],
+       [
+        106.845141,
+        10.826267
+       ],
+       [
+        106.844409,
+        10.826271
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        106.845135,
+        10.825363
+       ],
+       [
+        106.845135,
+        10.825272
+       ],
+       [
+        106.84486,
+        10.825274
+       ],
+       [
+        106.844859,
+        10.825003
+       ],
+       [
+        106.84495,
+        10.825002
+       ],
+       [
+        106.844948,
+        10.824731
+       ],
+       [
+        106.845406,
+        10.824728
+       ],
+       [
+        106.845406,
+        10.824819
+       ],
+       [
+        106.845498,
+        10.824818
+       ],
+       [
+        106.845499,
+        10.825089
+       ],
+       [
+        106.845408,
+        10.82509
+       ],
+       [
+        106.845409,
+        10.825271
+       ],
+       [
+        106.845317,
+        10.825271
+       ],
+       [
+        106.845318,
+        10.825362
+       ],
+       [
+        106.845135,
+        10.825363
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 162,
+    "area_m2": 16200.0,
+    "merged_component_count": 2,
+    "centroid_lon": 106.844816,
+    "centroid_lat": 10.82559,
+    "bbox_px": [
+     320,
+     285,
+     335,
+     301
+    ],
+    "skeleton_m": 772.5,
+    "mean_width_m": 21.0,
+    "pca_elongation": 1.22,
+    "elongation": 1.22,
+    "rect_aspect": 1.06,
+    "solidity": 0.85,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.504,
+    "d_ndbi": 0.165,
+    "d_bsi": 0.239,
+    "z_ndvi": -6.1,
+    "z_ndbi": 2.47,
+    "z_bsi": 3.87,
+    "strength": 9.97,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 41.97,
+    "kv_coverage": "complete",
+    "rank": 10,
+    "id": "HCMCTHUDUC-10",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.844816,
+     10.82559
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-10",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-11",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.845693,
+       10.826806
+      ],
+      [
+       106.845692,
+       10.826715
+      ],
+      [
+       106.845418,
+       10.826717
+      ],
+      [
+       106.845417,
+       10.826626
+      ],
+      [
+       106.845234,
+       10.826628
+      ],
+      [
+       106.845234,
+       10.826537
+      ],
+      [
+       106.845051,
+       10.826538
+      ],
+      [
+       106.84505,
+       10.826448
+      ],
+      [
+       106.845233,
+       10.826447
+      ],
+      [
+       106.845233,
+       10.826356
+      ],
+      [
+       106.845324,
+       10.826356
+      ],
+      [
+       106.845324,
+       10.826265
+      ],
+      [
+       106.845689,
+       10.826263
+      ],
+      [
+       106.84569,
+       10.826354
+      ],
+      [
+       106.845964,
+       10.826352
+      ],
+      [
+       106.845965,
+       10.826442
+      ],
+      [
+       106.846148,
+       10.826441
+      ],
+      [
+       106.84615,
+       10.826803
+      ],
+      [
+       106.845693,
+       10.826806
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 47,
+    "area_m2": 4700.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.845676,
+    "centroid_lat": 10.826537,
+    "bbox_px": [
+     331,
+     279,
+     342,
+     284
+    ],
+    "skeleton_m": 482.8,
+    "mean_width_m": 9.7,
+    "pca_elongation": 2.33,
+    "elongation": 2.33,
+    "rect_aspect": 2.28,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.537,
+    "d_ndbi": 0.137,
+    "d_bsi": 0.235,
+    "z_ndvi": -6.48,
+    "z_ndbi": 2.05,
+    "z_bsi": 3.79,
+    "strength": 10.27,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 37.71,
+    "kv_coverage": "complete",
+    "rank": 11,
+    "id": "HCMCTHUDUC-11",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.845676,
+     10.826537
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-11",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-12",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.83352,
+       10.839986
+      ],
+      [
+       106.833519,
+       10.839895
+      ],
+      [
+       106.833428,
+       10.839896
+      ],
+      [
+       106.833426,
+       10.839625
+      ],
+      [
+       106.8337,
+       10.839623
+      ],
+      [
+       106.833701,
+       10.839714
+      ],
+      [
+       106.833884,
+       10.839713
+      ],
+      [
+       106.833885,
+       10.839984
+      ],
+      [
+       106.83352,
+       10.839986
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 17,
+    "area_m2": 1700.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.83365,
+    "centroid_lat": 10.839812,
+    "bbox_px": [
+     203,
+     134,
+     207,
+     137
+    ],
+    "skeleton_m": 144.8,
+    "mean_width_m": 11.7,
+    "pca_elongation": 1.54,
+    "elongation": 1.54,
+    "rect_aspect": 1.25,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.363,
+    "d_ndbi": 0.437,
+    "d_bsi": 0.414,
+    "z_ndvi": -4.5,
+    "z_ndbi": 6.54,
+    "z_bsi": 6.74,
+    "strength": 11.36,
+    "dist_to_mapped_road_m": 24.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "stale_kv_only",
+    "kartaview_within_radius": 2,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 2,
+    "kartaview_hits": [
+     {
+      "id": "1953932425",
+      "date": "2024-05-13",
+      "dist_m": 43.4,
+      "projection": "PLANE",
+      "lat": "10.840311",
+      "lng": "106.833435",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2024/5/13/lth/8925337_2ec068f26ee0a65ab9e35953d51349ed.jpg",
+      "sequence_id": "8925337",
+      "sequence_index": "1394",
+      "temporal": "stale_pre_baseline"
+     },
+     {
+      "id": "1953932569",
+      "date": "2024-05-13",
+      "dist_m": 131.8,
+      "projection": "PLANE",
+      "lat": "10.84077",
+      "lng": "106.834703",
+      "thumb": "https://storage13.openstreetcam.org/files/photo/2024/5/13/lth/8925337_10d1c4392ee6f84f320b047ba4e757db.jpg",
+      "sequence_id": "8925337",
+      "sequence_index": "1403",
+      "temporal": "stale_pre_baseline"
+     }
+    ],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 36.7,
+    "kv_coverage": "complete",
+    "rank": 12,
+    "id": "HCMCTHUDUC-12",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture",
+    "street_level_freshness": "stale_pre_baseline_only",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.83365,
+     10.839812
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-12",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-13",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.847701,
+       10.826251
+      ],
+      [
+       106.847699,
+       10.82589
+      ],
+      [
+       106.848064,
+       10.825887
+      ],
+      [
+       106.848066,
+       10.826159
+      ],
+      [
+       106.847975,
+       10.826159
+      ],
+      [
+       106.847975,
+       10.82625
+      ],
+      [
+       106.847701,
+       10.826251
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 15,
+    "area_m2": 1500.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.847873,
+    "centroid_lat": 10.82606,
+    "bbox_px": [
+     360,
+     285,
+     363,
+     288
+    ],
+    "skeleton_m": 96.6,
+    "mean_width_m": 15.5,
+    "pca_elongation": 1.15,
+    "elongation": 1.15,
+    "rect_aspect": 1.0,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.449,
+    "d_ndbi": 0.27,
+    "d_bsi": 0.306,
+    "z_ndvi": -5.48,
+    "z_ndbi": 4.04,
+    "z_bsi": 4.96,
+    "strength": 10.44,
+    "dist_to_mapped_road_m": 140.0,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 33.16,
+    "kv_coverage": "complete",
+    "rank": 13,
+    "id": "HCMCTHUDUC-13",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.847873,
+     10.82606
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-13",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-14",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.826336,
+       10.831622
+      ],
+      [
+       106.826335,
+       10.83135
+      ],
+      [
+       106.826426,
+       10.83135
+      ],
+      [
+       106.826425,
+       10.831259
+      ],
+      [
+       106.826517,
+       10.831259
+      ],
+      [
+       106.826516,
+       10.831168
+      ],
+      [
+       106.826791,
+       10.831167
+      ],
+      [
+       106.826792,
+       10.831348
+      ],
+      [
+       106.826883,
+       10.831347
+      ],
+      [
+       106.826885,
+       10.831618
+      ],
+      [
+       106.826336,
+       10.831622
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 25,
+    "area_m2": 2500.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.826615,
+    "centroid_lat": 10.831423,
+    "bbox_px": [
+     126,
+     227,
+     131,
+     231
+    ],
+    "skeleton_m": 96.6,
+    "mean_width_m": 25.9,
+    "pca_elongation": 1.19,
+    "elongation": 1.19,
+    "rect_aspect": 1.2,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.373,
+    "d_ndbi": 0.25,
+    "d_bsi": 0.267,
+    "z_ndvi": -4.61,
+    "z_ndbi": 3.74,
+    "z_bsi": 4.33,
+    "strength": 8.98,
+    "dist_to_mapped_road_m": 44.1,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 30.51,
+    "kv_coverage": "complete",
+    "rank": 14,
+    "id": "HCMCTHUDUC-14",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.826615,
+     10.831423
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-14",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "HCMCTHUDUC-15",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       106.847583,
+       10.821913
+      ],
+      [
+       106.84758,
+       10.821461
+      ],
+      [
+       106.847854,
+       10.821459
+      ],
+      [
+       106.847857,
+       10.821911
+      ],
+      [
+       106.847583,
+       10.821913
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "pixels": 15,
+    "area_m2": 1500.0,
+    "merged_component_count": 1,
+    "centroid_lon": 106.847719,
+    "centroid_lat": 10.821686,
+    "bbox_px": [
+     359,
+     333,
+     361,
+     337
+    ],
+    "skeleton_m": 96.6,
+    "mean_width_m": 15.5,
+    "pca_elongation": 1.73,
+    "elongation": 1.73,
+    "rect_aspect": 1.67,
+    "solidity": 1.0,
+    "linear": false,
+    "shape_class": "parcel",
+    "d_ndvi": -0.383,
+    "d_ndbi": 0.28,
+    "d_bsi": 0.282,
+    "z_ndvi": -4.72,
+    "z_ndbi": 4.19,
+    "z_bsi": 4.58,
+    "strength": 9.3,
+    "dist_to_mapped_road_m": 38.3,
+    "edge_contact_frac": 0.0,
+    "surround_change_frac": null,
+    "edge_neighbour": null,
+    "kv_status": "none",
+    "kartaview_within_radius": 0,
+    "kartaview_post_baseline": 0,
+    "kartaview_stale": 0,
+    "kartaview_hits": [],
+    "tier": 3,
+    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
+    "score": 29.54,
+    "kv_coverage": "complete",
+    "rank": 15,
+    "id": "HCMCTHUDUC-15",
+    "review_priority": "P3",
+    "review_action": "Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass",
+    "street_level_freshness": "no_kartaview_within_radius",
+    "change_window": {
+     "after": "2024-11-22",
+     "by": "2026-11-09",
+     "confirmed_by": "2026-12-22"
+    },
+    "osm_status": "absent_from_osm_roads",
+    "aoi": "hcmc_thuduc"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.847719,
+     10.821686
+    ]
+   },
+   "properties": {
+    "id": "HCMCTHUDUC-15",
+    "role": "centroid",
+    "tier": 3,
+    "aoi": "hcmc_thuduc"
+   }
+  }
+ ]
+}

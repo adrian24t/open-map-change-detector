@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ho Chi Minh City, Thu Duc: map change triage</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+html,body{height:100%;margin:0;font:14px/1.4 system-ui,sans-serif}
+#app{display:flex;height:100%}
+aside{width:320px;overflow:auto;border-right:1px solid #ddd;padding:12px;box-sizing:border-box}
+#map{flex:1}
+h1{font-size:16px;margin:0 0 4px}
+fieldset{border:0;padding:0;margin:8px 0}
+legend{font-weight:600}
+label{display:inline-block;margin-right:8px}
+.item{display:block;width:100%;text-align:left;border:1px solid #ddd;border-left-width:6px;background:#fff;
+      border-radius:4px;padding:6px 8px;margin:4px 0;cursor:pointer;font:inherit}
+.note{color:#666;font-size:12px}
+.pop a{display:inline-block;margin-right:10px}
+@media (max-width:700px){#app{flex-direction:column-reverse}aside{width:100%;height:45%;border-right:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+  <h1>Ho Chi Minh City, Thu Duc: map change triage</h1>
+  <div class="note">Unverified satellite signals. Check before editing any map.</div>
+  <div id="filters"></div>
+  <div id="count" class="note"></div>
+  <div id="list"></div>
+</aside>
+<div id="map"></div>
+</div>
+<script id="data" type="application/json">[{"id":"HCMCTHUDUC-02","aoi":"hcmc_thuduc","tier":1,"shape_class":"parcel","area_m2":14900.0,"elongation":1.45,"strength":12.53,"score":118.96,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","rank":1,"priority":"P1","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.823216,"lon":106.829558,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.823216/106.829558","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.828384\u0026right=106.830770\u0026top=10.824460\u0026bottom=10.822022","kartaview":"https://kartaview.org/details/11712138/0/track-info","geometry":{"type":"Polygon","coordinates":[[[106.829216,10.823921],[106.829215,10.82383],[106.829124,10.823831],[106.829123,10.82365],[106.829031,10.823651],[106.829031,10.82356],[106.829122,10.82356],[106.829121,10.823379],[106.829212,10.823378],[106.82921,10.823017],[106.828936,10.823018],[106.828933,10.822566],[106.829847,10.822561],[106.829848,10.822651],[106.829939,10.822651],[106.829941,10.822832],[106.830032,10.822831],[106.830034,10.823102],[106.829942,10.823103],[106.829943,10.823193],[106.829851,10.823194],[106.829852,10.823284],[106.829943,10.823284],[106.829944,10.823374],[106.830127,10.823373],[106.830127,10.823463],[106.830219,10.823463],[106.830221,10.823824],[106.829672,10.823828],[106.829673,10.823918],[106.829581,10.823918],[106.829581,10.823828],[106.829307,10.82383],[106.829307,10.82392],[106.829216,10.823921]],[[106.829488,10.823648],[106.82958,10.823647],[106.829579,10.823557],[106.829488,10.823557],[106.829488,10.823648]]]}},{"id":"HCMCTHUDUC-01","aoi":"hcmc_thuduc","tier":1,"shape_class":"parcel","area_m2":12800.0,"elongation":2.05,"strength":13.41,"score":125.3,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","rank":2,"priority":"P1","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.821048,"lon":106.822674,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.821048/106.822674","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.821243\u0026right=106.824262\u0026top=10.822148\u0026bottom=10.819893","kartaview":"https://kartaview.org/details/11717933/0/track-info","geometry":{"type":"Polygon","coordinates":[[[106.822709,10.821609],[106.822709,10.821518],[106.822617,10.821519],[106.822617,10.821429],[106.822525,10.821429],[106.822526,10.821519],[106.822343,10.821521],[106.822343,10.82143],[106.821977,10.821432],[106.821976,10.821342],[106.821793,10.821343],[106.821792,10.821072],[106.821883,10.821071],[106.821883,10.820981],[106.821974,10.82098],[106.821974,10.82089],[106.822248,10.820888],[106.822247,10.820798],[106.822522,10.820796],[106.82252,10.820616],[106.822886,10.820613],[106.822886,10.820523],[106.822977,10.820522],[106.822977,10.820432],[106.823068,10.820432],[106.823069,10.820522],[106.82316,10.820521],[106.823161,10.820612],[106.823252,10.820611],[106.823253,10.820792],[106.823345,10.820791],[106.823345,10.820882],[106.823436,10.820881],[106.823437,10.820972],[106.823528,10.820971],[106.823529,10.821062],[106.82362,10.821061],[106.823621,10.821151],[106.823712,10.821151],[106.823713,10.821241],[106.823347,10.821243],[106.823347,10.821153],[106.823255,10.821154],[106.823255,10.821063],[106.823072,10.821064],[106.823072,10.821155],[106.822981,10.821155],[106.822981,10.821246],[106.82289,10.821246],[106.822891,10.821427],[106.8228,10.821427],[106.822801,10.821608],[106.822709,10.821609]]]}},{"id":"HCMCTHUDUC-04","aoi":"hcmc_thuduc","tier":1,"shape_class":"parcel","area_m2":6900.0,"elongation":2.33,"strength":11.03,"score":71.56,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","rank":3,"priority":"P1","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.835312,"lon":106.82891,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.835312/106.828910","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.827910\u0026right=106.829929\u0026top=10.836394\u0026bottom=10.834232","kartaview":"https://kartaview.org/details/8925337/1347/track-info","geometry":{"type":"Polygon","coordinates":[[[106.828831,10.835855],[106.828827,10.835223],[106.828736,10.835223],[106.828736,10.835314],[106.828462,10.835315],[106.828459,10.834773],[106.828733,10.834771],[106.828733,10.834862],[106.829099,10.834859],[106.829102,10.835311],[106.829193,10.835311],[106.829194,10.835401],[106.829285,10.835401],[106.829286,10.835582],[106.829378,10.835581],[106.82938,10.835852],[106.828831,10.835855]]]}},{"id":"HCMCTHUDUC-03","aoi":"hcmc_thuduc","tier":1,"shape_class":"parcel","area_m2":4700.0,"elongation":1.54,"strength":15.37,"score":84.38,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","rank":4,"priority":"P1","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.820187,"lon":106.827254,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.820187/106.827254","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.826265\u0026right=106.828279\u0026top=10.821038\u0026bottom=10.819413","kartaview":"https://kartaview.org/details/11680726/0/track-info","geometry":{"type":"Polygon","coordinates":[[[106.827,10.820499],[106.826999,10.820318],[106.826908,10.820318],[106.826907,10.820228],[106.826816,10.820229],[106.826814,10.819957],[106.827729,10.819952],[106.82773,10.820133],[106.827638,10.820133],[106.827639,10.820314],[106.827456,10.820315],[106.827458,10.820496],[106.827,10.820499]]]}},{"id":"HCMCTHUDUC-08","aoi":"hcmc_thuduc","tier":1,"shape_class":"parcel","area_m2":2400.0,"elongation":1.43,"strength":7.88,"score":45.01,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","rank":5,"priority":"P1","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.846484,"lon":106.835262,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.846484/106.835262","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.834473\u0026right=106.836029\u0026top=10.847295\u0026bottom=10.845673","kartaview":"https://kartaview.org/details/8925337/1479/track-info","geometry":{"type":"Polygon","coordinates":[[[106.835116,10.846756],[106.835115,10.846666],[106.835024,10.846666],[106.835022,10.846395],[106.835113,10.846395],[106.835113,10.846304],[106.835204,10.846304],[106.835204,10.846213],[106.835478,10.846212],[106.83548,10.846573],[106.835389,10.846574],[106.83539,10.846755],[106.835116,10.846756]]]}},{"id":"HCMCTHUDUC-06","aoi":"hcmc_thuduc","tier":1,"shape_class":"parcel","area_m2":1900.0,"elongation":1.29,"strength":7.92,"score":54.01,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","rank":6,"priority":"P1","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.840607,"lon":106.841472,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.840607/106.841472","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.840746\u0026right=106.842212\u0026top=10.841382\u0026bottom=10.839850","kartaview":"https://kartaview.org/details/11712834/0/track-info","geometry":{"type":"Polygon","coordinates":[[[106.841298,10.840843],[106.841295,10.840392],[106.841661,10.840389],[106.841663,10.840751],[106.841572,10.840751],[106.841572,10.840842],[106.841298,10.840843]]]}},{"id":"HCMCTHUDUC-07","aoi":"hcmc_thuduc","tier":1,"shape_class":"parcel","area_m2":1900.0,"elongation":1.29,"strength":9.41,"score":46.13,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","rank":7,"priority":"P1","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.847913,"lon":106.816917,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.847913/106.816917","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.816191\u0026right=106.817658\u0026top=10.848670\u0026bottom=10.847138","kartaview":"https://kartaview.org/details/8925337/1777/track-info","geometry":{"type":"Polygon","coordinates":[[[106.816743,10.848131],[106.81674,10.847679],[106.817014,10.847677],[106.817015,10.847768],[106.817106,10.847767],[106.817109,10.848129],[106.816743,10.848131]]]}},{"id":"HCMCTHUDUC-05","aoi":"hcmc_thuduc","tier":1,"shape_class":"parcel","area_m2":1600.0,"elongation":1.0,"strength":10.05,"score":60.7,"kv_status":"post_baseline","kv_coverage":"complete","review_action":"Review first: confirm the change on post-baseline street-level imagery, then conflate into the base map","rank":8,"priority":"P1","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.834695,"lon":106.826355,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.834695/106.826355","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.825622\u0026right=106.827088\u0026top=10.835416\u0026bottom=10.833974","kartaview":"https://kartaview.org/details/11691720/0/track-info","geometry":{"type":"Polygon","coordinates":[[[106.826173,10.834877],[106.826171,10.834515],[106.826537,10.834513],[106.826539,10.834875],[106.826173,10.834877]]]}},{"id":"HCMCTHUDUC-11","aoi":"hcmc_thuduc","tier":3,"shape_class":"parcel","area_m2":4200.0,"elongation":1.21,"strength":12.15,"score":44.02,"kv_status":"stale_kv_only","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture","rank":9,"priority":"P3","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.846214,"lon":106.847715,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.846214/106.847715","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.846906\u0026right=106.848557\u0026top=10.847131\u0026bottom=10.845328","kartaview":"https://kartaview.org/details/3474629/1813/track-info","geometry":{"type":"Polygon","coordinates":[[[106.84746,10.846592],[106.847455,10.845869],[106.847821,10.845867],[106.847822,10.845957],[106.848005,10.845956],[106.848008,10.846498],[106.847642,10.846501],[106.847643,10.846591],[106.84746,10.846592]]]}},{"id":"HCMCTHUDUC-10","aoi":"hcmc_thuduc","tier":3,"shape_class":"parcel","area_m2":2500.0,"elongation":1.05,"strength":13.24,"score":44.99,"kv_status":"stale_kv_only","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass; nearby KartaView imagery predates the baseline, so schedule a fresh capture","rank":10,"priority":"P3","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.829328,"lon":106.816335,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.829328/106.816335","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.815531\u0026right=106.817179\u0026top=10.830141\u0026bottom=10.828519","kartaview":"https://kartaview.org/details/3918321/0/track-info","geometry":{"type":"Polygon","coordinates":[[[106.816174,10.829602],[106.816173,10.829422],[106.816081,10.829422],[106.81608,10.829151],[106.816263,10.82915],[106.816262,10.829059],[106.816445,10.829058],[106.816445,10.829149],[106.816537,10.829148],[106.816537,10.829239],[106.816629,10.829238],[106.81663,10.829419],[106.816447,10.82942],[106.816448,10.829601],[106.816174,10.829602]]]}},{"id":"HCMCTHUDUC-09","aoi":"hcmc_thuduc","tier":3,"shape_class":"parcel","area_m2":9100.0,"elongation":1.54,"strength":12.54,"score":49.65,"kv_status":"none","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass","rank":11,"priority":"P3","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.828288,"lon":106.843739,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.828288/106.843739","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.842773\u0026right=106.844694\u0026top=10.829436\u0026bottom=10.827180","kartaview":"https://kartaview.org/map/@10.828288,106.843739,17z","geometry":{"type":"Polygon","coordinates":[[[106.843602,10.828897],[106.843602,10.828807],[106.84351,10.828807],[106.843509,10.828627],[106.843418,10.828627],[106.843417,10.828537],[106.843326,10.828537],[106.843322,10.827905],[106.843596,10.827903],[106.843596,10.827813],[106.843687,10.827812],[106.843686,10.827722],[106.844144,10.827719],[106.844145,10.82799],[106.844054,10.827991],[106.844059,10.828804],[106.843967,10.828805],[106.843968,10.828895],[106.843602,10.828897]]]}},{"id":"HCMCTHUDUC-14","aoi":"hcmc_thuduc","tier":3,"shape_class":"parcel","area_m2":4700.0,"elongation":1.46,"strength":8.7,"score":31.95,"kv_status":"none","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass","rank":12,"priority":"P3","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.824925,"lon":106.845203,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.824925/106.845203","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.844310\u0026right=106.846048\u0026top=10.825813\u0026bottom=10.824008","kartaview":"https://kartaview.org/map/@10.824925,106.845203,17z","geometry":{"type":"Polygon","coordinates":[[[106.84486,10.825274],[106.844859,10.825003],[106.84495,10.825002],[106.844948,10.824731],[106.84504,10.82473],[106.845039,10.82455],[106.845496,10.824547],[106.845499,10.825089],[106.845408,10.82509],[106.845409,10.825271],[106.84486,10.825274]]]}},{"id":"HCMCTHUDUC-15","aoi":"hcmc_thuduc","tier":3,"shape_class":"parcel","area_m2":2200.0,"elongation":2.29,"strength":9.33,"score":31.18,"kv_status":"none","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass","rank":13,"priority":"P3","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.826934,"lon":106.841446,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.826934/106.841446","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.840572\u0026right=106.842311\u0026top=10.827643\u0026bottom=10.826200","kartaview":"https://kartaview.org/map/@10.826934,106.841446,17z","geometry":{"type":"Polygon","coordinates":[[[106.841122,10.827104],[106.841121,10.826833],[106.841486,10.826831],[106.841486,10.82674],[106.84176,10.826739],[106.841762,10.82701],[106.841579,10.827011],[106.84158,10.827101],[106.841122,10.827104]]]}},{"id":"HCMCTHUDUC-13","aoi":"hcmc_thuduc","tier":3,"shape_class":"parcel","area_m2":1800.0,"elongation":2.09,"strength":10.37,"score":33.76,"kv_status":"none","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass","rank":14,"priority":"P3","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.823905,"lon":106.839365,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.823905/106.839365","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.838541\u0026right=106.840190\u0026top=10.824582\u0026bottom=10.823229","kartaview":"https://kartaview.org/map/@10.823905,106.839365,17z","geometry":{"type":"Polygon","coordinates":[[[106.839092,10.824043],[106.83909,10.823772],[106.839639,10.823768],[106.839641,10.824039],[106.839092,10.824043]]]}},{"id":"HCMCTHUDUC-16","aoi":"hcmc_thuduc","tier":3,"shape_class":"parcel","area_m2":1600.0,"elongation":1.28,"strength":8.07,"score":25.86,"kv_status":"none","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass","rank":15,"priority":"P3","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.821418,"lon":106.815696,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.821418/106.815696","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.814935\u0026right=106.816401\u0026top=10.822189\u0026bottom=10.820658","kartaview":"https://kartaview.org/map/@10.821418,106.815696,17z","geometry":{"type":"Polygon","coordinates":[[[106.815669,10.82165],[106.815668,10.82156],[106.815485,10.821561],[106.815484,10.82138],[106.815576,10.82138],[106.815575,10.821199],[106.815849,10.821197],[106.815852,10.821649],[106.815669,10.82165]]]}},{"id":"HCMCTHUDUC-12","aoi":"hcmc_thuduc","tier":3,"shape_class":"parcel","area_m2":1500.0,"elongation":1.15,"strength":11.11,"score":35.29,"kv_status":"none","kv_coverage":"complete","review_action":"Watch / batch review: parcel clearing, earthwork or parcel-edge strip; re-check on the next pass","rank":16,"priority":"P3","change_after":"2024-01-27","change_by":"2026-01-26","lat":10.83787,"lon":106.841197,"osm_id_editor":"https://www.openstreetmap.org/edit?editor=id#map=17/10.837870/106.841197","josm_remote":"http://127.0.0.1:8111/load_and_zoom?left=106.840456\u0026right=106.841921\u0026top=10.838582\u0026bottom=10.837140","kartaview":"https://kartaview.org/map/@10.837870,106.841197,17z","geometry":{"type":"Polygon","coordinates":[[[106.841006,10.838043],[106.841005,10.837772],[106.841096,10.837771],[106.841096,10.837681],[106.84137,10.837679],[106.841372,10.838041],[106.841006,10.838043]]]}}]</script>
+<script>
+(function () {
+  "use strict";
+  var items = JSON.parse(document.getElementById("data").textContent);
+  var COLORS = {P1: "#d7191c", P2: "#fd8d00", P3: "#2c7bb6"};
+  var satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics"});
+  var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"});
+  var map = L.map("map", {layers: [satellite]}).setView([0, 0], 2);
+  L.control.layers({"Satellite": satellite, "OpenStreetMap": osm}).addTo(map);
+
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text !== undefined) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function link(label, href) {
+    var a = el("a", label);
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    return a;
+  }
+  function popup(c) {
+    var box = el("div", undefined, "pop");
+    box.appendChild(el("strong", c.priority + " · " + c.id));
+    [c.shape_class + ", " + Math.round(c.area_m2) + " m²",
+     "Change window: " + (c.change_after || "?") + " to " + (c.change_by || "?"),
+     "Street level: " + c.kv_status + (c.kv_coverage === "partial" ? " (coverage incomplete)" : ""),
+     c.review_action || ""].forEach(function (t) { box.appendChild(el("div", t)); });
+    var links = el("div");
+    links.appendChild(link("iD editor", c.osm_id_editor));
+    links.appendChild(link("JOSM", c.josm_remote));
+    links.appendChild(link("KartaView", c.kartaview));
+    box.appendChild(links);
+    return box;
+  }
+
+  items.forEach(function (c) {
+    var style = {color: COLORS[c.priority] || "#666", weight: 3, fillOpacity: 0.25};
+    c.layer = L.featureGroup([
+      L.geoJSON(c.geometry, {style: style}),
+      L.circleMarker([c.lat, c.lon], Object.assign({radius: 6}, style))
+    ]).bindPopup(popup(c));
+  });
+
+  var FIELDS = [["priority", "Priority"], ["shape_class", "Type"], ["kv_status", "Street-level freshness"], ["aoi", "Area"]];
+  var active = {};
+  FIELDS.forEach(function (f) {
+    var values = items.map(function (c) { return String(c[f[0]]); })
+      .filter(function (v, i, all) { return all.indexOf(v) === i; }).sort();
+    active[f[0]] = new Set(values);
+    var set = el("fieldset");
+    set.appendChild(el("legend", f[1]));
+    values.forEach(function (v) {
+      var lab = el("label"), box = el("input");
+      box.type = "checkbox"; box.checked = true; box.dataset.field = f[0]; box.value = v;
+      box.addEventListener("change", function () {
+        if (box.checked) active[f[0]].add(v); else active[f[0]].delete(v);
+        render(false);
+      });
+      lab.appendChild(box); lab.appendChild(document.createTextNode(" " + v));
+      set.appendChild(lab);
+    });
+    document.getElementById("filters").appendChild(set);
+  });
+
+  function render(fit) {
+    var list = document.getElementById("list"), bounds = L.latLngBounds([]), shown = 0;
+    list.textContent = "";
+    items.forEach(function (c) {
+      var on = FIELDS.every(function (f) { return active[f[0]].has(String(c[f[0]])); });
+      if (!on) { map.removeLayer(c.layer); return; }
+      shown += 1;
+      c.layer.addTo(map);
+      bounds.extend(c.layer.getBounds());
+      var b = el("button", c.rank + ". " + c.priority + " " + c.id + " · " + c.shape_class + " · " +
+                 Math.round(c.area_m2) + " m²", "item");
+      b.style.borderLeftColor = COLORS[c.priority] || "#666";
+      b.addEventListener("click", function () {
+        map.setView([c.lat, c.lon], 17);
+        c.layer.openPopup([c.lat, c.lon]);
+      });
+      list.appendChild(b);
+    });
+    document.getElementById("count").textContent = shown + " of " + items.length + " candidates";
+    if (fit && bounds.isValid()) map.fitBounds(bounds.pad(0.1));
+  }
+  render(true);
+})();
+</script>
+</body>
+</html>
