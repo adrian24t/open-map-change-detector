@@ -71,6 +71,26 @@ Outputs in --out-dir:
 - <name>_summary.json: scenes and dates, parameters, counts, ablation by stage, and all candidates.
 - <name>_diagnostic.png: baseline RGB, target RGB, and an overlay of OSM roads, unmapped change and candidates coloured by tier.
 
+
+## Review queues, triage map and batch runs
+
+~~~bash
+# ranked CSV, MapRoulette challenge, or detections for dynamic-world-map-eval
+open-map-change export outputs/pik2/pik2_candidates.geojson --format csv -o queue.csv
+open-map-change export outputs/pik2/pik2_candidates.geojson --format maproulette -o challenge.geojson
+open-map-change export outputs/pik2/pik2_candidates.geojson --format eval -o detections.json
+
+# interactive Leaflet map from one or more runs
+open-map-change report examples/pik2/pik2_candidates.geojson examples/bekasi/bekasi_candidates.geojson -o triage_map.html
+
+# several corridors in one go (JSON, or YAML with PyYAML installed)
+open-map-change batch --config examples/batch.json --out-dir outputs/batch
+~~~
+
+Sample outputs: [Jakarta map](examples/jakarta_triage_map.html), [Cluj map](examples/cluj_floresti_baciu/triage_map.html) (download and open in a browser), [queues](examples/queues), [batch table](examples/batch/batch_summary.md). What changed since v1: [docs/UPHILL_CHANGELOG.md](docs/UPHILL_CHANGELOG.md).
+
+KartaView fetching runs up to 4 requests at once (`--kv-workers`), stops paging once photos predate the baseline, and resumes from a per-tile cache (`--kv-budget`, default 240 s). Candidates near tiles that could not be fetched carry `kv_coverage: partial`.
+
 ## Results
 
 ### Jakarta PIK 2 + Bekasi (POC scenes, pinned)
@@ -86,7 +106,7 @@ Ablation, counting components of at least 1,000 m2 across both corridors:
 | + SCL cloud/shadow + water mask + persistence | 30 | 91.9% |
 | + 20 m OSM road-buffer mask (unmapped only) | 23 | **93.8%** |
 
-After the minimum-area filter of 1,500 m2, 16 candidates remain: 6 in PIK 2 and 10 in Bekasi. Manual visual review in the POC judged 14 of the 16 to be real surface change (87.5%).
+After the minimum-area filter of 1,500 m2, 16 candidates remain: 6 in PIK 2 and 10 in Bekasi. Visual review in the POC (not a ground survey) judged 14 of the 16 to be real surface change (87.5%).
 
 Temporal KartaView fix:
 
@@ -108,7 +128,7 @@ Fully automatic scene selection, with no pinned scenes:
 The same command ran unchanged, with no Jakarta-specific paths.
 
 - Scenes, auto-selected on tile MGRS-34TFS: baseline **2024-08-15** (S2B_34TFS_20240815_0_L2A), target **2026-09-09** (S2C_34TFS_20260909_0_L2A), persistence **2026-10-04** (S2A_34TFS_20261004_1_L2A). All three had 0% local cloud or shadow.
-- Inputs: 2,002 OSM highway ways and 8,001 KartaView photos. The newest photo is from 2024-05-31, before the baseline.
+- Inputs: 2,002 OSM highway ways and 2,972 KartaView photos (only what is needed around the baseline date; v1 downloaded 8,001 before timing out). The newest photo seen is from 2024-05-31, before the baseline.
 - Ablation: 541 raw components, then 41 directional, then 10 masked and persistent, then **9 unmapped** (98.3% fewer than raw).
 - **5 unmapped candidates** of at least 1,500 m2: 0 Tier 1, 2 Tier 2, 3 Tier 3.
 
@@ -133,7 +153,7 @@ pip install -e '.[test]'
 pytest -q
 ~~~
 
-The tests cover temporal KartaView filtering (including stale pre-baseline photos), SCL and water masking, OSM road-buffer masking, linearity and parcel-edge scoring, an end-to-end synthetic run, and the GeoJSON output schema.
+The tests cover temporal KartaView filtering (including stale pre-baseline photos), SCL and water masking, OSM road-buffer masking, linearity and parcel-edge scoring, an end-to-end synthetic run, the GeoJSON output schema, the concurrent KartaView fetcher, Overpass failure handling, the exporters, the triage map and the batch runner. CI runs them on Python 3.11 to 3.13.
 
 ## Limitations
 

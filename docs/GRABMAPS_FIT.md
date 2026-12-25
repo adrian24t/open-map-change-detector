@@ -55,7 +55,7 @@ flowchart LR
 ## Suggested PM workflow
 
 1. Pick a growth corridor bbox and run: open-map-change run --name AOI --bbox ... --baseline-year 2024 --target-year 2026 --out-dir outputs/AOI
-2. Load the candidates GeoJSON into QGIS or any GeoJSON viewer and sort by review_priority.
+2. Run `open-map-change report` for a browsable map, or `export --format csv` / `maproulette` for a ranked review queue. `export --format eval` feeds dynamic-world-map-eval once reviewers have labelled ground truth.
 3. For P1, open the linked KartaView thumbnails and confirm the change. For P2, decide whether to request a street-level capture.
 4. Track queue metrics over time: candidates per km2, the P1 share, the share with fresh street-level imagery, and reviewer precision on a sampled subset.
 5. Re-run quarterly. The persistence pass and change_window show whether a candidate is stable.
