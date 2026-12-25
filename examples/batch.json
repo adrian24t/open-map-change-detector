@@ -1,0 +1,35 @@
+{
+  "defaults": {
+    "baseline_year": 2024,
+    "target_year": 2026
+  },
+  "corridors": [
+    {
+      "name": "pik2",
+      "bbox": [
+        106.704,
+        -6.106,
+        106.736,
+        -6.076
+      ]
+    },
+    {
+      "name": "bekasi",
+      "bbox": [
+        106.988,
+        -6.234,
+        107.014,
+        -6.21
+      ]
+    },
+    {
+      "name": "cluj_floresti_baciu",
+      "bbox": [
+        23.48,
+        46.73,
+        23.54,
+        46.77
+      ]
+    }
+  ]
+}

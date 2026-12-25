@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -26,7 +27,8 @@ def overpass_query(bbox, pad_deg: float = 0.002) -> str:
 
 
 def fetch_roads(bbox, cache_dir: str, name: str = "aoi", refresh: bool = False, log=print,
-                mirrors: list[str] | None = None) -> dict:
+                mirrors: list[str] | None = None, rounds: int = 2, pause_s: float = 15.0,
+                sleep=time.sleep) -> dict:
     """Return Overpass JSON with every highway=* way (geometry) in bbox. Cached on disk."""
     os.makedirs(cache_dir, exist_ok=True)
     h = hashlib.sha1(",".join(f"{v:.6f}" for v in bbox).encode()).hexdigest()[:8]
@@ -37,11 +39,18 @@ def fetch_roads(bbox, cache_dir: str, name: str = "aoi", refresh: bool = False, 
         return d
     q = overpass_query(bbox)
     errors = []
-    for url in mirrors or OVERPASS_MIRRORS:
+    urls = mirrors or OVERPASS_MIRRORS
+    for attempt, url in ((r, u) for r in range(rounds) for u in urls):
+        if attempt and url == urls[0]:
+            log(f"[osm] every mirror failed; waiting {pause_s:.0f}s before another pass")
+            sleep(pause_s)
         try:
             d = post_form_json(url, {"data": q}, timeout=20)
             if "elements" not in d:
                 raise RuntimeError("no elements in response")
+            # Overpass can answer 200 with a truncated result; missing roads would look like new ones.
+            if "error" in str(d.get("remark", "")).lower():
+                raise RuntimeError(f"incomplete result: {d['remark']}")
             d["_source"] = url
             json.dump(d, open(path, "w"))
             log(f"[osm] {len(d['elements'])} highway ways from {url}")

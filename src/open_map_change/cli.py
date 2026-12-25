@@ -7,7 +7,7 @@ import os
 import sys
 import time
 
-from . import __version__, exporters, kartaview, osm, report, stac
+from . import __version__, batch, exporters, kartaview, osm, report, stac
 from .detector import DEFAULTS, add_review_fields, detect, write_outputs
 
 
@@ -46,7 +46,14 @@ def build_parser():
     h.add_argument("inputs", nargs="+", help="candidate GeoJSON file(s)")
     h.add_argument("-o", "--output", default="triage_map.html")
     h.add_argument("--title", default="Map change triage")
+    b = sub.add_parser("batch", help="run several corridors from a JSON or YAML config")
+    b.add_argument("--config", required=True)
+    b.add_argument("--out-dir", default="outputs/batch")
     return ap
+
+
+def run_batch(a) -> int:
+    return batch.run_batch(a.config, a.out_dir, main)
 
 
 def run_report(a) -> int:
@@ -158,7 +165,7 @@ def main(argv=None):
     if a.cmd == "run":
         return run(a)
     try:
-        return {"export": run_export, "report": run_report}[a.cmd](a)
+        return {"export": run_export, "report": run_report, "batch": run_batch}[a.cmd](a)
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
