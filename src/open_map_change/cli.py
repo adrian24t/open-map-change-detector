@@ -7,7 +7,7 @@ import os
 import sys
 import time
 
-from . import __version__, kartaview, osm, stac
+from . import __version__, exporters, kartaview, osm, stac
 from .detector import DEFAULTS, add_review_fields, detect, write_outputs
 
 
@@ -37,7 +37,24 @@ def build_parser():
     r.add_argument("--refresh", action="store_true", help="ignore cached OSM / KartaView downloads")
     r.add_argument("--out-dir", default="outputs")
     r.add_argument("--cache-dir", default=None, help="download cache (default <out-dir>/cache)")
+    e = sub.add_parser("export", help="export candidates as a review queue")
+    e.add_argument("inputs", nargs="+", help="candidate GeoJSON file(s)")
+    e.add_argument("--format", required=True, choices=exporters.FORMATS)
+    e.add_argument("--corridor", default=None, help="corridor name for --format eval (default: AOI name)")
+    e.add_argument("-o", "--output", default=None, help="output file (default stdout)")
     return ap
+
+
+def run_export(a) -> int:
+    text = exporters.export(a.inputs, a.format, corridor=a.corridor)
+    if a.output:
+        os.makedirs(os.path.dirname(os.path.abspath(a.output)), exist_ok=True)
+        with open(a.output, "w", encoding="utf-8", newline="") as fh:
+            fh.write(text)
+        print(f"[export] wrote {a.output}")
+    else:
+        sys.stdout.write(text)
+    return 0
 
 
 def _months(text):
@@ -129,7 +146,11 @@ def main(argv=None):
     a = build_parser().parse_args(argv)
     if a.cmd == "run":
         return run(a)
-    return 1
+    try:
+        return run_export(a)
+    except (OSError, ValueError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
