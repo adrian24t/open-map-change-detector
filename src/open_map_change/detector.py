@@ -9,7 +9,7 @@ Stages
   3. Persistence: the change must also be visible in a later pass (when one exists).
   4. OSM road-buffer masking: pixels within road_buffer m of any mapped highway=* are removed,
      so every remaining candidate is something missing from OSM.
-  5. Connected components -> geometry scoring: linear_corridor (unmapped road candidate),
+  5. Connected components, fragmented blobs within merge_radius m merged -> geometry scoring: linear_corridor (unmapped road candidate),
      parcel_edge (thin strip hugging a larger changed parcel) or parcel (clearing / earthwork).
   6. Temporal KartaView fusion -> confidence tier (see kartaview.assign_tier).
 """
@@ -28,11 +28,11 @@ from rasterio.warp import transform as warp_transform
 
 from . import kartaview as kv
 from . import osm
-from .morph import (convex_hull, dilate, edt, erode, label, opening, rect_aspect_ratio,
+from .morph import (convex_hull, dilate, edt, erode, label, merge_components, opening, rect_aspect_ratio,
                     skeleton_length_px, zhang_suen)
 
 DEFAULTS = dict(road_buffer=20.0, min_area=1500.0, z_thr=2.5, kv_radius=150.0, water_dilate=2,
-                persist=True, linear_elong=2.4, linear_max_width=45.0,
+                persist=True, merge_radius=20.0, linear_elong=2.4, linear_max_width=45.0,
                 edge_gap_m=30.0, edge_area_ratio=1.5, edge_contact=0.35, edge_surround=0.45, edge_keep_elong=4.0)
 
 SCL_BAD = {0, 1, 3, 8, 9, 10, 11}
@@ -180,6 +180,28 @@ def _component_polygon(meta, ys, xs):
     return {"type": "MultiPolygon", "coordinates": polys}
 
 
+def _elongation(ys, xs):
+    pts = np.stack([xs - xs.mean(), ys - ys.mean()], 1).astype(float)
+    cov = np.cov(pts.T) if len(xs) > 2 else np.eye(2)
+    ev = np.sort(np.clip(np.linalg.eigvalsh(cov), 1e-6, None))[::-1]
+    return float(math.sqrt(ev[0] / ev[1])), rect_aspect_ratio(xs, ys)
+
+
+def merged_candidate_components(R, mask, min_area):
+    """Candidate-sized components with fragments of one physical feature merged.
+
+    Only components that already pass min_area take part, so merging never creates a candidate
+    out of sub-threshold noise. A clearly road-like strip (elongation >= edge_keep_elong) is only
+    merged with another such strip, so a new road is not swallowed by the parcel next to it.
+    """
+    P = R["params"]
+    comps = [c for c in label(mask) if len(c[0]) * R["px_m"] ** 2 >= min_area]
+    road_like = [max(_elongation(ys, xs)) >= P["edge_keep_elong"] for ys, xs in comps]
+    merged = merge_components(comps, R["px_m"], P["merge_radius"],
+                              can_merge=lambda i, j: road_like[i] == road_like[j])
+    return comps, merged
+
+
 def describe_components(R, mask, min_area):
     P = R["params"]
     meta = R["meta"]
@@ -187,34 +209,42 @@ def describe_components(R, mask, min_area):
     px_area = px_m * px_m
     road_dist = edt(R["lines"]) * px_m if R["lines"].any() else None
     out = []
-    for ys, xs in label(mask):
+    parts, merged = merged_candidate_components(R, mask, min_area)
+    R["components_before_merge"] = len(parts)
+    for ys, xs, members in merged:
         area = len(ys) * px_area
-        if area < min_area:
-            continue
         y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
         sub = np.zeros((y1 - y0 + 3, x1 - x0 + 3), bool)
         sub[ys - y0 + 1, xs - x0 + 1] = True
         skel_m = skeleton_length_px(zhang_suen(sub)) * px_m
-        pts = np.stack([xs - xs.mean(), ys - ys.mean()], 1).astype(float)
-        cov = np.cov(pts.T) if len(xs) > 2 else np.eye(2)
-        ev = np.sort(np.clip(np.linalg.eigvalsh(cov), 1e-6, None))[::-1]
-        pca_elong = float(math.sqrt(ev[0] / ev[1]))
+        pca_elong, rect_aspect = _elongation(ys, xs)
         width_m = area / max(skel_m, px_m)
-        rect_aspect = rect_aspect_ratio(xs, ys)
         hull = convex_hull(xs, ys)
         hull_area = 0.0
         if len(hull) >= 3:
             hull_area = 0.5 * abs(np.dot(hull[:, 0], np.roll(hull[:, 1], 1)) - np.dot(hull[:, 1], np.roll(hull[:, 0], 1)))
         solidity = float(min(1.0, len(ys) / hull_area)) if hull_area > 0 else 1.0
         linear = (max(pca_elong, rect_aspect) >= P["linear_elong"]) and width_m <= P["linear_max_width"]
+        if len(members) > 1:
+            # A union of squarish fragments is only called a road if it is clearly road-like,
+            # or if one of the fragments already was linear on its own.
+            def part_linear(k):
+                pys, pxs = parts[k]
+                return max(_elongation(pys, pxs)) >= P["linear_elong"]
+            linear = linear and (max(pca_elong, rect_aspect) >= P["edge_keep_elong"]
+                                 or any(part_linear(k) for k in members))
         cx, cy = xs.mean() + 0.5, ys.mean() + 0.5
+        if len(members) > 1:
+            # keep the review pin on a changed pixel, not in the gap between fragments
+            k = int(np.argmin((xs + 0.5 - cx) ** 2 + (ys + 0.5 - cy) ** 2))
+            cx, cy = xs[k] + 0.5, ys[k] + 0.5
         lon, lat = to_lonlat(meta, [cx], [cy])
         dz = {k: float(np.mean(R["z"][k][ys, xs])) for k in R["z"]}
         dd = {k: float(np.mean(R["d"][k][ys, xs])) for k in R["d"]}
         strength = float(np.mean(-R["z"]["ndvi"][ys, xs] + np.maximum(R["z"]["ndbi"][ys, xs], R["z"]["bsi"][ys, xs])))
         near_road_m = float(road_dist[ys, xs].min()) if road_dist is not None else None
         out.append(dict(
-            pixels=int(len(ys)), area_m2=float(area), centroid_lon=round(float(lon[0]), 6),
+            pixels=int(len(ys)), area_m2=float(area), merged_component_count=len(members), centroid_lon=round(float(lon[0]), 6),
             centroid_lat=round(float(lat[0]), 6), bbox_px=[int(x0), int(y0), int(x1), int(y1)],
             skeleton_m=round(skel_m, 1), mean_width_m=round(width_m, 1), pca_elongation=round(pca_elong, 2),
             elongation=round(pca_elong, 2), rect_aspect=round(rect_aspect, 2), solidity=round(solidity, 2),
@@ -506,6 +536,9 @@ def write_outputs(R, cands, name, out_dir, dates, scenes_info, extra_summary=Non
                               for s in ("linear_corridor", "parcel_edge", "parcel")},
             "kv_status": {s: sum(c["kv_status"] == s for c in cands) for s in ("post_baseline", "stale_kv_only", "none")},
         },
+        "merge": {"radius_m": R["params"]["merge_radius"], "components_before": R.get("components_before_merge", len(cands)),
+                  "candidates_after": len(cands),
+                  "merged_candidates": sum(c.get("merged_component_count", 1) > 1 for c in cands)},
         "ablation": ablation(R),
         "candidates": [strip_private(c) for c in cands],
     }

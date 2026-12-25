@@ -11,7 +11,7 @@ from . import report
 OPTIONS = {"baseline_year": "--baseline-year", "target_year": "--target-year", "months": "--months",
            "baseline_scene": "--baseline-scene", "target_scene": "--target-scene",
            "persistence_scene": "--persistence-scene", "road_buffer": "--road-buffer", "min_area": "--min-area",
-           "z_thr": "--z-thr", "kv_radius": "--kv-radius", "kv_workers": "--kv-workers",
+           "z_thr": "--z-thr", "merge_radius_m": "--merge-radius-m", "kv_radius": "--kv-radius", "kv_workers": "--kv-workers",
            "kv_budget": "--kv-budget"}
 FLAGS = {"no_persist": "--no-persist", "no_kartaview": "--no-kartaview", "refresh": "--refresh"}
 

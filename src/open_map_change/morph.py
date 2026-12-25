@@ -177,3 +177,58 @@ def convex_hull(xs, ys):
             upper.pop()
         upper.append(p)
     return np.array(lower[:-1] + upper[:-1])
+
+
+def _boundary_points(ys, xs):
+    """Pixels of a component that have at least one 4-neighbour outside it."""
+    y0, x0 = ys.min() - 1, xs.min() - 1
+    sub = np.zeros((ys.max() - y0 + 2, xs.max() - x0 + 2), bool)
+    sub[ys - y0, xs - x0] = True
+    inner = sub & shift(sub, 1, 0) & shift(sub, -1, 0) & shift(sub, 0, 1) & shift(sub, 0, -1)
+    by, bx = np.nonzero(sub & ~inner)
+    return np.stack([by + y0, bx + x0], 1).astype(np.float64)
+
+
+def _within(a, b, limit_px):
+    lim = limit_px * limit_px + 1e-9
+    for i in range(0, len(a), 512):
+        d = a[i:i + 512, None, :] - b[None, :, :]
+        if ((d * d).sum(-1) <= lim).any():
+            return True
+    return False
+
+
+def merge_components(comps, px_m, radius_m, can_merge=None):
+    """Spatial merge of fragmented blobs: single-linkage on the nearest pixel-centre distance.
+
+    Two components are joined when any two of their pixels are within radius_m (20 m on a 10 m
+    grid bridges a one-pixel gap) and can_merge(i, j) does not veto it. Returns a list of
+    (ys, xs, member_indices), ordered by first member. radius_m <= 0 disables merging.
+    A veto also holds transitively: two groups are not joined if any cross pair is vetoed.
+    """
+    n = len(comps)
+    groups = {i: [i] for i in range(n)}
+    root = list(range(n))
+    if radius_m > 0 and n > 1:
+        limit = radius_m / px_m
+        pts = [_boundary_points(ys, xs) for ys, xs in comps]
+        lo = [p.min(0) for p in pts]
+        hi = [p.max(0) for p in pts]
+        for i in range(n):
+            for j in range(i + 1, n):
+                ri, rj = root[i], root[j]
+                if ri == rj:
+                    continue
+                gap = np.maximum(0, np.maximum(lo[i] - hi[j], lo[j] - hi[i]))
+                if np.hypot(*gap) > limit or not _within(pts[i], pts[j], limit):
+                    continue
+                if can_merge and not all(can_merge(a, b) for a in groups[ri] for b in groups[rj]):
+                    continue
+                for k in groups[rj]:
+                    root[k] = ri
+                groups[ri] += groups.pop(rj)
+    out = []
+    for members in sorted((sorted(g) for g in groups.values()), key=lambda g: g[0]):
+        out.append((np.concatenate([comps[k][0] for k in members]),
+                    np.concatenate([comps[k][1] for k in members]), members))
+    return out

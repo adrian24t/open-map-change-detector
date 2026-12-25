@@ -28,6 +28,8 @@ def build_parser():
     r.add_argument("--persistence-scene", default=None, help="pin a persistence scene id ('none' disables)")
     r.add_argument("--road-buffer", type=float, default=DEFAULTS["road_buffer"], help="OSM road buffer in m")
     r.add_argument("--min-area", type=float, default=DEFAULTS["min_area"], help="minimum candidate area in m2")
+    r.add_argument("--merge-radius-m", type=float, default=DEFAULTS["merge_radius"],
+                   help="merge candidate blobs within this gap in m (0 disables)")
     r.add_argument("--z-thr", type=float, default=DEFAULTS["z_thr"])
     r.add_argument("--kv-radius", type=float, default=DEFAULTS["kv_radius"], help="KartaView match radius in m")
     r.add_argument("--no-persist", action="store_true", help="disable the second-pass persistence check")
@@ -127,7 +129,7 @@ def run(a) -> int:
             print(f"[kartaview] unavailable ({e}); continuing without street-level fusion")
 
     params = dict(road_buffer=a.road_buffer, min_area=a.min_area, z_thr=a.z_thr, kv_radius=a.kv_radius,
-                  persist=not a.no_persist)
+                  persist=not a.no_persist, merge_radius=a.merge_radius_m)
     R, cands = detect(scenes, roads.get("elements", []), photos, dates["baseline"], params, name=name,
                       kv_probe=probe, kv_failed_tiles=kv_info.get("failed_tiles"))
     for c in cands:
