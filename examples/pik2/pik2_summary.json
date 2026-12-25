@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 01:52",
+ "generated": "2026-12-25 02:04",
  "name": "pik2",
  "params": {
   "road_buffer": 20.0,
@@ -27,7 +27,7 @@
   "persistence": "2026-07-27"
  },
  "osm_highway_ways": 1419,
- "kartaview_photos_total": 345,
+ "kartaview_photos_total": 351,
  "normalisation_median_mad": {
   "ndvi": [
    0.0161,
@@ -122,9 +122,9 @@
    "surround_change_frac": null,
    "edge_neighbour": null,
    "kv_status": "post_baseline",
-   "kartaview_within_radius": 1,
+   "kartaview_within_radius": 2,
    "kartaview_post_baseline": 1,
-   "kartaview_stale": 0,
+   "kartaview_stale": 1,
    "kartaview_hits": [
     {
      "id": "2566507881",
@@ -134,12 +134,27 @@
      "lat": "-6.088148",
      "lng": "106.718517",
      "thumb": "https://storage13.openstreetcam.org/files/photo/2025/5/8/lth/11172521_e45c8_681ca17565a3e.jpg",
+     "sequence_id": "11172521",
+     "sequence_index": "0",
      "temporal": "post_baseline"
+    },
+    {
+     "id": "676113146",
+     "date": "2020-05-06",
+     "dist_m": 88.0,
+     "projection": "PLANE",
+     "lat": "-6.088232",
+     "lng": "106.718514",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/6/lth/2199478_2_769ae_9.jpg",
+     "sequence_id": "2199478",
+     "sequence_index": "108",
+     "temporal": "stale_pre_baseline"
     }
    ],
    "tier": 1,
    "tier_label": "Tier 1 (High): satellite change + OSM gap + post-baseline KartaView capture nearby",
    "score": 61.15,
+   "kv_coverage": "complete",
    "rank": 1,
    "id": "PIK2-01",
    "review_priority": "P1",
@@ -190,6 +205,7 @@
    "tier": 2,
    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
    "score": 164.43,
+   "kv_coverage": "complete",
    "rank": 2,
    "id": "PIK2-02",
    "review_priority": "P2",
@@ -240,6 +256,7 @@
    "tier": 2,
    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
    "score": 102.18,
+   "kv_coverage": "complete",
    "rank": 3,
    "id": "PIK2-03",
    "review_priority": "P2",
@@ -290,6 +307,7 @@
    "tier": 2,
    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
    "score": 83.15,
+   "kv_coverage": "complete",
    "rank": 4,
    "id": "PIK2-04",
    "review_priority": "P2",
@@ -340,6 +358,7 @@
    "tier": 2,
    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
    "score": 68.96,
+   "kv_coverage": "complete",
    "rank": 5,
    "id": "PIK2-05",
    "review_priority": "P2",
@@ -390,6 +409,7 @@
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
    "score": 54.07,
+   "kv_coverage": "complete",
    "rank": 6,
    "id": "PIK2-06",
    "review_priority": "P3",
@@ -433,64 +453,75 @@
    "surround_change_frac": null,
    "edge_neighbour": null,
    "kv_status": "stale_kv_only",
-   "kartaview_within_radius": 9,
+   "kartaview_within_radius": 17,
    "kartaview_post_baseline": 0,
-   "kartaview_stale": 9,
+   "kartaview_stale": 17,
    "kartaview_hits": [
     {
-     "id": "617163266",
+     "id": "617163282",
      "date": "2020-04-08",
-     "dist_m": 131.1,
+     "dist_m": 110.1,
      "projection": "PLANE",
-     "lat": "-6.105541",
-     "lng": "106.723452",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/8/lth/2104250_22_39935_14.jpg",
+     "lat": "-6.104919",
+     "lng": "106.722894",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/8/lth/2104250_22_39935_18.jpg",
+     "sequence_id": "2104250",
+     "sequence_index": "1117",
      "temporal": "stale_pre_baseline"
     },
     {
-     "id": "1025184986",
-     "date": "2020-07-31",
-     "dist_m": 137.1,
+     "id": "679903578",
+     "date": "2020-05-07",
+     "dist_m": 117.3,
      "projection": "PLANE",
-     "lat": "-6.105408",
-     "lng": "106.723481",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/8/1/lth/2845898_df008ca83457f819bf0b5531a238bf1f.jpg",
+     "lat": "-6.104925",
+     "lng": "106.72299",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/7/lth/2204702_19_ba869_34.jpg",
+     "sequence_id": "2204702",
+     "sequence_index": "983",
      "temporal": "stale_pre_baseline"
     },
     {
-     "id": "837248046",
-     "date": "2020-06-21",
-     "dist_m": 138.2,
-     "projection": "PLANE",
-     "lat": "-6.105338",
-     "lng": "106.723472",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/21/lth/2432042_36_35270_44.jpg",
-     "temporal": "stale_pre_baseline"
-    },
-    {
-     "id": "627407998",
+     "id": "627408018",
      "date": "2020-04-14",
-     "dist_m": 138.6,
+     "dist_m": 120.4,
      "projection": "PLANE",
-     "lat": "-6.105453",
-     "lng": "106.723505",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/14/lth/2122606_9_99e83_12.jpg",
+     "lat": "-6.104899",
+     "lng": "106.723004",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/14/lth/2122606_9_99e83_16.jpg",
+     "sequence_id": "2122606",
+     "sequence_index": "465",
      "temporal": "stale_pre_baseline"
     },
     {
-     "id": "834413686",
-     "date": "2020-06-20",
-     "dist_m": 139.2,
+     "id": "1025184998",
+     "date": "2020-07-31",
+     "dist_m": 121.7,
      "projection": "PLANE",
-     "lat": "-6.104598",
-     "lng": "106.722942",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/20/lth/2425934_cdc67_5eee0db1666ad.jpg",
+     "lat": "-6.104857",
+     "lng": "106.72298",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/8/1/lth/2845898_da9cc1b2e64a88bfe4bb8c8cf2882157.jpg",
+     "sequence_id": "2845898",
+     "sequence_index": "1552",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "627438730",
+     "date": "2020-04-14",
+     "dist_m": 123.4,
+     "projection": "PLANE",
+     "lat": "-6.104894",
+     "lng": "106.723039",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/14/lth/2122626_10_da4c7_3.jpg",
+     "sequence_id": "2122626",
+     "sequence_index": "502",
      "temporal": "stale_pre_baseline"
     }
    ],
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
    "score": 52.07,
+   "kv_coverage": "complete",
    "rank": 7,
    "id": "PIK2-07",
    "review_priority": "P3",
@@ -541,6 +572,7 @@
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
    "score": 43.88,
+   "kv_coverage": "complete",
    "rank": 8,
    "id": "PIK2-08",
    "review_priority": "P3",
@@ -584,54 +616,75 @@
    "surround_change_frac": null,
    "edge_neighbour": null,
    "kv_status": "stale_kv_only",
-   "kartaview_within_radius": 4,
+   "kartaview_within_radius": 5,
    "kartaview_post_baseline": 0,
-   "kartaview_stale": 4,
+   "kartaview_stale": 5,
    "kartaview_hits": [
     {
-     "id": "807416350",
+     "id": "807416354",
      "date": "2020-06-13",
-     "dist_m": 54.4,
+     "dist_m": 50.8,
      "projection": "PLANE",
-     "lat": "-6.100751",
-     "lng": "106.7125",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/13/lth/2385330_1_aa646_36.jpg",
+     "lat": "-6.100626",
+     "lng": "106.712577",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/6/13/lth/2385330_1_aa646_37.jpg",
+     "sequence_id": "2385330",
+     "sequence_index": "86",
      "temporal": "stale_pre_baseline"
     },
     {
-     "id": "723618002",
-     "date": "2020-05-22",
-     "dist_m": 56.0,
-     "projection": "PLANE",
-     "lat": "-6.100762",
-     "lng": "106.712509",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/22/lth/2264562_5_4189b_39.jpg",
-     "temporal": "stale_pre_baseline"
-    },
-    {
-     "id": "643565954",
+     "id": "643565962",
      "date": "2020-04-22",
-     "dist_m": 56.7,
+     "dist_m": 52.5,
      "projection": "PLANE",
-     "lat": "-6.100762",
-     "lng": "106.712518",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/22/lth/2148674_7_fc6e7_25.jpg",
+     "lat": "-6.100604",
+     "lng": "106.712615",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/4/22/lth/2148674_7_fc6e7_27.jpg",
+     "sequence_id": "2148674",
+     "sequence_index": "376",
      "temporal": "stale_pre_baseline"
     },
     {
-     "id": "699370358",
-     "date": "2020-05-14",
-     "dist_m": 57.6,
+     "id": "723617994",
+     "date": "2020-05-22",
+     "dist_m": 52.7,
      "projection": "PLANE",
-     "lat": "-6.10076",
-     "lng": "106.712531",
-     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/14/lth/2231426_7_a11e6_39.jpg",
+     "lat": "-6.100652",
+     "lng": "106.712576",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/22/lth/2264562_5_4189b_38.jpg",
+     "sequence_id": "2264562",
+     "sequence_index": "287",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "699370354",
+     "date": "2020-05-14",
+     "dist_m": 53.7,
+     "projection": "PLANE",
+     "lat": "-6.100624",
+     "lng": "106.712613",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/14/lth/2231426_7_a11e6_38.jpg",
+     "sequence_id": "2231426",
+     "sequence_index": "387",
+     "temporal": "stale_pre_baseline"
+    },
+    {
+     "id": "723610030",
+     "date": "2020-05-22",
+     "dist_m": 56.6,
+     "projection": "PLANE",
+     "lat": "-6.100638",
+     "lng": "106.712635",
+     "thumb": "https://storage13.openstreetcam.org/files/photo/2020/5/22/lth/2264546_20_bff88_3.jpg",
+     "sequence_id": "2264546",
+     "sequence_index": "1002",
      "temporal": "stale_pre_baseline"
     }
    ],
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
    "score": 34.86,
+   "kv_coverage": "complete",
    "rank": 9,
    "id": "PIK2-09",
    "review_priority": "P3",
@@ -682,6 +735,7 @@
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
    "score": 32.86,
+   "kv_coverage": "complete",
    "rank": 10,
    "id": "PIK2-10",
    "review_priority": "P3",
@@ -732,6 +786,7 @@
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
    "score": 25.52,
+   "kv_coverage": "complete",
    "rank": 11,
    "id": "PIK2-11",
    "review_priority": "P3",
@@ -752,8 +807,7 @@
   -6.076
  ],
  "scene_selection": {
-  "mode": "auto",
-  "tile": "MGRS-48MXU",
+  "mode": "pinned",
   "baseline": {
    "id": "S2A_48MXU_20240528_0_L2A",
    "date": "2024-05-28",
@@ -765,7 +819,7 @@
     106.89688171041368,
     -5.4252685066355335
    ],
-   "local_bad_frac": 6.767330710992683e-05,
+   "local_bad_frac": null,
    "epsg": 32748
   },
   "target": {
@@ -779,7 +833,7 @@
     106.896882,
     -5.425269
    ],
-   "local_bad_frac": 0.0,
+   "local_bad_frac": null,
    "epsg": 32748
   },
   "persistence": {
@@ -793,298 +847,23 @@
     106.896882,
     -5.425269
    ],
-   "local_bad_frac": 0.0,
+   "local_bad_frac": null,
    "epsg": 32748
-  },
-  "candidates_considered": {
-   "baseline": [
-    {
-     "id": "S2A_48MXU_20240727_0_L2A",
-     "date": "2024-07-27",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 1.623024,
-     "bbox": [
-      105.90266710563137,
-      -6.420706526351698,
-      106.89688171041368,
-      -5.4252685066355335
-     ],
-     "local_bad_frac": 3.3836653554963416e-05,
-     "epsg": 32748
-    },
-    {
-     "id": "S2A_48MXU_20240528_0_L2A",
-     "date": "2024-05-28",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 5.445473,
-     "bbox": [
-      105.90266710563137,
-      -6.420706526351698,
-      106.89688171041368,
-      -5.4252685066355335
-     ],
-     "local_bad_frac": 6.767330710992683e-05,
-     "epsg": 32748
-    },
-    {
-     "id": "S2B_48MXU_20240811_1_L2A",
-     "date": "2024-08-11",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 6.621415,
-     "bbox": [
-      105.90266710563137,
-      -6.12339536115469,
-      106.8958169892478,
-      -5.4252685066355335
-     ],
-     "local_bad_frac": 0.6548830520661506,
-     "epsg": 32748
-    },
-    {
-     "id": "S2B_48MXU_20240821_0_L2A",
-     "date": "2024-08-21",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 8.559494,
-     "bbox": [
-      105.90266710563137,
-      -6.420706526351698,
-      106.89688171041368,
-      -5.4252685066355335
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    },
-    {
-     "id": "S2A_48MXU_20240826_0_L2A",
-     "date": "2024-08-26",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 9.012395,
-     "bbox": [
-      105.90266710563137,
-      -6.420706526351698,
-      106.89688171041368,
-      -5.4252685066355335
-     ],
-     "local_bad_frac": 0.44102694243539314,
-     "epsg": 32748
-    },
-    {
-     "id": "S2B_48MXU_20240712_0_L2A",
-     "date": "2024-07-12",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 9.347706,
-     "bbox": [
-      105.90266710563137,
-      -6.420706526351698,
-      106.89688171041368,
-      -5.4252685066355335
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    }
-   ],
-   "target": [
-    {
-     "id": "S2A_48MXU_20260619_0_L2A",
-     "date": "2026-06-19",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 0.888567,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    },
-    {
-     "id": "S2A_48MXU_20260808_0_L2A",
-     "date": "2026-08-08",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 1.289724,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.135270481749355,
-     "epsg": 32748
-    },
-    {
-     "id": "S2C_48MXU_20260528_0_L2A",
-     "date": "2026-05-28",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 1.949662,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    },
-    {
-     "id": "S2A_48MXU_20260709_0_L2A",
-     "date": "2026-07-09",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 4.459298,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.004364928308590281,
-     "epsg": 32748
-    },
-    {
-     "id": "S2C_48MXU_20260727_0_L2A",
-     "date": "2026-07-27",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 4.471654,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    },
-    {
-     "id": "S2B_48MXU_20260403_0_L2A",
-     "date": "2026-04-03",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 4.532453,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.00027069322843970733,
-     "epsg": 32748
-    }
-   ],
-   "persistence": [
-    {
-     "id": "S2A_48MXU_20260808_0_L2A",
-     "date": "2026-08-08",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 1.289724,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.135270481749355,
-     "epsg": 32748
-    },
-    {
-     "id": "S2A_48MXU_20260709_0_L2A",
-     "date": "2026-07-09",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 4.459298,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.004364928308590281,
-     "epsg": 32748
-    },
-    {
-     "id": "S2C_48MXU_20260727_0_L2A",
-     "date": "2026-07-27",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 4.471654,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    },
-    {
-     "id": "S2C_48MXU_20260905_0_L2A",
-     "date": "2026-09-05",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 4.834918,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    },
-    {
-     "id": "S2A_48MXU_20260917_0_L2A",
-     "date": "2026-09-17",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 10.786975,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    },
-    {
-     "id": "S2B_48MXU_20260910_0_L2A",
-     "date": "2026-09-10",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 11.459982,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.0,
-     "epsg": 32748
-    },
-    {
-     "id": "S2C_48MXU_20260707_0_L2A",
-     "date": "2026-07-07",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 12.73165,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.6633422154548915,
-     "epsg": 32748
-    },
-    {
-     "id": "S2B_48MXU_20260831_0_L2A",
-     "date": "2026-08-31",
-     "tile": "MGRS-48MXU",
-     "cloud_cover": 15.383303,
-     "bbox": [
-      105.902667,
-      -6.420707,
-      106.896882,
-      -5.425269
-     ],
-     "local_bad_frac": 0.14973565114410184,
-     "epsg": 32748
-    }
-   ]
   }
  },
  "osm_source": "https://overpass-api.de/api/interpreter",
- "runtime_s": 5.8
+ "kartaview_fetch": {
+  "source": "https://api.kartaview.org/2.0/photo/",
+  "license": "CC BY-SA 4.0",
+  "since": "2024-05-28",
+  "grid_points": 30,
+  "pages_requested": 30,
+  "workers": 4,
+  "complete": true,
+  "failed_tiles": [],
+  "errors": [],
+  "elapsed_s": 9.6,
+  "fetched": "2026-12-25 02:04"
+ },
+ "runtime_s": 25.6
 }

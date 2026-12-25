@@ -7,7 +7,7 @@ import os
 import sys
 import time
 
-from . import __version__, exporters, kartaview, osm, stac
+from . import __version__, exporters, kartaview, osm, report, stac
 from .detector import DEFAULTS, add_review_fields, detect, write_outputs
 
 
@@ -42,7 +42,18 @@ def build_parser():
     e.add_argument("--format", required=True, choices=exporters.FORMATS)
     e.add_argument("--corridor", default=None, help="corridor name for --format eval (default: AOI name)")
     e.add_argument("-o", "--output", default=None, help="output file (default stdout)")
+    h = sub.add_parser("report", help="build an interactive HTML triage map")
+    h.add_argument("inputs", nargs="+", help="candidate GeoJSON file(s)")
+    h.add_argument("-o", "--output", default="triage_map.html")
+    h.add_argument("--title", default="Map change triage")
     return ap
+
+
+def run_report(a) -> int:
+    os.makedirs(os.path.dirname(os.path.abspath(a.output)), exist_ok=True)
+    n = report.report(a.inputs, a.output, a.title)
+    print(f"[report] {n} candidates -> {a.output}")
+    return 0
 
 
 def run_export(a) -> int:
@@ -147,7 +158,7 @@ def main(argv=None):
     if a.cmd == "run":
         return run(a)
     try:
-        return run_export(a)
+        return {"export": run_export, "report": run_report}[a.cmd](a)
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

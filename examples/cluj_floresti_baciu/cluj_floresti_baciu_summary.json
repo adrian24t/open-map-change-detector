@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 01:52",
+ "generated": "2026-12-25 01:59",
  "name": "cluj_floresti_baciu",
  "params": {
   "road_buffer": 20.0,
@@ -27,7 +27,7 @@
   "persistence": "2026-10-04"
  },
  "osm_highway_ways": 2002,
- "kartaview_photos_total": 8001,
+ "kartaview_photos_total": 2972,
  "normalisation_median_mad": {
   "ndvi": [
    0.0075,
@@ -129,6 +129,7 @@
    "tier": 2,
    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
    "score": 68.03,
+   "kv_coverage": "complete",
    "rank": 1,
    "id": "CLUJFLORESTIBACIU-01",
    "review_priority": "P2",
@@ -172,9 +173,9 @@
    "surround_change_frac": 0.04,
    "edge_neighbour": null,
    "kv_status": "stale_kv_only",
-   "kartaview_within_radius": 6,
+   "kartaview_within_radius": 10,
    "kartaview_post_baseline": 0,
-   "kartaview_stale": 6,
+   "kartaview_stale": 10,
    "kartaview_hits": [
     {
      "id": "1830778",
@@ -184,6 +185,8 @@
      "lat": "46.73199",
      "lng": "23.53242",
      "thumb": "https://storage1.openstreetcam.org/files/photo/2016/5/31/lth/6974_d10cf_574d8f1f5b678.jpg",
+     "sequence_id": "6974",
+     "sequence_index": "306",
      "temporal": "stale_pre_baseline"
     },
     {
@@ -194,6 +197,8 @@
      "lat": "46.732221",
      "lng": "23.532654",
      "thumb": "https://storage1.openstreetcam.org/files/photo/2016/5/30/lth/6944_75541_574c8f6be690a.jpg",
+     "sequence_id": "6944",
+     "sequence_index": "235",
      "temporal": "stale_pre_baseline"
     },
     {
@@ -204,32 +209,39 @@
      "lat": "46.732332",
      "lng": "23.53271",
      "thumb": "https://storage12.openstreetcam.org/files/photo/2019/7/12/lth/1584117_b6f7b_3540.jpg",
+     "sequence_id": "1584117",
+     "sequence_index": "3540",
      "temporal": "stale_pre_baseline"
     },
     {
-     "id": "36438355",
+     "id": "36438354",
      "date": "2017-05-19",
-     "dist_m": 114.5,
+     "dist_m": 109.9,
      "projection": "PLANE",
-     "lat": "46.73242",
-     "lng": "23.532771",
-     "thumb": "https://storage3.openstreetcam.org/files/photo/2017/5/21/lth/331535_ffff1_59212a17cf5e5.jpg",
+     "lat": "46.732411",
+     "lng": "23.532671",
+     "thumb": "https://storage3.openstreetcam.org/files/photo/2017/5/21/lth/331535_e71d3_59212a16dd77a.jpg",
+     "sequence_id": "331535",
+     "sequence_index": "1158",
      "temporal": "stale_pre_baseline"
     },
     {
-     "id": "1452377",
-     "date": "2016-05-13",
-     "dist_m": 139.2,
+     "id": "36438353",
+     "date": "2017-05-19",
+     "dist_m": 111.2,
      "projection": "PLANE",
-     "lat": "46.732749",
-     "lng": "23.532456",
-     "thumb": "https://storage1.openstreetcam.org/files/photo/2016/5/13/lth/5304_cbc7c_57365b54ee703.jpg",
+     "lat": "46.732443",
+     "lng": "23.532615",
+     "thumb": "https://storage3.openstreetcam.org/files/photo/2017/5/21/lth/331535_7967e_59212a15df0c8.jpg",
+     "sequence_id": "331535",
+     "sequence_index": "1157",
      "temporal": "stale_pre_baseline"
     }
    ],
    "tier": 2,
    "tier_label": "Tier 2 (Medium): linear satellite change + OSM gap, needs street-level / field check",
    "score": 50.28,
+   "kv_coverage": "complete",
    "rank": 2,
    "id": "CLUJFLORESTIBACIU-02",
    "review_priority": "P2",
@@ -280,6 +292,7 @@
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
    "score": 34.58,
+   "kv_coverage": "complete",
    "rank": 3,
    "id": "CLUJFLORESTIBACIU-03",
    "review_priority": "P3",
@@ -330,6 +343,7 @@
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): non-linear earthwork / parcel clearing",
    "score": 33.97,
+   "kv_coverage": "complete",
    "rank": 4,
    "id": "CLUJFLORESTIBACIU-04",
    "review_priority": "P3",
@@ -380,6 +394,7 @@
    "tier": 3,
    "tier_label": "Tier 3 (Low / Watch): edge strip of a changed parcel, not a distinct road",
    "score": 26.31,
+   "kv_coverage": "complete",
    "rank": 5,
    "id": "CLUJFLORESTIBACIU-05",
    "review_priority": "P3",
@@ -734,5 +749,18 @@
   }
  },
  "osm_source": "https://overpass-api.de/api/interpreter",
- "runtime_s": 8.7
+ "kartaview_fetch": {
+  "source": "https://api.kartaview.org/2.0/photo/",
+  "license": "CC BY-SA 4.0",
+  "since": "2024-08-15",
+  "grid_points": 49,
+  "pages_requested": 54,
+  "workers": 4,
+  "complete": true,
+  "failed_tiles": [],
+  "errors": [],
+  "elapsed_s": 23.4,
+  "fetched": "2026-12-25 01:59"
+ },
+ "runtime_s": 39.2
 }

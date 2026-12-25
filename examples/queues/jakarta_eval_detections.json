@@ -1,0 +1,425 @@
+{
+ "schema": "open-map-change/detections@1",
+ "detections": [
+  {
+   "id": "pik2:PIK2-01",
+   "corridor": "pik2",
+   "lat": -6.086986,
+   "lon": 106.71848,
+   "bbox": [
+    106.717658,
+    -6.087504,
+    106.719105,
+    -6.086598
+   ],
+   "strength": 10.26,
+   "change_type": "parcel",
+   "tier": 1,
+   "area_m2": 9700.0,
+   "score": 61.15,
+   "z_ndvi": -5.67,
+   "z_ndbi": 3.47,
+   "z_bsi": 4.6
+  },
+  {
+   "id": "bekasi:BEKASI-02",
+   "corridor": "bekasi",
+   "lat": -6.223632,
+   "lon": 106.994788,
+   "bbox": [
+    106.994478,
+    -6.223885,
+    106.995111,
+    -6.223431
+   ],
+   "strength": 9.4,
+   "change_type": "parcel",
+   "tier": 1,
+   "area_m2": 2800.0,
+   "score": 54.76,
+   "z_ndvi": -6.07,
+   "z_ndbi": 2.91,
+   "z_bsi": 3.29
+  },
+  {
+   "id": "bekasi:BEKASI-01",
+   "corridor": "bekasi",
+   "lat": -6.222562,
+   "lon": 106.994824,
+   "bbox": [
+    106.994564,
+    -6.2228,
+    106.995106,
+    -6.222346
+   ],
+   "strength": 10.73,
+   "change_type": "parcel",
+   "tier": 1,
+   "area_m2": 1600.0,
+   "score": 58.1,
+   "z_ndvi": -4.69,
+   "z_ndbi": 5.65,
+   "z_bsi": 6.04
+  },
+  {
+   "id": "pik2:PIK2-02",
+   "corridor": "pik2",
+   "lat": -6.083648,
+   "lon": 106.711232,
+   "bbox": [
+    106.709882,
+    -6.084638,
+    106.712497,
+    -6.082731
+   ],
+   "strength": 13.27,
+   "change_type": "linear_corridor",
+   "tier": 2,
+   "area_m2": 13500.0,
+   "score": 164.43,
+   "z_ndvi": -6.9,
+   "z_ndbi": 4.69,
+   "z_bsi": 6.37
+  },
+  {
+   "id": "bekasi:BEKASI-04",
+   "corridor": "bekasi",
+   "lat": -6.220018,
+   "lon": 107.010848,
+   "bbox": [
+    107.010184,
+    -6.220298,
+    107.01154,
+    -6.219753
+   ],
+   "strength": 11.01,
+   "change_type": "linear_corridor",
+   "tier": 2,
+   "area_m2": 6400.0,
+   "score": 85.35,
+   "z_ndvi": -4.2,
+   "z_ndbi": 6.61,
+   "z_bsi": 6.78
+  },
+  {
+   "id": "pik2:PIK2-03",
+   "corridor": "pik2",
+   "lat": -6.089946,
+   "lon": 106.732526,
+   "bbox": [
+    106.731667,
+    -6.090803,
+    106.733389,
+    -6.089179
+   ],
+   "strength": 9.23,
+   "change_type": "linear_corridor",
+   "tier": 2,
+   "area_m2": 4900.0,
+   "score": 102.18,
+   "z_ndvi": -4.49,
+   "z_ndbi": 3.93,
+   "z_bsi": 4.74
+  },
+  {
+   "id": "pik2:PIK2-05",
+   "corridor": "pik2",
+   "lat": -6.092158,
+   "lon": 106.720946,
+   "bbox": [
+    106.720476,
+    -6.09247,
+    106.721379,
+    -6.091836
+   ],
+   "strength": 10.48,
+   "change_type": "linear_corridor",
+   "tier": 2,
+   "area_m2": 3400.0,
+   "score": 68.96,
+   "z_ndvi": -5.04,
+   "z_ndbi": 4.1,
+   "z_bsi": 5.44
+  },
+  {
+   "id": "pik2:PIK2-04",
+   "corridor": "pik2",
+   "lat": -6.092179,
+   "lon": 106.734769,
+   "bbox": [
+    106.734386,
+    -6.092515,
+    106.735111,
+    -6.091883
+   ],
+   "strength": 9.46,
+   "change_type": "linear_corridor",
+   "tier": 2,
+   "area_m2": 1800.0,
+   "score": 83.15,
+   "z_ndvi": -4.58,
+   "z_ndbi": 4.05,
+   "z_bsi": 4.88
+  },
+  {
+   "id": "bekasi:BEKASI-03",
+   "corridor": "bekasi",
+   "lat": -6.22205,
+   "lon": 106.991124,
+   "bbox": [
+    106.990858,
+    -6.222181,
+    106.991492,
+    -6.221819
+   ],
+   "strength": 15.96,
+   "change_type": "linear_corridor",
+   "tier": 2,
+   "area_m2": 1600.0,
+   "score": 98.53,
+   "z_ndvi": -7.65,
+   "z_ndbi": 7.29,
+   "z_bsi": 8.3
+  },
+  {
+   "id": "bekasi:BEKASI-05",
+   "corridor": "bekasi",
+   "lat": -6.220892,
+   "lon": 106.991837,
+   "bbox": [
+    106.991305,
+    -6.221546,
+    106.992391,
+    -6.220188
+   ],
+   "strength": 21.51,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 11600.0,
+   "score": 87.43,
+   "z_ndvi": -11.69,
+   "z_ndbi": 8.25,
+   "z_bsi": 9.81
+  },
+  {
+   "id": "pik2:PIK2-07",
+   "corridor": "pik2",
+   "lat": -6.105771,
+   "lon": 106.72197,
+   "bbox": [
+    106.721603,
+    -6.10603,
+    106.722326,
+    -6.105487
+   ],
+   "strength": 14.5,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 3900.0,
+   "score": 52.07,
+   "z_ndvi": -8.02,
+   "z_ndbi": 6.42,
+   "z_bsi": 6.05
+  },
+  {
+   "id": "pik2:PIK2-09",
+   "corridor": "pik2",
+   "lat": -6.100263,
+   "lon": 106.712106,
+   "bbox": [
+    106.711919,
+    -6.100455,
+    106.712371,
+    -6.100093
+   ],
+   "strength": 10.88,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 1600.0,
+   "score": 34.86,
+   "z_ndvi": -5.98,
+   "z_ndbi": 4.77,
+   "z_bsi": 4.61
+  },
+  {
+   "id": "bekasi:BEKASI-07",
+   "corridor": "bekasi",
+   "lat": -6.223991,
+   "lon": 107.00101,
+   "bbox": [
+    107.000623,
+    -6.224224,
+    107.001436,
+    -6.223769
+   ],
+   "strength": 11.42,
+   "change_type": "parcel_edge",
+   "tier": 3,
+   "area_m2": 3300.0,
+   "score": 40.18,
+   "z_ndvi": -5.22,
+   "z_ndbi": 5.25,
+   "z_bsi": 6.2
+  },
+  {
+   "id": "pik2:PIK2-06",
+   "corridor": "pik2",
+   "lat": -6.082589,
+   "lon": 106.735069,
+   "bbox": [
+    106.733995,
+    -6.083473,
+    106.735984,
+    -6.081754
+   ],
+   "strength": 12.27,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 25500.0,
+   "score": 54.07,
+   "z_ndvi": -7.45,
+   "z_ndbi": 3.69,
+   "z_bsi": 4.82
+  },
+  {
+   "id": "pik2:PIK2-08",
+   "corridor": "pik2",
+   "lat": -6.076931,
+   "lon": 106.704465,
+   "bbox": [
+    106.703987,
+    -6.077332,
+    106.70489,
+    -6.076336
+   ],
+   "strength": 11.57,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 6200.0,
+   "score": 43.88,
+   "z_ndvi": -4.95,
+   "z_ndbi": 5.15,
+   "z_bsi": 6.62
+  },
+  {
+   "id": "bekasi:BEKASI-09",
+   "corridor": "bekasi",
+   "lat": -6.215754,
+   "lon": 106.994156,
+   "bbox": [
+    106.993634,
+    -6.216383,
+    106.994538,
+    -6.215296
+   ],
+   "strength": 8.18,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 5500.0,
+   "score": 30.6,
+   "z_ndvi": -4.21,
+   "z_ndbi": 3.43,
+   "z_bsi": 3.97
+  },
+  {
+   "id": "bekasi:BEKASI-06",
+   "corridor": "bekasi",
+   "lat": -6.220883,
+   "lon": 106.99045,
+   "bbox": [
+    106.99004,
+    -6.221279,
+    106.990945,
+    -6.220645
+   ],
+   "strength": 20.54,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 4300.0,
+   "score": 74.63,
+   "z_ndvi": -11.92,
+   "z_ndbi": 7.58,
+   "z_bsi": 8.63
+  },
+  {
+   "id": "pik2:PIK2-10",
+   "corridor": "pik2",
+   "lat": -6.084209,
+   "lon": 106.733553,
+   "bbox": [
+    106.733277,
+    -6.084473,
+    106.73382,
+    -6.083929
+   ],
+   "strength": 9.49,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 2900.0,
+   "score": 32.86,
+   "z_ndvi": -5.7,
+   "z_ndbi": 2.24,
+   "z_bsi": 3.79
+  },
+  {
+   "id": "bekasi:BEKASI-10",
+   "corridor": "bekasi",
+   "lat": -6.218986,
+   "lon": 106.998978,
+   "bbox": [
+    106.998797,
+    -6.219258,
+    106.999159,
+    -6.218715
+   ],
+   "strength": 8.71,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 2200.0,
+   "score": 29.11,
+   "z_ndvi": -4.16,
+   "z_ndbi": 3.61,
+   "z_bsi": 4.55
+  },
+  {
+   "id": "bekasi:BEKASI-08",
+   "corridor": "bekasi",
+   "lat": -6.232582,
+   "lon": 107.005735,
+   "bbox": [
+    107.005443,
+    -6.232793,
+    107.006077,
+    -6.232342
+   ],
+   "strength": 11.57,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 1800.0,
+   "score": 37.66,
+   "z_ndvi": -5.87,
+   "z_ndbi": 5.28,
+   "z_bsi": 5.64
+  },
+  {
+   "id": "pik2:PIK2-11",
+   "corridor": "pik2",
+   "lat": -6.085286,
+   "lon": 106.732572,
+   "bbox": [
+    106.732287,
+    -6.08547,
+    106.73283,
+    -6.085108
+   ],
+   "strength": 7.9,
+   "change_type": "parcel",
+   "tier": 3,
+   "area_m2": 1700.0,
+   "score": 25.52,
+   "z_ndvi": -4.45,
+   "z_ndbi": 2.02,
+   "z_bsi": 3.45
+  }
+ ]
+}
