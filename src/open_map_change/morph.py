@@ -232,3 +232,41 @@ def merge_components(comps, px_m, radius_m, can_merge=None):
         out.append((np.concatenate([comps[k][0] for k in members]),
                     np.concatenate([comps[k][1] for k in members]), members))
     return out
+
+
+def directional_ridge(arr: np.ndarray, lengths: tuple[int, ...] = (5, 7), off: int = 2) -> np.ndarray:
+    """Multi-orientation 1D line/ridge detector (0, 45, 90, 135 deg) in pure NumPy.
+
+    For each orientation and length L, compares the mean along the centreline to two parallel
+    flanking lines offset by `off` pixels on either side, returning max_dir min(line - flank1,
+    line - flank2). Taking the minimum of the two flanks strongly suppresses wide parcel edges
+    and step boundaries while preserving 1-2 px thin linear roads.
+    """
+    a = np.asarray(arr, dtype=np.float32)
+    H, W = a.shape
+    best = np.full((H, W), -1e9, dtype=np.float32)
+    base_dirs = (
+        (0, 1, 1, 0),    # horizontal line, vertical flanks
+        (1, 0, 0, 1),    # vertical line, horizontal flanks
+        (1, 1, 1, -1),   # diagonal \
+        (1, -1, 1, 1),   # diagonal /
+    )
+    for L in lengths:
+        half = L // 2
+        pad = half + off + 1
+        p = np.pad(a, pad, mode="edge")
+        for dy, dx, pdy, pdx in base_dirs:
+            py, px_ = pdy * off, pdx * off
+            ls = np.zeros((H, W), dtype=np.float32)
+            f1 = np.zeros((H, W), dtype=np.float32)
+            f2 = np.zeros((H, W), dtype=np.float32)
+            for k in range(-half, half + 1):
+                y0 = pad + k * dy
+                x0 = pad + k * dx
+                ls += p[y0:y0 + H, x0:x0 + W]
+                f1 += p[y0 + py:y0 + py + H, x0 + px_:x0 + px_ + W]
+                f2 += p[y0 - py:y0 - py + H, x0 - px_:x0 - px_ + W]
+            lm = ls / float(L)
+            resp = np.minimum(lm - f1 / float(L), lm - f2 / float(L))
+            best = np.maximum(best, resp)
+    return best

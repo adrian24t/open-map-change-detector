@@ -74,3 +74,26 @@ Measured on 37 candidates across the four corridors (PIK 2 pinned, Bekasi, Cluj,
 - No human-verified ground truth, so neither detection nor lane accuracy is measured.
 - OSM context is today's state; no historical snapshot at the baseline date.
 - The sample runs pin the scenes of the earlier runs; PIK 2 uses the `pik2_pinned` set, the one in the README's earlier comparison.
+
+
+## 10. v0.5.0: Missing-road recall (baseline-dated OSM, directional linear roads, recall-test CLI, optional S1-RTC)
+- **Trigger:** A missing-road recall test across all four corridors (42 drivable OSM road segments >= 100 m added after the 2024 baseline) found v0.4.0 caught **0/42 (0.0%)**, even when switched to 2024 baseline roads.
+- **Root causes found on dev corridors (`pik2_pinned`, `cluj_floresti_baciu`):**
+  1. Current-OSM road buffering suppressed roads mapped after baseline.
+  2. Sen2Cor `SCL == 6` falsely flagged dry urban concrete/asphalt as water (61/62 baseline and 66/67 target water pixels on PIK 2 new roads had `MNDWI < 0`), and 2-px (20 m) union water dilation erased coastal/canal and land-reclamation roads (30% of all later-mapped road pixels).
+  3. Bright concrete/asphalt paving dropped NDVI (`z_ndvi = -3.6`) and raised visible albedo (`z_alb = +5.1`) without pushing `z_ndbi` or `z_bsi` above +2.5.
+  4. 1-px morphological opening and 1,500 m² min area erased 10–20 m wide linear roads, while 100% of dev reference segments connected within 24–35 m of existing baseline roads.
+- **What changed:**
+  - Baseline-dated Overpass attic queries by default (`--osm-snapshot baseline|current`, `--current-osm`, `--osm-date`).
+  - Stricter water mask (`SCL == 6` requires `MNDWI > -0.05`; target-only 1-px dilation for road detection) + bright-paving rule.
+  - Pure-NumPy 4-orientation `directional_ridge` filter (`morph.py`) powering the default `linear_change` branch (600 m² min area, >= 60 m skeleton, >= 2.4 elongation, <= 25 m width, <= 50 m baseline connectivity) and opt-in `--existing-roads` branch, plus 0–100 `road_score`.
+  - Optional Planetary Computer Sentinel-1 RTC backscatter annotation (`sentinel1.py`, `--s1-rtc`, zero new dependencies).
+  - First-class `open-map-change recall-test` CLI command (`recall.py`) with dev/held-out split aggregation and explicit non-human-verified caveats.
+- **Measured before -> after (dev tuned on PIK 2 + Cluj; strictly held-out on Bekasi + HCMC Thu Duc):**
+  - **All 4 corridors:** `0/42 (0.0%)` -> **`11/42 (26.2%)`** (22.3% length-weighted, 241 cands / 69.0 ha) default; **`16/42 (38.1%)`** (29.5% length-weighted, 392 cands / 85.6 ha) with `--existing-roads`.
+  - **Held-out (`bekasi` + `hcmc_thuduc`):** `0/25 (0.0%)` -> **`8/25 (32.0%)`** (27.0% length-weighted, 102 cands / 35.4 ha, 7.8 hits/100 cands) default; **`10/25 (40.0%)`** (30.5% length-weighted, 191 cands / 45.0 ha) with `--existing-roads`.
+- **What didn't work / limitations:**
+  - Single-pass Sentinel-1 RTC speckle (`|z| ~ 0.5-1.2` on 10 m roads) is too noisy for standalone thin-road detection; kept as optional corroboration only.
+  - Pre-existing late-mapped roads (most of Cluj) have near-zero temporal change and cannot be found by change detection alone; `--existing-roads` catches some (1/11 -> 4/11) at higher candidate volume.
+  - Pure geometric `road_score` under-ranks shorter strong paved roads vs longer faint strips (top-25/corridor recall is 4/42 vs 11/42 full queue).
+  - All 42 reference positives are OSM diffs, not human-verified ground truth.

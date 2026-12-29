@@ -82,3 +82,13 @@ This is a proposal built on public information, not a description of internal sy
 - 10 m Sentinel-2 pixels miss narrow alleys, which matter for two-wheel routing.
 - KartaView coverage and freshness vary by city. In the Cluj-Napoca test, the newest photo predates the baseline, so no candidate could reach P1.
 - OSM stands in for the base map here. The same buffer logic applies to any road network exported as OSM-style ways.
+
+
+## v0.5.0: Missing-road recall & MapOps triage tradeoffs
+
+- **Baseline-dated road diffing is mandatory for evaluation and backfills.** Masking against a live/current road snapshot hides every road that was mapped between baseline and target. Defaulting to the baseline-date OSM snapshot (with `--current-osm` for live production gap-finding) keeps historical replay honest.
+- **Two distinct MapOps problems need two branches:**
+  1. *Newly built / paved roads* (`linear_change`, on by default): directional line-ridge detection on multi-temporal Sentinel-2 change + baseline-road connectivity lifts held-out segment recall from **0/25 to 8/25 (32.0%, 27.0% length-weighted)** at 102 candidates (35.4 ha) across Bekasi and HCMC Thu Duc.
+  2. *Already-existing but unmapped roads* (`--existing-roads`, opt-in): persistent target-image `-NDVI` ridges lift held-out recall to **10/25 (40.0%, 30.5% length-weighted)** and Cluj dev recall from 1/11 to 4/11, at roughly 1.6x–1.9x candidate volume. For GrabMaps, street-level KartaCam/GPS traces or sub-metre imagery remain the higher-precision source for legacy unmapped streets.
+- **Sentinel-1 RTC (`--s1-rtc`):** single-pass 10 m SAR carries too much speckle to detect 5–10 m residential streets standalone, so it is kept as an optional cloud-proof corroboration field (`s1_corroborated`) rather than a primary trigger.
+- **Ranking caveat:** `road_score` currently weights geometry + baseline connectivity more than spectral change strength, so top-25-per-corridor recall (4/25 held-out) lags full-queue recall (8/25). Blending change strength into `road_score` and validating on human-verified road labels is the next step.

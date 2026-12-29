@@ -14,6 +14,24 @@ from rasterio.features import rasterize as rio_rasterize
 
 from .http import post_form_json
 
+DRIVABLE_HIGHWAYS = frozenset({
+    "motorway", "trunk", "primary", "secondary", "tertiary",
+    "unclassified", "residential", "living_street", "service",
+    "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link",
+    "unclassified_link", "residential_link", "living_street_link", "service_link",
+})
+
+
+def normalize_osm_date(date: str | None) -> str | None:
+    """Normalize YYYY-MM-DD (or ISO timestamp) to Overpass [date:"..."] ISO-8601 UTC format."""
+    if not date:
+        return None
+    s = str(date).strip()
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        return f"{s}T00:00:00Z"
+    return s
+
+
 OVERPASS_MIRRORS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
@@ -22,9 +40,14 @@ OVERPASS_MIRRORS = [
 ]
 
 
-def overpass_query(bbox, pad_deg: float = 0.002) -> str:
+def overpass_query(bbox, pad_deg: float = 0.002, date: str | None = None) -> str:
     w, s, e, n = bbox
-    return (f'[out:json][timeout:15];way["highway"]({s - pad_deg:.6f},{w - pad_deg:.6f},'
+    iso = normalize_osm_date(date)
+    if iso:
+        header = f'[out:json][timeout:60][date:"{iso}"];'
+    else:
+        header = '[out:json][timeout:15];'
+    return (f'{header}way["highway"]({s - pad_deg:.6f},{w - pad_deg:.6f},'
             f'{n + pad_deg:.6f},{e + pad_deg:.6f});out tags geom;')
 
 
@@ -42,7 +65,8 @@ def _bbox_key(bbox) -> str:
     return hashlib.sha1(",".join(f"{v:.6f}" for v in bbox).encode()).hexdigest()[:8]
 
 
-def _fetch(query: str, path: str, what: str, refresh: bool, log, mirrors, rounds, pause_s, sleep) -> dict:
+def _fetch(query: str, path: str, what: str, refresh: bool, log, mirrors, rounds, pause_s, sleep,
+           http_timeout: int = 20) -> dict:
     if os.path.exists(path) and not refresh:
         with open(path) as fh:
             d = json.load(fh)
@@ -55,7 +79,7 @@ def _fetch(query: str, path: str, what: str, refresh: bool, log, mirrors, rounds
             log(f"[osm] every mirror failed; waiting {pause_s:.0f}s before another pass")
             sleep(pause_s)
         try:
-            d = post_form_json(url, {"data": query}, timeout=20)
+            d = post_form_json(url, {"data": query}, timeout=http_timeout)
             if "elements" not in d:
                 raise RuntimeError("no elements in response")
             # Overpass can answer 200 with a truncated result; missing roads would look like new ones.
@@ -79,11 +103,28 @@ def _fetch(query: str, path: str, what: str, refresh: bool, log, mirrors, rounds
 
 def fetch_roads(bbox, cache_dir: str, name: str = "aoi", refresh: bool = False, log=print,
                 mirrors: list[str] | None = None, rounds: int = 2, pause_s: float = 15.0,
-                sleep=time.sleep) -> dict:
-    """Return Overpass JSON with every highway=* way (geometry) in bbox. Cached on disk."""
+                sleep=time.sleep, date: str | None = None) -> dict:
+    """Return Overpass JSON with every highway=* way (geometry) in bbox. Cached on disk.
+
+    When date is provided (YYYY-MM-DD or ISO-8601), queries the historical Overpass attic snapshot
+    at that date so roads mapped later do not mask their own detections.
+    """
     os.makedirs(cache_dir, exist_ok=True)
-    path = os.path.join(cache_dir, f"osm_{_bbox_key(bbox)}.json")
-    return _fetch(overpass_query(bbox), path, "highway ways", refresh, log, mirrors, rounds, pause_s, sleep)
+    iso = normalize_osm_date(date)
+    if iso:
+        slug = iso[:10].replace(":", "-")
+        path = os.path.join(cache_dir, f"osm_{_bbox_key(bbox)}_{slug}.json")
+        what = f"highway ways ({slug})"
+        http_timeout = 75
+    else:
+        path = os.path.join(cache_dir, f"osm_{_bbox_key(bbox)}.json")
+        what = "highway ways"
+        http_timeout = 20
+    d = _fetch(overpass_query(bbox, date=iso), path, what, refresh, log, mirrors, rounds, pause_s, sleep,
+               http_timeout=http_timeout)
+    if iso and "_osm_date" not in d:
+        d["_osm_date"] = iso
+    return d
 
 
 def fetch_context(bbox, cache_dir: str, name: str = "aoi", refresh: bool = False, log=print,
@@ -176,6 +217,19 @@ def rasterize_coverage(polygons, meta, lonlat_to_px, factor: int = 5) -> np.ndar
     fine = rio_rasterize(shapes, out_shape=(H * factor, W * factor), transform=Affine.scale(1.0 / factor),
                          fill=0, dtype="uint8")
     return fine.reshape(H, factor, W, factor).mean(axis=(1, 3), dtype=np.float32)
+
+
+def drivable_road_lines(elements) -> list[dict]:
+    """Drivable highway=* ways (motorway..service + *_link), excluding footpaths/tracks/construction."""
+    out = []
+    for w in elements:
+        if w.get("type", "way") != "way":
+            continue
+        hw = (w.get("tags") or {}).get("highway")
+        if hw not in DRIVABLE_HIGHWAYS or "geometry" not in w:
+            continue
+        out.append(w)
+    return out
 
 
 def road_lines(elements) -> list[dict]:

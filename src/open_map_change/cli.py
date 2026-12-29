@@ -7,7 +7,8 @@ import os
 import sys
 import time
 
-from . import __version__, batch, composite, coverage, exporters, kartaview, osm, report, stac, summary as summary_mod
+from . import (__version__, batch, composite, coverage, exporters, kartaview, osm, recall, report, sentinel1,
+               stac, summary as summary_mod)
 from .detector import (BUILDING_OVERLAP_PCT, DEFAULTS, add_osm_context, add_review_fields, detect,
                        write_outputs)
 
@@ -39,6 +40,12 @@ def build_parser():
     r.add_argument("--composite-window-days", type=int, default=60,
                    help="how far from the anchor scene composite scenes may be")
     r.add_argument("--road-buffer", type=float, default=DEFAULTS["road_buffer"], help="OSM road buffer in m")
+    r.add_argument("--osm-snapshot", choices=("baseline", "current"), default="baseline",
+                   help="OSM road snapshot date: 'baseline' (default, historical Overpass at baseline scene date) or 'current'")
+    r.add_argument("--current-osm", action="store_true",
+                   help="shortcut for --osm-snapshot current (mask against current OSM instead of baseline date)")
+    r.add_argument("--osm-date", default=None,
+                   help="explicit YYYY-MM-DD Overpass attic date for OSM road filtering (overrides --osm-snapshot)")
     r.add_argument("--min-area", type=float, default=DEFAULTS["min_area"], help="minimum candidate area in m2")
     r.add_argument("--merge-radius-m", type=float, default=DEFAULTS["merge_radius"],
                    help="merge candidate blobs within this gap in m (0 disables)")
@@ -48,6 +55,16 @@ def build_parser():
                    help="also query OSM building=* and landuse=construction and assign a review lane per candidate")
     r.add_argument("--building-overlap-pct", type=float, default=BUILDING_OVERLAP_PCT,
                    help="share of a candidate on mapped buildings that makes it building churn")
+    r.add_argument("--no-linear-roads", action="store_true",
+                   help="disable the directional linear road-change branch (keep blob change detector only)")
+    r.add_argument("--existing-roads", action="store_true",
+                   help="also enable persistent target-image linear road-ridge branch for already-existing unmapped roads")
+    r.add_argument("--road-min-area", type=float, default=DEFAULTS["road_min_area"],
+                   help="minimum area in m2 for thin linear road candidates (default 600)")
+    r.add_argument("--road-max-connect", type=float, default=DEFAULTS["road_max_connect_m"],
+                   help="maximum distance in m to an existing baseline road for linear road candidates (default 50)")
+    r.add_argument("--s1-rtc", action="store_true",
+                   help="annotate candidates with optional cloud-proof Sentinel-1 RTC backscatter change (Planetary Computer)")
     r.add_argument("--no-persist", action="store_true", help="disable the second-pass persistence check")
     r.add_argument("--no-kartaview", action="store_true", help="skip KartaView fusion")
     r.add_argument("--kv-workers", type=int, default=4, help="concurrent KartaView requests (max 4)")
@@ -71,11 +88,56 @@ def build_parser():
     b = sub.add_parser("batch", help="run several corridors from a JSON or YAML config")
     b.add_argument("--config", required=True)
     b.add_argument("--out-dir", default="outputs/batch")
+    rt = sub.add_parser("recall-test", help="evaluate missing-road recall against roads added to OSM after baseline")
+    rt.add_argument("--config", default=None, help="JSON config listing corridors (with optional dev/held_out split)")
+    rt.add_argument("--name", default=None, help="single corridor name (when not using --config)")
+    rt.add_argument("--bbox", default=None, help="single corridor min_lon,min_lat,max_lon,max_lat")
+    rt.add_argument("--baseline-year", type=int, default=2024)
+    rt.add_argument("--target-year", type=int, default=2026)
+    rt.add_argument("--baseline-scene", default=None)
+    rt.add_argument("--target-scene", default=None)
+    rt.add_argument("--persistence-scene", default=None)
+    rt.add_argument("--osm-baseline-date", default=None, help="override baseline OSM date (default: baseline scene date)")
+    rt.add_argument("--osm-current-date", default=None, help="optional later OSM date (default: live current OSM)")
+    rt.add_argument("--modes", default=",".join(recall.DEFAULT_MODES),
+                    help="comma-separated detector modes to compare")
+    rt.add_argument("--min-segment-px", type=int, default=10, help="minimum reference segment length in pixels (default 10)")
+    rt.add_argument("--match-dist-m", type=float, default=10.0, help="max distance in m to count a road pixel as matched")
+    rt.add_argument("--top-k", type=int, default=25, help="top-K candidates by road_score for ranked recall")
+    rt.add_argument("--cache-dir", default=None)
+    rt.add_argument("--refresh", action="store_true")
+    rt.add_argument("--out-dir", default="outputs/recall_test")
     return ap
 
 
 def run_batch(a) -> int:
     return batch.run_batch(a.config, a.out_dir, main)
+
+
+def run_recall_test_cmd(a) -> int:
+    modes = tuple(m.strip() for m in a.modes.split(",") if m.strip())
+    if a.config:
+        with open(a.config) as fh:
+            cfg = json.load(fh)
+        specs = cfg["corridors"] if isinstance(cfg, dict) else cfg
+    else:
+        if not a.name or not a.bbox:
+            raise ValueError("recall-test requires --config or both --name and --bbox")
+        specs = [{
+            "name": a.name, "bbox": a.bbox,
+            "baseline_year": a.baseline_year, "target_year": a.target_year,
+            "baseline_scene": a.baseline_scene, "target_scene": a.target_scene,
+            "persistence_scene": a.persistence_scene,
+            "osm_baseline_date": a.osm_baseline_date, "osm_current_date": a.osm_current_date,
+            "cache_dir": a.cache_dir,
+        }]
+    rep = recall.run_recall_test(
+        specs, a.out_dir, modes=modes, min_segment_px=a.min_segment_px,
+        match_dist_m=a.match_dist_m, top_k=a.top_k, refresh=a.refresh,
+    )
+    print(recall.render_markdown(rep))
+    print(f"[recall-test] wrote {a.out_dir}/recall_test.json and {a.out_dir}/recall_test.md")
+    return 0
 
 
 def run_report(a) -> int:
@@ -146,7 +208,11 @@ def run(a) -> int:
         scenes = {"baseline": A, "target": B, "persistence": C}
         dates = {"baseline": A[1]["date"], "target": B[1]["date"], "persistence": C[1]["date"] if C else None}
 
-    roads = osm.fetch_roads(bbox, cache_dir, name, refresh=a.refresh)
+    osm_mode = "current" if a.current_osm else a.osm_snapshot
+    osm_date = a.osm_date or (dates["baseline"] if osm_mode == "baseline" else None)
+    if a.osm_date:
+        osm_mode = "pinned"
+    roads = osm.fetch_roads(bbox, cache_dir, name, refresh=a.refresh, date=osm_date)
     photos, kv_info, probe = [], {}, None
     if not a.no_kartaview:
         probe = kartaview.probe
@@ -161,7 +227,9 @@ def run(a) -> int:
             print(f"[kartaview] unavailable ({e}); continuing without street-level fusion")
 
     params = dict(road_buffer=a.road_buffer, min_area=a.min_area, z_thr=a.z_thr, kv_radius=a.kv_radius,
-                  persist=not a.no_persist, merge_radius=a.merge_radius_m)
+                  persist=not a.no_persist, merge_radius=a.merge_radius_m,
+                  linear_roads=not a.no_linear_roads, existing_roads=a.existing_roads,
+                  road_min_area=a.road_min_area, road_max_connect_m=a.road_max_connect)
     R, cands = detect(scenes, roads.get("elements", []), photos, dates["baseline"], params, name=name,
                       kv_probe=probe, kv_failed_tiles=kv_info.get("failed_tiles"))
     context_info = None
@@ -174,6 +242,15 @@ def run(a) -> int:
             # context only re-labels candidates, so losing it must not lose the run
             context_info = {"status": "unavailable", "error": str(e)[:300]}
             print(f"[osm] building context unavailable ({e}); continuing without review lanes")
+    s1_info = None
+    if a.s1_rtc:
+        try:
+            s1 = sentinel1.fetch_s1_change(bbox, R["meta"], dates["baseline"], dates["target"],
+                                           cache_dir, name=name, refresh=a.refresh)
+            s1_info = sentinel1.annotate_candidates_s1(R, cands, s1)
+        except Exception as e:
+            s1_info = {"status": "unavailable", "error": str(e)[:300]}
+            print(f"[s1-rtc] unavailable ({e}); continuing without SAR annotation")
     for c in cands:
         add_review_fields(c, dates)
     extra_cover = coverage.metrics(bbox, roads.get("elements", []), R, kv_info if not a.no_kartaview else None,
@@ -182,10 +259,12 @@ def run(a) -> int:
                             {"baseline": base.id, "target": tgt.id, "persistence": pers.id if pers else None},
                             extra_summary={"bbox": list(bbox), "scene_selection": sel_info,
                                            "osm_source": roads.get("_source", "cache"),
+                                           "osm_snapshot_mode": osm_mode,
+                                           "osm_date": osm_date,
                                            "kartaview_fetch": {k: v for k, v in kv_info.items()
                                                                if k not in ("photos", "bbox")},
                                            "composite": composite_info, "coverage": extra_cover,
-                                           "osm_context": context_info, "runtime_s": None})
+                                           "osm_context": context_info, "s1_rtc": s1_info, "runtime_s": None})
     if context_info and context_info["status"] == "ok":
         summary["counts"]["review_lanes"] = {lane: sum(x["review_lane"] == lane for x in cands)
                                              for lane in summary_mod.LANES}
@@ -218,7 +297,7 @@ def main(argv=None):
         return run(a)
     try:
         return {"export": run_export, "report": run_report, "batch": run_batch,
-                "summary": run_summary}[a.cmd](a)
+                "summary": run_summary, "recall-test": run_recall_test_cmd}[a.cmd](a)
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

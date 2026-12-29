@@ -29,12 +29,16 @@ from rasterio.warp import transform as warp_transform
 
 from . import kartaview as kv
 from . import osm
-from .morph import (convex_hull, dilate, edt, erode, label, merge_components, opening, rect_aspect_ratio,
-                    skeleton_length_px, zhang_suen)
+from .morph import (convex_hull, dilate, directional_ridge, edt, erode, label, merge_components, opening,
+                    rect_aspect_ratio, skeleton_length_px, zhang_suen)
 
 DEFAULTS = dict(road_buffer=20.0, min_area=1500.0, z_thr=2.5, kv_radius=150.0, water_dilate=2,
-                persist=True, merge_radius=20.0, linear_elong=2.4, linear_max_width=45.0,
-                edge_gap_m=30.0, edge_area_ratio=1.5, edge_contact=0.35, edge_surround=0.45, edge_keep_elong=4.0)
+                road_water_dilate=1, persist=True, merge_radius=20.0, linear_elong=2.4, linear_max_width=45.0,
+                edge_gap_m=30.0, edge_area_ratio=1.5, edge_contact=0.35, edge_surround=0.45, edge_keep_elong=4.0,
+                linear_roads=True, existing_roads=False,
+                road_min_area=600.0, road_min_skeleton_m=60.0, road_min_elong=2.4, road_max_width=25.0,
+                road_max_connect_m=50.0, road_ridge_thr=1.1, road_z_thr=1.8, road_max_target_ndvi=0.45,
+                existing_ridge_thr=0.10, existing_max_target_ndvi=0.50, existing_max_connect_m=45.0)
 
 # OSM context thresholds, in percent of candidate area (used only with --fetch-buildings)
 BUILDING_OVERLAP_PCT = 30.0
@@ -78,6 +82,7 @@ def indices(a):
         "mndwi": (g - s) / (g + s + e),
         "ndbi": (s - n) / (s + n + e),
         "bsi": ((s + r) - (n + b)) / ((s + r) + (n + b) + e),
+        "alb": (b + g + r) / 3.0,
     }
 
 
@@ -85,10 +90,10 @@ def invalid_mask(a, ix, water_dilate):
     """Return (cloud/shadow/nodata mask, water mask, dilated water mask)."""
     scl = a["SCL"]
     bad = np.isin(scl, list(SCL_BAD)) | (a["B04"] == 0)
-    # SCL class 6 over-flags dark vegetation in dense tropical cities, so SCL water only counts
-    # when the spectrum is not vegetation-like.
-    scl_water = (scl == 6) & (ix["ndvi"] < 0.15)
-    water = scl_water | (ix["mndwi"] > 0.0) | (ix["ndwi"] > 0.05)
+    # Sen2Cor SCL class 6 over-flags dark vegetation AND dry urban concrete/asphalt in coastal
+    # cities. Require near-zero/positive MNDWI so dry paved roads are not masked as water.
+    scl_water = (scl == 6) & (ix["ndvi"] < 0.15) & (ix["mndwi"] > -0.05)
+    water = scl_water | (ix["mndwi"] > 0.05) | (ix["ndwi"] > 0.10)
     return bad, water, dilate(water, water_dilate)
 
 
@@ -103,7 +108,10 @@ def change_rule(zz, t):
     veg_loss = zz["ndvi"] < -t
     built = zz["ndbi"] > t
     bare = zz["bsi"] > t
-    return veg_loss & (built | bare)
+    # Newly paved bright concrete/asphalt roads often raise visible albedo strongly while
+    # shifting SWIR less than NIR; include bright paving when albedo z-score is available.
+    paving = (zz["alb"] > t) if "alb" in zz else False
+    return veg_loss & (built | bare | paving)
 
 
 # ----------------------------------------------------------------------------- pipeline
@@ -122,27 +130,47 @@ def analyse(scenes: dict, osm_elements, params=None):
     bad_b, wat_b, watd_b = invalid_mask(B, ib, P["water_dilate"])
     cloud_shadow = bad_a | bad_b
     water_any = watd_a | watd_b
-    valid = ~(cloud_shadow | water_any)
+    # Target-only water with 1-px dilation preserves coastal/canal roads and land reclamation.
+    water_road = dilate(wat_b, P["road_water_dilate"])
+    valid = ~(cloud_shadow | water_road)
     ref = erode(valid, 1)
 
-    d = {k: ib[k] - ia[k] for k in ["ndvi", "ndbi", "bsi"]}
+    d = {k: ib[k] - ia[k] for k in ["ndvi", "ndbi", "bsi", "alb"]}
+    diff_l2 = np.sqrt(np.mean(
+        [(reflectance(B[k]) - reflectance(A[k])) ** 2 for k in ["B02", "B03", "B04", "B08", "B11"]],
+        axis=0,
+    ))
     z, norm = {}, {}
     for k in d:
         z[k], med, mad = robust_norm(d[k], ref)
         norm[k] = [round(med, 4), round(mad, 4)]
+    z_l2, l2_med, l2_mad = robust_norm(diff_l2, ref)
+    z["l2"] = z_l2
+    d["l2"] = diff_l2
+    norm["l2"] = [round(l2_med, 4), round(l2_mad, 4)]
+
     t = P["z_thr"]
     chg = change_rule(z, t)
 
+    ic = None
+    valid_extra = None
+    ze = None
     if C is not None:
         ic = indices(C)
-        bad_c, _, watd_c = invalid_mask(C, ic, P["water_dilate"])
-        valid_extra = valid & ~(bad_c | watd_c)
+        bad_c, wat_c, _ = invalid_mask(C, ic, P["water_dilate"])
+        valid_extra = valid & ~(bad_c | dilate(wat_c, P["road_water_dilate"]))
+        ref_c = erode(valid_extra, 1)
         ze = {}
-        for k in d:
-            ze[k], _, _ = robust_norm(ic[k] - ia[k], erode(valid_extra, 1))
+        for k in ["ndvi", "ndbi", "bsi", "alb"]:
+            ze[k], _, _ = robust_norm(ic[k] - ia[k], ref_c)
+        diff_c = np.sqrt(np.mean(
+            [(reflectance(C[k]) - reflectance(A[k])) ** 2 for k in ["B02", "B03", "B04", "B08", "B11"]],
+            axis=0,
+        ))
+        ze["l2"], _, _ = robust_norm(diff_c, ref_c)
         # persistence: later pass shows the same change direction (dilated 1 px for co-registration);
         # where the later pass is invalid, do not veto.
-        persist = dilate(change_rule(ze, t), 1) | ~valid_extra
+        persist = dilate(change_rule(ze, max(t - 0.5, 1.5)), 1) | ~valid_extra
     else:
         persist = np.ones_like(valid)
 
@@ -158,9 +186,54 @@ def analyse(scenes: dict, osm_elements, params=None):
     masks["c_full_change"] = opening(full, 1)
     masks["c_unmapped"] = masks["c_full_change"] & ~roadbuf
 
+    # Linear road-change ridge map (multi-orientation 1D line filter on road-relevant change channels)
+    def _pair_ridge(arr_b, arr_c):
+        rb = directional_ridge(arr_b, lengths=(5, 7), off=2)
+        if arr_c is not None and valid_extra is not None and P["persist"]:
+            rc = directional_ridge(arr_c, lengths=(5, 7), off=2)
+            return np.where(valid_extra, np.minimum(rb, rc), rb)
+        return rb
+
+    ridge_map = np.maximum.reduce([
+        _pair_ridge(-z["ndvi"], -ze["ndvi"] if ze is not None else None),
+        _pair_ridge(z["bsi"], ze["bsi"] if ze is not None else None),
+        _pair_ridge(z["ndbi"], ze["ndbi"] if ze is not None else None),
+        _pair_ridge(z["alb"], ze["alb"] if ze is not None else None),
+        _pair_ridge(z["l2"], ze["l2"] if ze is not None else None),
+    ])
+    road_chg_b = np.maximum.reduce([-z["ndvi"], z["bsi"], z["ndbi"], z["alb"], z["l2"]])
+    if ze is not None and valid_extra is not None and P["persist"]:
+        road_chg_c = np.maximum.reduce([-ze["ndvi"], ze["bsi"], ze["ndbi"], ze["alb"], ze["l2"]])
+        pers_rc = dilate(road_chg_c > max(P["road_z_thr"] - 0.3, 1.2), 1) | ~valid_extra
+    else:
+        pers_rc = np.ones_like(valid)
+    masks["c_linear_change"] = (
+        (ridge_map > P["road_ridge_thr"])
+        & (road_chg_b > P["road_z_thr"])
+        & (ib["ndvi"] < P["road_max_target_ndvi"])
+        & valid
+        & pers_rc
+        & ~roadbuf
+    )
+
+    # Optional persistent target-image road ridge (for already-existing unmapped roads)
+    rb_tgt = directional_ridge(-ib["ndvi"], lengths=(5, 7), off=2)
+    if ic is not None and valid_extra is not None and P["persist"]:
+        rc_tgt = directional_ridge(-ic["ndvi"], lengths=(5, 7), off=2)
+        tgt_ridge_map = np.where(valid_extra, np.minimum(rb_tgt, rc_tgt), rb_tgt)
+    else:
+        tgt_ridge_map = rb_tgt
+    masks["c_existing_road_ridge"] = (
+        (tgt_ridge_map > P["existing_ridge_thr"])
+        & (ib["ndvi"] < P["existing_max_target_ndvi"])
+        & valid
+        & ~roadbuf
+    )
+
     return dict(params=P, meta=meta, px_m=px_m, A=A, B=B, C=C, ia=ia, ib=ib, z=z, d=d, norm=norm,
-                valid=valid, cloud_shadow=cloud_shadow, water_any=water_any, lines=lines, roadbuf=roadbuf,
-                n_roads=n_roads, masks=masks)
+                valid=valid, cloud_shadow=cloud_shadow, water_any=water_any, water_road=water_road,
+                lines=lines, roadbuf=roadbuf, n_roads=n_roads, masks=masks,
+                ridge_map=ridge_map, tgt_ridge_map=tgt_ridge_map)
 
 
 # ----------------------------------------------------------------------------- components
@@ -207,6 +280,107 @@ def merged_candidate_components(R, mask, min_area):
     return comps, merged
 
 
+def compute_road_score(elong: float, skel_m: float, width_m: float, dist_to_road_m: float | None,
+                       ridge_resp: float = 0.0) -> float:
+    """0-100 road-likeness score combining elongation, length, 5-20 m width, baseline connectivity,
+    and directional line-ridge contrast."""
+    elong_pts = min(30.0, max(0.0, (elong - 1.5) / 3.5) * 30.0)
+    skel_pts = min(20.0, max(0.0, skel_m / 200.0) * 20.0)
+    if 5.0 <= width_m <= 20.0:
+        width_pts = 20.0
+    elif width_m < 5.0:
+        width_pts = max(0.0, 20.0 * (width_m / 5.0))
+    else:
+        width_pts = max(0.0, 20.0 * (1.0 - (width_m - 20.0) / 25.0))
+    if dist_to_road_m is None:
+        connect_pts = 0.0
+    elif dist_to_road_m <= 35.0:
+        connect_pts = 20.0
+    else:
+        connect_pts = max(0.0, 20.0 * (1.0 - (dist_to_road_m - 35.0) / 45.0))
+    ridge_pts = min(10.0, max(0.0, ridge_resp) * 5.0)
+    return round(elong_pts + skel_pts + width_pts + connect_pts + ridge_pts, 1)
+
+
+def _build_candidate(R, ys, xs, members, parts, road_dist, linear: bool, detection_mode: str,
+                     ridge_arr=None) -> dict:
+    P = R["params"]
+    meta = R["meta"]
+    px_m = R["px_m"]
+    px_area = px_m * px_m
+    area = len(ys) * px_area
+    y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+    sub = np.zeros((y1 - y0 + 3, x1 - x0 + 3), bool)
+    sub[ys - y0 + 1, xs - x0 + 1] = True
+    skel_m = skeleton_length_px(zhang_suen(sub)) * px_m
+    pca_elong, rect_aspect = _elongation(ys, xs)
+    width_m = area / max(skel_m, px_m)
+    hull = convex_hull(xs, ys)
+    hull_area = 0.0
+    if len(hull) >= 3:
+        hull_area = 0.5 * abs(np.dot(hull[:, 0], np.roll(hull[:, 1], 1)) - np.dot(hull[:, 1], np.roll(hull[:, 0], 1)))
+    solidity = float(min(1.0, len(ys) / hull_area)) if hull_area > 0 else 1.0
+    cx, cy = xs.mean() + 0.5, ys.mean() + 0.5
+    if len(members) > 1:
+        k = int(np.argmin((xs + 0.5 - cx) ** 2 + (ys + 0.5 - cy) ** 2))
+        cx, cy = xs[k] + 0.5, ys[k] + 0.5
+    lon, lat = to_lonlat(meta, [cx], [cy])
+    dz = {k: float(np.mean(R["z"][k][ys, xs])) for k in ("ndvi", "ndbi", "bsi")}
+    dd = {k: float(np.mean(R["d"][k][ys, xs])) for k in ("ndvi", "ndbi", "bsi")}
+    strength = float(np.mean(-R["z"]["ndvi"][ys, xs] + np.maximum(R["z"]["ndbi"][ys, xs], R["z"]["bsi"][ys, xs])))
+    near_road_m = float(road_dist[ys, xs].min()) if road_dist is not None else None
+    r_arr = ridge_arr if ridge_arr is not None else R.get("ridge_map")
+    ridge_resp = float(np.mean(r_arr[ys, xs])) if r_arr is not None else 0.0
+    road_score = compute_road_score(max(pca_elong, rect_aspect), skel_m, width_m, near_road_m, ridge_resp)
+    connected = (near_road_m is not None) and (near_road_m <= P.get("road_max_connect_m", 50.0))
+    return dict(
+        pixels=int(len(ys)), area_m2=float(area), merged_component_count=len(members),
+        centroid_lon=round(float(lon[0]), 6), centroid_lat=round(float(lat[0]), 6),
+        bbox_px=[int(x0), int(y0), int(x1), int(y1)],
+        skeleton_m=round(skel_m, 1), mean_width_m=round(width_m, 1), pca_elongation=round(pca_elong, 2),
+        elongation=round(pca_elong, 2), rect_aspect=round(rect_aspect, 2), solidity=round(solidity, 2),
+        linear=bool(linear), shape_class="linear_corridor" if linear else "parcel",
+        detection_mode=detection_mode,
+        road_score=road_score,
+        ridge_response=round(ridge_resp, 2),
+        connected_to_baseline_road=bool(connected),
+        d_ndvi=round(dd["ndvi"], 3), d_ndbi=round(dd["ndbi"], 3), d_bsi=round(dd["bsi"], 3),
+        z_ndvi=round(dz["ndvi"], 2), z_ndbi=round(dz["ndbi"], 2), z_bsi=round(dz["bsi"], 2),
+        strength=round(strength, 2),
+        dist_to_mapped_road_m=round(near_road_m, 1) if near_road_m is not None else None,
+        _ys=ys, _xs=xs,
+    )
+
+
+def describe_linear_road_components(R, mask, detection_mode: str, min_area: float, min_skeleton_m: float,
+                                    min_elong: float, max_width: float, max_connect_m: float | None,
+                                    ridge_arr=None) -> list[dict]:
+    """Extract thin, road-shaped components connected to existing baseline roads."""
+    px_m = R["px_m"]
+    px_area = px_m * px_m
+    road_dist = edt(R["lines"]) * px_m if R["lines"].any() else None
+    out = []
+    for ys, xs in label(mask):
+        if len(ys) * px_area < min_area:
+            continue
+        if max_connect_m is not None and road_dist is not None:
+            if float(road_dist[ys, xs].min()) > max_connect_m:
+                continue
+        pca_elong, rect_aspect = _elongation(ys, xs)
+        if max(pca_elong, rect_aspect) < min_elong:
+            continue
+        c = _build_candidate(R, ys, xs, [0], [(ys, xs)], road_dist, linear=True,
+                             detection_mode=detection_mode, ridge_arr=ridge_arr)
+        if c["skeleton_m"] < min_skeleton_m or c["mean_width_m"] > max_width:
+            continue
+        c["edge_contact_frac"] = 0.0
+        c["surround_change_frac"] = None
+        c["edge_neighbour"] = None
+        c["_edge_neighbour_idx"] = None
+        out.append(c)
+    return out
+
+
 def describe_components(R, mask, min_area):
     P = R["params"]
     meta = R["meta"]
@@ -217,49 +391,18 @@ def describe_components(R, mask, min_area):
     parts, merged = merged_candidate_components(R, mask, min_area)
     R["components_before_merge"] = len(parts)
     for ys, xs, members in merged:
-        area = len(ys) * px_area
-        y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
-        sub = np.zeros((y1 - y0 + 3, x1 - x0 + 3), bool)
-        sub[ys - y0 + 1, xs - x0 + 1] = True
-        skel_m = skeleton_length_px(zhang_suen(sub)) * px_m
-        pca_elong, rect_aspect = _elongation(ys, xs)
-        width_m = area / max(skel_m, px_m)
-        hull = convex_hull(xs, ys)
-        hull_area = 0.0
-        if len(hull) >= 3:
-            hull_area = 0.5 * abs(np.dot(hull[:, 0], np.roll(hull[:, 1], 1)) - np.dot(hull[:, 1], np.roll(hull[:, 0], 1)))
-        solidity = float(min(1.0, len(ys) / hull_area)) if hull_area > 0 else 1.0
-        linear = (max(pca_elong, rect_aspect) >= P["linear_elong"]) and width_m <= P["linear_max_width"]
+        c = _build_candidate(R, ys, xs, members, parts, road_dist, linear=False, detection_mode="change_blob")
+        pca_elong, rect_aspect = c["pca_elongation"], c["rect_aspect"]
+        linear = (max(pca_elong, rect_aspect) >= P["linear_elong"]) and c["mean_width_m"] <= P["linear_max_width"]
         if len(members) > 1:
-            # A union of squarish fragments is only called a road if it is clearly road-like,
-            # or if one of the fragments already was linear on its own.
             def part_linear(k):
                 pys, pxs = parts[k]
                 return max(_elongation(pys, pxs)) >= P["linear_elong"]
             linear = linear and (max(pca_elong, rect_aspect) >= P["edge_keep_elong"]
                                  or any(part_linear(k) for k in members))
-        cx, cy = xs.mean() + 0.5, ys.mean() + 0.5
-        if len(members) > 1:
-            # keep the review pin on a changed pixel, not in the gap between fragments
-            k = int(np.argmin((xs + 0.5 - cx) ** 2 + (ys + 0.5 - cy) ** 2))
-            cx, cy = xs[k] + 0.5, ys[k] + 0.5
-        lon, lat = to_lonlat(meta, [cx], [cy])
-        dz = {k: float(np.mean(R["z"][k][ys, xs])) for k in R["z"]}
-        dd = {k: float(np.mean(R["d"][k][ys, xs])) for k in R["d"]}
-        strength = float(np.mean(-R["z"]["ndvi"][ys, xs] + np.maximum(R["z"]["ndbi"][ys, xs], R["z"]["bsi"][ys, xs])))
-        near_road_m = float(road_dist[ys, xs].min()) if road_dist is not None else None
-        out.append(dict(
-            pixels=int(len(ys)), area_m2=float(area), merged_component_count=len(members), centroid_lon=round(float(lon[0]), 6),
-            centroid_lat=round(float(lat[0]), 6), bbox_px=[int(x0), int(y0), int(x1), int(y1)],
-            skeleton_m=round(skel_m, 1), mean_width_m=round(width_m, 1), pca_elongation=round(pca_elong, 2),
-            elongation=round(pca_elong, 2), rect_aspect=round(rect_aspect, 2), solidity=round(solidity, 2),
-            linear=bool(linear), shape_class="linear_corridor" if linear else "parcel",
-            d_ndvi=round(dd["ndvi"], 3), d_ndbi=round(dd["ndbi"], 3), d_bsi=round(dd["bsi"], 3),
-            z_ndvi=round(dz["ndvi"], 2), z_ndbi=round(dz["ndbi"], 2), z_bsi=round(dz["bsi"], 2),
-            strength=round(strength, 2),
-            dist_to_mapped_road_m=round(near_road_m, 1) if near_road_m is not None else None,
-            _ys=ys, _xs=xs,
-        ))
+        c["linear"] = bool(linear)
+        c["shape_class"] = "linear_corridor" if linear else "parcel"
+        out.append(c)
     return out
 
 
@@ -359,6 +502,29 @@ def detect(scenes, osm_elements, kv_photos, baseline_date, params=None, name="ao
     photos = list(kv_photos or [])
     cands = describe_components(R, R["masks"]["c_unmapped"], P["min_area"])
     classify_parcel_edges(cands, R["masks"]["c_unmapped"].shape, R["px_m"], P, R=R)
+    occupied = np.zeros(R["masks"]["c_unmapped"].shape, bool)
+    for c in cands:
+        occupied[c["_ys"], c["_xs"]] = True
+    if P.get("linear_roads", True):
+        lin_mask = R["masks"]["c_linear_change"] & ~dilate(occupied, 1)
+        lin_cands = describe_linear_road_components(
+            R, lin_mask, "linear_change",
+            min_area=P["road_min_area"], min_skeleton_m=P["road_min_skeleton_m"],
+            min_elong=P["road_min_elong"], max_width=P["road_max_width"],
+            max_connect_m=P["road_max_connect_m"], ridge_arr=R["ridge_map"],
+        )
+        for c in lin_cands:
+            occupied[c["_ys"], c["_xs"]] = True
+        cands.extend(lin_cands)
+    if P.get("existing_roads", False):
+        ex_mask = R["masks"]["c_existing_road_ridge"] & ~dilate(occupied, 1)
+        ex_cands = describe_linear_road_components(
+            R, ex_mask, "linear_road_ridge",
+            min_area=P["road_min_area"], min_skeleton_m=P["road_min_skeleton_m"],
+            min_elong=max(P["road_min_elong"], 2.5), max_width=min(P["road_max_width"], 24.0),
+            max_connect_m=P["existing_max_connect_m"], ridge_arr=R["tgt_ridge_map"],
+        )
+        cands.extend(ex_cands)
     if kv_probe:
         # Early date cutoff can skip old imagery; look once around candidates that have none nearby.
         seen = {str(p.get("id")) for p in photos}
@@ -587,6 +753,8 @@ def write_outputs(R, cands, name, out_dir, dates, scenes_info, extra_summary=Non
             "tiers": {f"tier{t}": sum(c["tier"] == t for c in cands) for t in (1, 2, 3)},
             "shape_classes": {s: sum(c["shape_class"] == s for c in cands)
                               for s in ("linear_corridor", "parcel_edge", "parcel")},
+            "detection_modes": {m: sum(c.get("detection_mode") == m for c in cands)
+                                for m in ("change_blob", "linear_change", "linear_road_ridge")},
             "kv_status": {s: sum(c["kv_status"] == s for c in cands) for s in ("post_baseline", "stale_kv_only", "none")},
         },
         "merge": {"radius_m": R["params"]["merge_radius"], "components_before": R.get("components_before_merge", len(cands)),

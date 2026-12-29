@@ -247,6 +247,34 @@ Read this carefully. The 60-day composite includes the reference's own clear 202
 
 Use the composite when the best single scene is cloudy, check that three or more observations cover most of the AOI, and compare both queues. Outputs: [examples/composite/](examples/composite/).
 
+### v0.5.0: Missing-Road Recall Test & Road-Shaped Detection
+
+Earlier versions masked detections against the **current** OSM snapshot (suppressing roads mapped after the baseline), dilated a union water mask by 20 m (with Sen2Cor `SCL == 6` falsely flagging dry urban concrete/asphalt as water), and applied 1-px morphological opening + 1,500 m² min area, which erased thin 10–20 m roads. On a recall test built from 42 drivable road segments (>= 100 m) added to OSM after the 2024 baseline across all four corridors, v0.4.0 caught **0 of 42**.
+
+v0.5.0 adds:
+- **Baseline-dated OSM road filtering (default):** queries Overpass attic history at the baseline scene date (`[date:"YYYY-MM-DDT00:00:00Z"]`). Use `--current-osm` or `--osm-snapshot current` to mask against current OSM instead.
+- **Urban water-mask fix + bright-paving rule:** `SCL == 6` only masks water when `MNDWI > -0.05`; road detection uses target-scene water with 1-px (10 m) dilation so coastal, canal-side and land-reclamation roads are preserved; bright concrete/asphalt paving (`z_ndvi < -t & z_alb > t`) joins `dNDBI` and `dBSI`.
+- **Directional linear road-change branch (default; `--no-linear-roads` to disable):** pure-NumPy 4-orientation 1D line/ridge filter (`directional_ridge`) on persistent change channels (`-z_ndvi`, `z_bsi`, `z_ndbi`, `z_alb`, `z_l2`), no 1-px opening, lower min area (`--road-min-area`, default 600 m²), skeleton length >= 60 m, elongation >= 2.4, width <= 25 m, and **connectivity to existing baseline roads** (`--road-max-connect`, default 50 m). Every candidate gets a 0–100 `road_score` and `detection_mode`.
+- **Opt-in existing-road ridge branch (`--existing-roads`):** persistent directional `-NDVI` ridge across target & persistence scenes for already-existing unmapped roads (higher recall, higher candidate count).
+- **Optional Sentinel-1 RTC backscatter change (`--s1-rtc`):** cloud-proof VV/VH dB change from Microsoft Planetary Computer (no credentials, graceful fallback) as a corroborating annotation (`s1_d_vv_db`, `s1_d_vh_db`, `s1_corroborated`).
+- **First-class `open-map-change recall-test` command:** evaluates modes against roads added to OSM after the baseline date, reporting segment recall, length-weighted recall, pixel recall, candidate counts and flagged area.
+
+To avoid tuning on the evaluation set, parameters were chosen on **2 dev corridors** (`pik2_pinned`, `cluj_floresti_baciu`, 17 segments) and evaluated untouched on **2 held-out corridors** (`bekasi`, `hcmc_thuduc`, 25 segments):
+
+| Split / Corridor | `v04_current_osm` (before) | `v05_linear_roads` (default) | `v05_with_existing_roads` (`--existing-roads`) |
+| --- | --- | --- | --- |
+| **All 4 corridors (42 segs, 12.6 km)** | **0/42 (0.0%)** · 0.0% len · 37 cands (17.0 ha) | **11/42 (26.2%)** · **22.3% len** · 241 cands (69.0 ha) | **16/42 (38.1%)** · **29.5% len** · 392 cands (85.6 ha) |
+| **Dev (17 segs, 5.1 km)** | 0/17 (0.0%) · 11 cands (5.5 ha) | 3/17 (17.6%) · 15.3% len · 139 cands (33.6 ha) | 6/17 (35.3%) · 28.0% len · 201 cands (40.6 ha) |
+| &nbsp;&nbsp;`pik2_pinned` *(dev)* | 0/6 (0.0%) · 6 cands | 2/6 (33.3%) · 31.3% len · 65 cands (17.0 ha) | 2/6 (33.3%) · 31.3% len · 75 cands (18.2 ha) |
+| &nbsp;&nbsp;`cluj_floresti_baciu` *(dev)* | 0/11 (0.0%) · 5 cands | 1/11 (9.1%) · 7.8% len · 74 cands (16.6 ha) | 4/11 (36.4%) · 26.4% len · 126 cands (22.4 ha) |
+| **Held-out (25 segs, 7.5 km)** | **0/25 (0.0%)** · 26 cands (11.6 ha) | **8/25 (32.0%)** · **27.0% len** · 102 cands (35.4 ha) | **10/25 (40.0%)** · **30.5% len** · 191 cands (45.0 ha) |
+| &nbsp;&nbsp;`bekasi` *(held-out)* | 0/5 (0.0%) · 10 cands | 1/5 (20.0%) · 28.0% len · 26 cands (13.7 ha) | 1/5 (20.0%) · 28.0% len · 45 cands (15.8 ha) |
+| &nbsp;&nbsp;`hcmc_thuduc` *(held-out)* | 0/20 (0.0%) · 16 cands | 7/20 (35.0%) · 26.7% len · 76 cands (21.7 ha) | 9/20 (45.0%) · 31.5% len · 146 cands (29.2 ha) |
+
+Full report: [examples/recall_test/recall_test.md](examples/recall_test/recall_test.md) and [examples/recall_test/recall_test.json](examples/recall_test/recall_test.json).
+
+**Caveats:** Reference positives are OSM roads added after the baseline date — **not human-verified ground truth**. A road mapped later in OSM may have existed on the ground before the baseline image (which explains why Cluj's largely pre-existing roads need `--existing-roads`), and unmatched candidates are not automatically false positives because real unmapped roads may still be absent from OSM.
+
 Sample outputs are in [examples/](examples/).
 
 ## Tests
