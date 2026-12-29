@@ -15,7 +15,8 @@ OPTIONS = {"baseline_year": "--baseline-year", "target_year": "--target-year", "
            "composite_scenes": "--composite-scenes", "composite_window_days": "--composite-window-days", "kv_radius": "--kv-radius", "kv_workers": "--kv-workers",
            "kv_budget": "--kv-budget", "building_overlap_pct": "--building-overlap-pct"}
 FLAGS = {"no_persist": "--no-persist", "no_kartaview": "--no-kartaview", "refresh": "--refresh",
-         "fetch_buildings": "--fetch-buildings"}
+         "fetch_buildings": "--fetch-buildings",
+         "allow_empty_osm": "--allow-empty-osm"}
 
 
 def safe_name(name) -> str:

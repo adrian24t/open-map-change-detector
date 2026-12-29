@@ -495,6 +495,55 @@ def fuse_kv(R, cand, photos, baseline_date):
                           * (1.3 if tier == 1 else 1.0), 2)
 
 
+
+PRIORITY_RULE = "max_pct_skeleton_or_low_strength"
+
+
+def percentile_ranks(values) -> np.ndarray:
+    """Percentile rank in [0, 1] within this candidate set; ties get their average rank."""
+    v = np.asarray(values, dtype=float)
+    n = len(v)
+    if n <= 1:
+        return np.zeros(n)
+    order = np.argsort(v, kind="stable")
+    ranks = np.empty(n)
+    sv = v[order]
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and sv[j + 1] == sv[i]:
+            j += 1
+        ranks[order[i:j + 1]] = (i + j) / 2.0
+        i = j + 1
+    return ranks / (n - 1)
+
+
+def assign_priority_scores(cands: list[dict]) -> None:
+    """Review-queue priority (v0.6): the higher of two within-run percentile ranks.
+
+    - skeleton length: long candidates are more likely to cover a road segment;
+    - low change strength: later-mapped roads are often faint, persistent linear traces, while the
+      strongest spectral changes tend to be parcel clearing and earthworks.
+
+    Taking the max lets a candidate rise if it is extreme on either cue. Chosen on the dev corridors
+    only (see docs/RANKING.md). `road_score` (v0.5 road-likeness) is kept as a separate field.
+    Percentiles are relative to the candidates of one run, so scores are comparable within a run,
+    not across runs.
+    """
+    if not cands:
+        return
+    skel = percentile_ranks([float(c.get("skeleton_m") or 0.0) for c in cands])
+    low = percentile_ranks([-float(c.get("strength") or 0.0) for c in cands])
+    for i, c in enumerate(cands):
+        c["priority_score"] = round(float(max(skel[i], low[i])), 4)
+        c["priority_rule"] = PRIORITY_RULE
+    order = sorted(range(len(cands)), key=lambda i: (-cands[i]["priority_score"],
+                                                     -float(cands[i].get("road_score") or 0.0),
+                                                     -float(cands[i].get("score") or 0.0), i))
+    for rank, i in enumerate(order, 1):
+        cands[i]["priority_rank"] = rank
+
+
 def detect(scenes, osm_elements, kv_photos, baseline_date, params=None, name="aoi",
            kv_probe=None, kv_failed_tiles=None):
     R = analyse(scenes, osm_elements, params)
@@ -552,6 +601,7 @@ def detect(scenes, osm_elements, kv_photos, baseline_date, params=None, name="ao
                        for la, lo in (kv_failed_tiles or []))
         c["kv_coverage"] = "partial" if near_gap or c.pop("_kv_probe_failed", None) else "complete"
 
+    assign_priority_scores(cands)
     cands.sort(key=lambda c: (c["tier"], -c["score"]))
     prefix = "".join(ch for ch in name.upper() if ch.isalnum()) or "AOI"
     for i, c in enumerate(cands, 1):

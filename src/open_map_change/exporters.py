@@ -18,7 +18,7 @@ KV_TEXT = {"post_baseline": "street-level imagery captured after the baseline ex
            "stale_kv_only": "nearby street-level imagery predates the change window",
            "none": "no KartaView imagery within the match radius"}
 CSV_COLUMNS = ["rank", "id", "aoi", "priority", "tier", "shape_class", "area_m2", "elongation", "strength",
-               "score", "kv_status", "kv_coverage", "change_after", "change_by", "lat", "lon",
+               "score", "priority_score", "priority_rank", "road_score", "kv_status", "kv_coverage", "change_after", "change_by", "lat", "lon",
                "osm_id_editor", "josm_remote", "kartaview", "review_action"] + CONTEXT_KEYS
 
 
@@ -105,7 +105,7 @@ def _row(i, f) -> dict:
     p = f["properties"]
     window = p.get("change_window") or {}
     row = {k: p.get(k) for k in ("id", "aoi", "tier", "shape_class", "area_m2", "elongation", "strength",
-                                 "score", "kv_status", "kv_coverage", "review_action", *CONTEXT_KEYS)}
+                                 "score", "priority_score", "priority_rank", "road_score", "kv_status", "kv_coverage", "review_action", *CONTEXT_KEYS)}
     row.update(rank=i, priority=priority(p), change_after=window.get("after"), change_by=window.get("by"),
                lat=p["centroid_lat"], lon=p["centroid_lon"], **links(f))
     return row

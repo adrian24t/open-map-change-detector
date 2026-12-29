@@ -277,6 +277,40 @@ Full report: [examples/recall_test/recall_test.md](examples/recall_test/recall_t
 
 Sample outputs are in [examples/](examples/).
 
+### v0.6.0: Review-queue ranking and Overpass failure handling
+
+**Ranking.** v0.5 found 11 of 42 later-mapped OSM road segments, but ranked by `road_score` only 4 of
+them were in the top 25 candidates per corridor. v0.6 adds `priority_score`: the higher of two
+within-run percentile ranks, skeleton length and low change strength
+(`max(pct(skeleton_m), pct(-strength))`). The rule was chosen on the dev corridors only, and the
+held-out corridors were scored once afterwards. Labels are later-mapped OSM roads, **not
+human-verified**.
+
+| Split | Ranking | Top-10 | Top-25 | Top-50 | Top-100 | Full queue |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Dev (17 segments) | v0.5 `road_score` | 0 | 0 | 1 | 3 | 3 |
+| Dev (17 segments) | v0.6 `priority_score` | 3 | 3 | 3 | 3 | 3 |
+| Held-out (25 segments) | v0.5 `road_score` | 0 | 4 | 8 | 8 | 8 |
+| Held-out (25 segments) | v0.6 `priority_score` | 4 | 6 | 8 | 8 | 8 |
+
+Top-K counts are per corridor, default mode. Held-out top-25 improved from 4 to 6 of 25 without
+hurting dev, so `priority_score` is the default `recall-test` ranking; `--rank-by road_score` gives
+the v0.5 ranking. The held-out gain comes from HCMC Thu Duc; Bekasi is unchanged. Ranking cannot
+recover the segments the detector never proposes (14 of 17 dev, 17 of 25 held-out).
+Details, rejected alternatives and the fragment-merging experiment: [docs/RANKING.md](docs/RANKING.md).
+
+**Overpass failures.** A stress suite found that an Overpass timeout ended `run` with a traceback and
+no output, and that an Overpass answer with zero roads was accepted as "no mapped roads", which
+inflated one PIK 2 + Bekasi queue from 101 to 256 detections. Now:
+- Failed requests are retried across all mirrors with exponential backoff (2 s, 4 s, ... capped at
+  15 s) and a 15 s pause before a second pass.
+- A road response with zero highway ways counts as a failed attempt and is tried on the next mirror.
+  It is not cached as a valid answer, and a cached empty file from an older run is refetched.
+- If every attempt fails and a cached copy of the same query exists, it is used and the run is marked
+  degraded (`osm_status: degraded_stale_cache`, `degraded: true` in the summary).
+- If every attempt fails and there is no cache, `run` exits with code 3 and a clear error, and writes
+  no output. `--allow-empty-osm` accepts a genuinely roadless area and marks the run degraded.
+
 ## Tests
 
 ~~~bash
@@ -284,7 +318,7 @@ pip install -e '.[test]'
 pytest -q
 ~~~
 
-The tests cover temporal KartaView filtering (including stale pre-baseline photos), SCL and water masking, OSM road-buffer masking, linearity and parcel-edge scoring, median compositing (gap filling, all-NaN pixels, coverage), fragment merging, CLI flags, an end-to-end synthetic run, the GeoJSON output schema, the concurrent KartaView fetcher, Overpass failure handling, the exporters, the triage map, the batch runner, OSM building and construction context, corridor metrics and the summary command. CI runs them on Python 3.11 to 3.13.
+The tests cover temporal KartaView filtering (including stale pre-baseline photos), SCL and water masking, OSM road-buffer masking, linearity and parcel-edge scoring, median compositing (gap filling, all-NaN pixels, coverage), fragment merging, CLI flags, an end-to-end synthetic run, the GeoJSON output schema, the concurrent KartaView fetcher, Overpass failure handling (timeouts, retries, empty answers), priority ranking, the exporters, the triage map, the batch runner, OSM building and construction context, corridor metrics and the summary command. CI runs them on Python 3.11 to 3.13.
 
 ## Limitations
 

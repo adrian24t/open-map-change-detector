@@ -65,45 +65,97 @@ def _bbox_key(bbox) -> str:
     return hashlib.sha1(",".join(f"{v:.6f}" for v in bbox).encode()).hexdigest()[:8]
 
 
-def _fetch(query: str, path: str, what: str, refresh: bool, log, mirrors, rounds, pause_s, sleep,
-           http_timeout: int = 20) -> dict:
-    if os.path.exists(path) and not refresh:
+class OverpassUnavailable(RuntimeError):
+    """Every Overpass mirror failed (timeouts, errors) and no usable cached roads exist."""
+
+
+class EmptyOsmError(RuntimeError):
+    """Overpass answered with zero highway ways; treated as a failed fetch, not as 'no roads'."""
+
+
+def _usable_cache(path: str) -> dict | None:
+    if not os.path.exists(path):
+        return None
+    try:
         with open(path) as fh:
             d = json.load(fh)
-        log(f"[osm] cached {len(d.get('elements', []))} {what} ({os.path.basename(path)})")
-        return d
+    except (OSError, ValueError):
+        return None
+    return d if isinstance(d, dict) and "elements" in d else None
+
+
+def _fetch(query: str, path: str, what: str, refresh: bool, log, mirrors, rounds, pause_s, sleep,
+           http_timeout: int = 20, reject_empty: bool = False, allow_empty: bool = False,
+           backoff_s: float = 2.0) -> dict:
+    """Fetch Overpass JSON with retries, exponential backoff and mirror fallback.
+
+    Road queries (reject_empty=True) treat a response with zero elements as a failure: an empty
+    answer would otherwise disable the road mask and flood the review queue. Such a response is
+    retried on the next mirror. If every attempt fails, a cached copy for the same query is used
+    and marked degraded; with no cache the fetch raises unless allow_empty is set.
+    """
+    cached = _usable_cache(path)
+    if cached is not None and not refresh and not (reject_empty and not allow_empty and not cached["elements"]):
+        log(f"[osm] cached {len(cached.get('elements', []))} {what} ({os.path.basename(path)})")
+        cached.setdefault("_osm_status", "cached")
+        return cached
+    if cached is not None and not refresh:
+        log(f"[osm] cached {os.path.basename(path)} has 0 {what}; refetching instead of trusting it")
     errors = []
-    urls = mirrors or OVERPASS_MIRRORS
-    for attempt, url in ((r, u) for r in range(rounds) for u in urls):
-        if attempt and url == urls[0]:
-            log(f"[osm] every mirror failed; waiting {pause_s:.0f}s before another pass")
-            sleep(pause_s)
-        try:
-            d = post_form_json(url, {"data": query}, timeout=http_timeout)
-            if "elements" not in d:
-                raise RuntimeError("no elements in response")
-            # Overpass can answer 200 with a truncated result; missing roads would look like new ones.
-            if "error" in str(d.get("remark", "")).lower():
-                raise RuntimeError(f"incomplete result: {d['remark']}")
-            d["_source"] = url
-            d["_fetched"] = time.strftime("%Y-%m-%d")
-            with open(path, "w") as fh:
-                json.dump(d, fh)
-            log(f"[osm] {len(d['elements'])} {what} from {url}")
-            return d
-        except Exception as ex:
-            errors.append(f"{url}: {ex}")
-            log(f"[osm] mirror failed: {url}: {ex}")
-    if os.path.exists(path):
-        log("[osm] all mirrors failed; using stale cache")
-        with open(path) as fh:
-            return json.load(fh)
-    raise RuntimeError("all Overpass mirrors failed: " + " | ".join(errors))
+    empty_answers = 0
+    attempts = 0
+    urls = list(mirrors or OVERPASS_MIRRORS)
+    for rnd in range(max(1, rounds)):
+        for url in urls:
+            if attempts:
+                wait = pause_s if url == urls[0] and attempts % len(urls) == 0 else backoff_s * (2 ** (attempts - 1))
+                wait = min(wait, max(pause_s, backoff_s))
+                log(f"[osm] retry {attempts + 1}: waiting {wait:.0f}s before {url}")
+                sleep(wait)
+            attempts += 1
+            try:
+                d = post_form_json(url, {"data": query}, timeout=http_timeout)
+                if not isinstance(d, dict) or "elements" not in d:
+                    raise RuntimeError("no elements in response")
+                # Overpass can answer 200 with a truncated result; missing roads would look like new ones.
+                if "error" in str(d.get("remark", "")).lower():
+                    raise RuntimeError(f"incomplete result: {d['remark']}")
+                if reject_empty and not d["elements"]:
+                    empty_answers += 1
+                    if not allow_empty:
+                        raise EmptyOsmError("0 highway ways returned")
+                d["_source"] = url
+                d["_fetched"] = time.strftime("%Y-%m-%d")
+                d["_osm_status"] = "empty_allowed" if (reject_empty and not d["elements"]) else "ok"
+                with open(path, "w") as fh:
+                    json.dump(d, fh)
+                log(f"[osm] {len(d['elements'])} {what} from {url}")
+                return d
+            except Exception as ex:  # timeouts, HTTP errors, truncated or empty answers
+                errors.append(f"{url}: {type(ex).__name__}: {ex}")
+                log(f"[osm] mirror failed: {url}: {type(ex).__name__}: {ex}")
+    stale = _usable_cache(path)
+    if stale is not None and (stale["elements"] or not reject_empty or allow_empty):
+        log(f"[osm] all mirrors failed; using stale cache ({len(stale['elements'])} {what}); run marked degraded")
+        stale["_osm_status"] = "degraded_stale_cache"
+        stale["_osm_errors"] = errors[-8:]
+        return stale
+    detail = " | ".join(errors)
+    if reject_empty and empty_answers and not allow_empty and empty_answers == attempts:
+        raise EmptyOsmError(
+            f"Overpass returned 0 {what} on all {attempts} attempts and no cached roads exist. "
+            "Refusing to treat this as 'no mapped roads' (it would flood the review queue). "
+            "Pass --allow-empty-osm only if the area genuinely has no mapped roads. " + detail)
+    if reject_empty and empty_answers and not allow_empty:
+        raise EmptyOsmError(
+            f"Overpass failed on all {attempts} attempts ({empty_answers} empty answers) and no cached roads exist. "
+            "Pass --allow-empty-osm only if the area genuinely has no mapped roads. " + detail)
+    raise OverpassUnavailable("all Overpass mirrors failed and no cached copy exists: " + detail)
 
 
 def fetch_roads(bbox, cache_dir: str, name: str = "aoi", refresh: bool = False, log=print,
                 mirrors: list[str] | None = None, rounds: int = 2, pause_s: float = 15.0,
-                sleep=time.sleep, date: str | None = None) -> dict:
+                sleep=time.sleep, date: str | None = None, allow_empty: bool = False) -> dict:
     """Return Overpass JSON with every highway=* way (geometry) in bbox. Cached on disk.
 
     When date is provided (YYYY-MM-DD or ISO-8601), queries the historical Overpass attic snapshot
@@ -121,7 +173,7 @@ def fetch_roads(bbox, cache_dir: str, name: str = "aoi", refresh: bool = False, 
         what = "highway ways"
         http_timeout = 20
     d = _fetch(overpass_query(bbox, date=iso), path, what, refresh, log, mirrors, rounds, pause_s, sleep,
-               http_timeout=http_timeout)
+               http_timeout=http_timeout, reject_empty=True, allow_empty=allow_empty)
     if iso and "_osm_date" not in d:
         d["_osm_date"] = iso
     return d

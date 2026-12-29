@@ -20,11 +20,11 @@ def test_second_pass_after_all_mirrors_fail(tmp_path, monkeypatch):
         calls.append(url)
         if len(calls) <= 2:
             raise OSError("504")
-        return {"elements": []}
+        return {"elements": [{"type": "way", "tags": {"highway": "residential"}}]}
 
     monkeypatch.setattr(osm, "post_form_json", post)
     osm.fetch_roads(BBOX, str(tmp_path), mirrors=["a", "b"], sleep=waits.append, log=lambda s: None)
-    assert calls == ["a", "b", "a"] and waits == [15.0]
+    assert calls == ["a", "b", "a"] and waits == [2.0, 15.0]
 
 
 def test_gives_up_with_every_error(tmp_path, monkeypatch):

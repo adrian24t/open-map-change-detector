@@ -70,6 +70,9 @@ def build_parser():
     r.add_argument("--kv-workers", type=int, default=4, help="concurrent KartaView requests (max 4)")
     r.add_argument("--kv-budget", type=float, default=240.0, help="KartaView time budget in seconds")
     r.add_argument("--refresh", action="store_true", help="ignore cached OSM / KartaView downloads")
+    r.add_argument("--allow-empty-osm", action="store_true",
+                   help="accept an Overpass answer with zero highway ways (only for areas that genuinely have no mapped roads); "
+                        "otherwise an empty answer is retried on the mirrors and the run fails loudly")
     r.add_argument("--out-dir", default="outputs")
     r.add_argument("--cache-dir", default=None, help="download cache (default <out-dir>/cache)")
     e = sub.add_parser("export", help="export candidates as a review queue")
@@ -103,7 +106,9 @@ def build_parser():
                     help="comma-separated detector modes to compare")
     rt.add_argument("--min-segment-px", type=int, default=10, help="minimum reference segment length in pixels (default 10)")
     rt.add_argument("--match-dist-m", type=float, default=10.0, help="max distance in m to count a road pixel as matched")
-    rt.add_argument("--top-k", type=int, default=25, help="top-K candidates by road_score for ranked recall")
+    rt.add_argument("--top-k", type=int, default=25, help="top-K candidates per corridor for ranked recall")
+    rt.add_argument("--rank-by", choices=("priority_score", "road_score"), default="priority_score",
+                    help="ranking for top-K recall: priority_score (v0.6 default) or road_score (v0.5)")
     rt.add_argument("--cache-dir", default=None)
     rt.add_argument("--refresh", action="store_true")
     rt.add_argument("--out-dir", default="outputs/recall_test")
@@ -133,7 +138,7 @@ def run_recall_test_cmd(a) -> int:
         }]
     rep = recall.run_recall_test(
         specs, a.out_dir, modes=modes, min_segment_px=a.min_segment_px,
-        match_dist_m=a.match_dist_m, top_k=a.top_k, refresh=a.refresh,
+        match_dist_m=a.match_dist_m, top_k=a.top_k, refresh=a.refresh, rank_by=a.rank_by,
     )
     print(recall.render_markdown(rep))
     print(f"[recall-test] wrote {a.out_dir}/recall_test.json and {a.out_dir}/recall_test.md")
@@ -212,7 +217,21 @@ def run(a) -> int:
     osm_date = a.osm_date or (dates["baseline"] if osm_mode == "baseline" else None)
     if a.osm_date:
         osm_mode = "pinned"
-    roads = osm.fetch_roads(bbox, cache_dir, name, refresh=a.refresh, date=osm_date)
+    try:
+        roads = osm.fetch_roads(bbox, cache_dir, name, refresh=a.refresh, date=osm_date,
+                                allow_empty=a.allow_empty_osm)
+    except osm.EmptyOsmError as e:
+        print(f"[{name}] ERROR: OSM road data unusable: {e}", file=sys.stderr)
+        print(f"[{name}] no output written: without roads every mapped road would look like a change", file=sys.stderr)
+        return 3
+    except osm.OverpassUnavailable as e:
+        print(f"[{name}] ERROR: Overpass unavailable after retries and mirror fallback: {e}", file=sys.stderr)
+        print(f"[{name}] no output written; retry later or point --cache-dir at a previous download", file=sys.stderr)
+        return 3
+    if roads.get("_osm_status") == "degraded_stale_cache":
+        print(f"[{name}] WARNING: Overpass failed; using stale cached OSM roads. Run marked degraded.")
+    elif roads.get("_osm_status") == "empty_allowed":
+        print(f"[{name}] WARNING: OSM returned zero highway ways and --allow-empty-osm is set. Run marked degraded.")
     photos, kv_info, probe = [], {}, None
     if not a.no_kartaview:
         probe = kartaview.probe
@@ -261,6 +280,8 @@ def run(a) -> int:
                                            "osm_source": roads.get("_source", "cache"),
                                            "osm_snapshot_mode": osm_mode,
                                            "osm_date": osm_date,
+                                           "osm_status": roads.get("_osm_status", "ok"),
+                                           "degraded": roads.get("_osm_status") in ("degraded_stale_cache", "empty_allowed"),
                                            "kartaview_fetch": {k: v for k, v in kv_info.items()
                                                                if k not in ("photos", "bbox")},
                                            "composite": composite_info, "coverage": extra_cover,

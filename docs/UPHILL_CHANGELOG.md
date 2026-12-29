@@ -97,3 +97,19 @@ Measured on 37 candidates across the four corridors (PIK 2 pinned, Bekasi, Cluj,
   - Pre-existing late-mapped roads (most of Cluj) have near-zero temporal change and cannot be found by change detection alone; `--existing-roads` catches some (1/11 -> 4/11) at higher candidate volume.
   - Pure geometric `road_score` under-ranks shorter strong paved roads vs longer faint strips (top-25/corridor recall is 4/42 vs 11/42 full queue).
   - All 42 reference positives are OSM diffs, not human-verified ground truth.
+
+## 11. v0.6.0: priority ranking for the review queue, and Overpass failure handling
+
+- **Ranking rule:** `priority_score` = max(percentile rank of skeleton length, percentile rank of low change strength), within each run. Chosen on dev only; held-out scored once. Default for `recall-test` top-K; `--rank-by road_score` restores v0.5. `road_score` stays as a field.
+- **Top-K segments hit per corridor (default mode; labels = later-mapped OSM roads, not human-verified):**
+
+| Split | Ranking | Top-10 | Top-25 | Top-50 | Top-100 | Full queue |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Dev (17) | road_score | 0 | 0 | 1 | 3 | 3 |
+| Dev (17) | priority_score | 3 | 3 | 3 | 3 | 3 |
+| Held-out (25) | road_score | 0 | 4 | 8 | 8 | 8 |
+| Held-out (25) | priority_score | 4 | 6 | 8 | 8 | 8 |
+
+- **Did not work:** regularised logistic regression over percentile features did not generalise in leave-one-dev-corridor-out checks (top-10 0/17). Leave-one-dev-corridor-out also showed that the 21 rules tied for best on dev cannot be separated reliably with 3 detectable dev positives. Merging collinear linear fragments (30-150 m gaps) did not improve dev top-K recall and was not shipped.
+- **Overpass:** retries with exponential backoff across mirrors; zero-road answers are failures, not "no roads"; stale cache fallback is marked degraded; otherwise exit code 3 with no output; `--allow-empty-osm` opt-out. Replayed the stress mocks: timeout and empty answers now exit 3 with a clear message instead of a traceback or a 101 -> 256 queue.
+- **Still open:** recall itself (most later-mapped segments are never proposed), human-verified labels, and Bekasi ranking.

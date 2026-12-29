@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29 19:00",
+  "generated": "2026-12-29 20:09",
   "modes": [
     "v04_current_osm",
     "v04_baseline_osm",
@@ -12,7 +12,8 @@
     "match_dist_m": 10.0,
     "match_frac": 0.25,
     "match_min_px": 3,
-    "top_k": 25
+    "top_k": 25,
+    "rank_by": "priority_score"
   },
   "caveats": [
     "Reference positives are drivable OSM roads added after the baseline date; they are NOT human-verified ground truth.",
@@ -86,8 +87,8 @@
         "road_candidates": 185,
         "candidate_area_ha": 68.98,
         "segments_hit_per_100_candidates": 4.56,
-        "top25_segments_hit": 4,
-        "top25_segment_recall": 0.0952
+        "top25_segments_hit": 9,
+        "top25_segment_recall": 0.2143
       },
       "v05_with_existing_roads": {
         "corridors": 4,
@@ -103,8 +104,8 @@
         "road_candidates": 336,
         "candidate_area_ha": 85.58,
         "segments_hit_per_100_candidates": 4.08,
-        "top25_segments_hit": 3,
-        "top25_segment_recall": 0.0714
+        "top25_segments_hit": 8,
+        "top25_segment_recall": 0.1905
       }
     },
     "dev": {
@@ -173,8 +174,8 @@
         "road_candidates": 117,
         "candidate_area_ha": 33.61,
         "segments_hit_per_100_candidates": 2.16,
-        "top25_segments_hit": 0,
-        "top25_segment_recall": 0.0
+        "top25_segments_hit": 3,
+        "top25_segment_recall": 0.1765
       },
       "v05_with_existing_roads": {
         "corridors": 2,
@@ -190,8 +191,8 @@
         "road_candidates": 179,
         "candidate_area_ha": 40.58,
         "segments_hit_per_100_candidates": 2.99,
-        "top25_segments_hit": 0,
-        "top25_segment_recall": 0.0
+        "top25_segments_hit": 4,
+        "top25_segment_recall": 0.2353
       }
     },
     "held_out": {
@@ -260,8 +261,8 @@
         "road_candidates": 68,
         "candidate_area_ha": 35.37,
         "segments_hit_per_100_candidates": 7.84,
-        "top25_segments_hit": 4,
-        "top25_segment_recall": 0.16
+        "top25_segments_hit": 6,
+        "top25_segment_recall": 0.24
       },
       "v05_with_existing_roads": {
         "corridors": 2,
@@ -277,8 +278,8 @@
         "road_candidates": 157,
         "candidate_area_ha": 45.0,
         "segments_hit_per_100_candidates": 5.24,
-        "top25_segments_hit": 3,
-        "top25_segment_recall": 0.12
+        "top25_segments_hit": 4,
+        "top25_segment_recall": 0.16
       }
     }
   },
@@ -311,7 +312,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v04_baseline_osm": {
           "segments_total": 6,
@@ -332,7 +346,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v05_base_only": {
           "segments_total": 6,
@@ -355,7 +382,20 @@
           "segments_hit_per_100_candidates": 11.11,
           "top25_segments_hit": 1,
           "top25_segment_recall": 0.1667,
-          "top25_length_weighted_recall": 0.2147
+          "top25_length_weighted_recall": 0.2147,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 1,
+            "25": 1,
+            "50": 1,
+            "100": 1
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 1,
+            "25": 1,
+            "50": 1,
+            "100": 1
+          }
         },
         "v05_linear_roads": {
           "segments_total": 6,
@@ -377,9 +417,22 @@
           "road_candidates": 57,
           "candidate_area_ha": 17.02,
           "segments_hit_per_100_candidates": 3.08,
-          "top25_segments_hit": 0,
-          "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_segments_hit": 2,
+          "top25_segment_recall": 0.3333,
+          "top25_length_weighted_recall": 0.3129,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 2,
+            "25": 2,
+            "50": 2,
+            "100": 2
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 1,
+            "100": 2
+          }
         },
         "v05_with_existing_roads": {
           "segments_total": 6,
@@ -401,9 +454,22 @@
           "road_candidates": 67,
           "candidate_area_ha": 18.16,
           "segments_hit_per_100_candidates": 2.67,
-          "top25_segments_hit": 0,
-          "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_segments_hit": 2,
+          "top25_segment_recall": 0.3333,
+          "top25_length_weighted_recall": 0.3129,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 2,
+            "25": 2,
+            "50": 2,
+            "100": 2
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 1,
+            "100": 2
+          }
         }
       },
       "segments": [
@@ -497,7 +563,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v04_baseline_osm": {
           "segments_total": 11,
@@ -518,7 +597,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v05_base_only": {
           "segments_total": 11,
@@ -539,7 +631,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v05_linear_roads": {
           "segments_total": 11,
@@ -560,9 +665,22 @@
           "road_candidates": 60,
           "candidate_area_ha": 16.59,
           "segments_hit_per_100_candidates": 1.35,
-          "top25_segments_hit": 0,
-          "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_segments_hit": 1,
+          "top25_segment_recall": 0.0909,
+          "top25_length_weighted_recall": 0.0776,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 1,
+            "25": 1,
+            "50": 1,
+            "100": 1
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 1
+          }
         },
         "v05_with_existing_roads": {
           "segments_total": 11,
@@ -586,9 +704,22 @@
           "road_candidates": 112,
           "candidate_area_ha": 22.42,
           "segments_hit_per_100_candidates": 3.17,
-          "top25_segments_hit": 0,
-          "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_segments_hit": 2,
+          "top25_segment_recall": 0.1818,
+          "top25_length_weighted_recall": 0.1868,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 2,
+            "25": 2,
+            "50": 2,
+            "100": 4
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 2
+          }
         }
       },
       "segments": [
@@ -732,7 +863,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v04_baseline_osm": {
           "segments_total": 5,
@@ -753,7 +897,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v05_base_only": {
           "segments_total": 5,
@@ -774,7 +931,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v05_linear_roads": {
           "segments_total": 5,
@@ -797,7 +967,20 @@
           "segments_hit_per_100_candidates": 3.85,
           "top25_segments_hit": 1,
           "top25_segment_recall": 0.2,
-          "top25_length_weighted_recall": 0.2796
+          "top25_length_weighted_recall": 0.2796,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 1,
+            "50": 1,
+            "100": 1
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 1,
+            "50": 1,
+            "100": 1
+          }
         },
         "v05_with_existing_roads": {
           "segments_total": 5,
@@ -820,7 +1003,20 @@
           "segments_hit_per_100_candidates": 2.22,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 1,
+            "100": 1
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 1,
+            "100": 1
+          }
         }
       },
       "segments": [
@@ -904,7 +1100,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v04_baseline_osm": {
           "segments_total": 20,
@@ -925,7 +1134,20 @@
           "segments_hit_per_100_candidates": 0.0,
           "top25_segments_hit": 0,
           "top25_segment_recall": 0.0,
-          "top25_length_weighted_recall": 0.0
+          "top25_length_weighted_recall": 0.0,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 0,
+            "50": 0,
+            "100": 0
+          }
         },
         "v05_base_only": {
           "segments_total": 20,
@@ -948,7 +1170,20 @@
           "segments_hit_per_100_candidates": 3.7,
           "top25_segments_hit": 1,
           "top25_segment_recall": 0.05,
-          "top25_length_weighted_recall": 0.0204
+          "top25_length_weighted_recall": 0.0204,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 1,
+            "25": 1,
+            "50": 1,
+            "100": 1
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 1,
+            "25": 1,
+            "50": 1,
+            "100": 1
+          }
         },
         "v05_linear_roads": {
           "segments_total": 20,
@@ -975,9 +1210,22 @@
           "road_candidates": 51,
           "candidate_area_ha": 21.68,
           "segments_hit_per_100_candidates": 9.21,
-          "top25_segments_hit": 3,
-          "top25_segment_recall": 0.15,
-          "top25_length_weighted_recall": 0.1019
+          "top25_segments_hit": 5,
+          "top25_segment_recall": 0.25,
+          "top25_length_weighted_recall": 0.2241,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 4,
+            "25": 5,
+            "50": 7,
+            "100": 7
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 3,
+            "50": 7,
+            "100": 7
+          }
         },
         "v05_with_existing_roads": {
           "segments_total": 20,
@@ -1006,9 +1254,22 @@
           "road_candidates": 121,
           "candidate_area_ha": 29.17,
           "segments_hit_per_100_candidates": 6.16,
-          "top25_segments_hit": 3,
-          "top25_segment_recall": 0.15,
-          "top25_length_weighted_recall": 0.1019
+          "top25_segments_hit": 4,
+          "top25_segment_recall": 0.2,
+          "top25_length_weighted_recall": 0.1648,
+          "rank_by": "priority_score",
+          "topk_curve_segments_hit": {
+            "10": 3,
+            "25": 4,
+            "50": 6,
+            "100": 9
+          },
+          "topk_curve_segments_hit_road_score": {
+            "10": 0,
+            "25": 3,
+            "50": 3,
+            "100": 7
+          }
         }
       },
       "segments": [

@@ -31,6 +31,13 @@ CAVEATS = [
     "Candidate counts and flagged area (ha) measure review-workload / precision tradeoff, not exact precision, because real unmapped roads may still be absent from current OSM.",
 ]
 
+RANK_KEYS = {
+    # v0.6 default review priority: max(percentile skeleton length, percentile low strength)
+    "priority_score": lambda c: (c.get("priority_score", 0.0), c.get("road_score", 0.0), c.get("score", 0.0)),
+    # v0.5 ranking, kept for comparison
+    "road_score": lambda c: (c.get("road_score", 0.0), c.get("score", 0.0)),
+}
+
 DEFAULT_MODES = (
     "v04_current_osm",
     "v04_baseline_osm",
@@ -152,7 +159,9 @@ def build_reference_segments(meta: dict, base_elements: list[dict], later_elemen
 
 def score_candidates_against_segments(shape: tuple[int, int], px_m: float, cands: list[dict],
                                       ref: dict, match_dist_m: float = 10.0, match_frac: float = 0.25,
-                                      match_min_px: int = 3, top_k: int = 25) -> dict:
+                                      match_min_px: int = 3, top_k: int = 25,
+                                      rank_by: str = "priority_score",
+                                      top_ks: tuple[int, ...] = (10, 25, 50, 100)) -> dict:
     """Compute segment recall, length-weighted recall, pixel recall, and candidate-count tradeoff."""
     def _eval_subset(sub_cands):
         m = np.zeros(shape, bool)
@@ -181,8 +190,21 @@ def score_candidates_against_segments(shape: tuple[int, int], px_m: float, cands
     px_10 = int((new_mask & near).sum())
     px_20 = int((new_mask & (d <= 20.0)).sum())
 
-    ranked = sorted(cands, key=lambda c: (-c.get("road_score", 0.0), -c.get("score", 0.0)))
+    if rank_by not in RANK_KEYS:
+        raise ValueError(f"unknown rank_by {rank_by!r}; choose from {sorted(RANK_KEYS)}")
+    if cands and rank_by == "priority_score" and any("priority_score" not in c for c in cands):
+        D.assign_priority_scores(cands)
+    ranked = sorted(cands, key=RANK_KEYS[rank_by], reverse=True)
     _, _, _, topk_hits, topk_len_hit, _ = _eval_subset(ranked[:top_k])
+    curve = {}
+    for k in sorted(set(top_ks) | {top_k}):
+        _, _, _, kh, _, _ = _eval_subset(ranked[:k])
+        curve[str(k)] = len(kh)
+    base_ranked = sorted(cands, key=RANK_KEYS["road_score"], reverse=True)
+    base_curve = {}
+    for k in sorted(set(top_ks) | {top_k}):
+        _, _, _, kh, _, _ = _eval_subset(base_ranked[:k])
+        base_curve[str(k)] = len(kh)
 
     return {
         "segments_total": n_seg,
@@ -204,6 +226,9 @@ def score_candidates_against_segments(shape: tuple[int, int], px_m: float, cands
         f"top{top_k}_segments_hit": len(topk_hits),
         f"top{top_k}_segment_recall": round(len(topk_hits) / n_seg, 4) if n_seg else 0.0,
         f"top{top_k}_length_weighted_recall": round(topk_len_hit / len_tot, 4) if len_tot else 0.0,
+        "rank_by": rank_by,
+        "topk_curve_segments_hit": curve,
+        "topk_curve_segments_hit_road_score": base_curve,
     }
 
 
@@ -211,7 +236,8 @@ def evaluate_corridor(name: str, scenes: dict, base_elements: list[dict], later_
                       baseline_date: str, params: dict | None = None,
                       modes: tuple[str, ...] = DEFAULT_MODES, split: str = "unspecified",
                       min_segment_px: int = 10, match_dist_m: float = 10.0,
-                      match_frac: float = 0.25, match_min_px: int = 3, top_k: int = 25) -> dict:
+                      match_frac: float = 0.25, match_min_px: int = 3, top_k: int = 25,
+                      rank_by: str = "priority_score") -> dict:
     """Run requested detector modes on one corridor and score against later-mapped OSM roads."""
     meta = scenes["baseline"][1]
     px_m = D.pixel_size_m(meta)
@@ -245,6 +271,7 @@ def evaluate_corridor(name: str, scenes: dict, base_elements: list[dict], later_
         mode_results[mode] = score_candidates_against_segments(
             shape, px_m, cands, ref,
             match_dist_m=match_dist_m, match_frac=match_frac, match_min_px=match_min_px, top_k=top_k,
+            rank_by=rank_by,
         )
 
     clean_segs = [{k: v for k, v in s.items() if not k.startswith("_")} for s in ref["segments"]]
@@ -338,6 +365,31 @@ def render_markdown(report: dict) -> str:
             )
         lines.append("")
 
+    ks = ["10", "25", "50", "100"]
+    lines.append("## Review-Queue Top-K Recall (segments hit within the first K candidates per corridor)")
+    lines.append("")
+    lines.append("Ranked by `priority_score` (v0.6 default) and, for comparison, by v0.5 `road_score`. "
+                 "Labels are later-mapped OSM roads, not human-verified.")
+    lines.append("")
+    for group_name, _ in report["aggregate"].items():
+        rows = [r for r in report["corridors"]
+                if group_name == "all" or r.get("split", "unspecified") == group_name]
+        title = {"all": "All Corridors", "dev": "Dev (Tuning) Corridors",
+                 "held_out": "Held-Out (Evaluation) Corridors"}.get(group_name, group_name)
+        lines.append(f"### {title}")
+        lines.append("")
+        lines.append("| Mode | Ranking | " + " | ".join(f"Top-{k}" for k in ks) + " | Full queue |")
+        lines.append("|---|---|" + "---:|" * (len(ks) + 1))
+        for m in modes:
+            n = sum(r["modes"][m]["segments_total"] for r in rows)
+            full = sum(r["modes"][m]["segments_hit"] for r in rows)
+            for label, key in (("priority_score", "topk_curve_segments_hit"),
+                               ("road_score (v0.5)", "topk_curve_segments_hit_road_score")):
+                vals = [sum(r["modes"][m].get(key, {}).get(k, 0) for r in rows) for k in ks]
+                lines.append(f"| {bt}{m}{bt} | {label} | " + " | ".join(f"{v}/{n}" for v in vals)
+                             + f" | {full}/{n} |")
+        lines.append("")
+
     lines.append("## Per-Corridor Breakdown")
     lines.append("")
     lines.append("| Corridor | Split | Mode | Seg Recall | Length-Weighted Recall | Px@10m | Candidates | Area (ha) |")
@@ -395,7 +447,8 @@ def _load_osm_elements(spec: dict, key: str, bbox, cache_dir: str, date: str | N
 
 def run_recall_test(specs: list[dict], out_dir: str, modes: tuple[str, ...] = DEFAULT_MODES,
                     min_segment_px: int = 10, match_dist_m: float = 10.0, match_frac: float = 0.25,
-                    match_min_px: int = 3, top_k: int = 25, refresh: bool = False) -> dict:
+                    match_min_px: int = 3, top_k: int = 25, refresh: bool = False,
+                    rank_by: str = "priority_score") -> dict:
     os.makedirs(out_dir, exist_ok=True)
     results = []
     for spec in specs:
@@ -410,7 +463,7 @@ def run_recall_test(specs: list[dict], out_dir: str, modes: tuple[str, ...] = DE
             spec["name"], scenes, base_els, later_els, baseline_date,
             params=spec.get("params"), modes=modes, split=spec.get("split", "unspecified"),
             min_segment_px=min_segment_px, match_dist_m=match_dist_m,
-            match_frac=match_frac, match_min_px=match_min_px, top_k=top_k,
+            match_frac=match_frac, match_min_px=match_min_px, top_k=top_k, rank_by=rank_by,
         )
         results.append(res)
 
@@ -423,6 +476,7 @@ def run_recall_test(specs: list[dict], out_dir: str, modes: tuple[str, ...] = DE
             "match_frac": match_frac,
             "match_min_px": match_min_px,
             "top_k": top_k,
+            "rank_by": rank_by,
         },
         "caveats": CAVEATS,
         "aggregate": aggregate_results(results, modes, top_k=top_k),
